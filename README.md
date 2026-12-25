@@ -14,12 +14,11 @@ python -m http.server 8000
 
 Open `http://localhost:8000`. Three.js loads from jsDelivr. Do not open `index.html`
 directly as a `file://` URL: browsers block ES module imports from local files, so
-the live WebGL sculpture cannot load. The CSS terminal artwork remains as a fallback.
+the live WebGL sculpture cannot load. A CSS orbital planet remains as the fallback.
 
 ## Pages
 
 - `index.html` — introduction and selected work
-- homepage — the 20-second Signal Catch mini-game with a saved personal best
 - `projects.html` — project gallery
 - `about.html` — background and skills
 - `blog.html` — technical notes
