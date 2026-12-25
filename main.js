@@ -69,9 +69,9 @@
         const typingElement = document.getElementById("typing");
         if (typingElement) {
             const texts = [
-                "Shipping Fast Web Apps",
+                "Web Apps & Digital Products",
                 "CSE Student · Prime University",
-                "Building With JS & Python"
+                "JavaScript · Python · UI"
             ];
             let textIndex = 0;
             let charIndex = texts[0].length;
@@ -138,11 +138,9 @@
         const themeToggle = document.getElementById("theme-toggle");
         if (themeToggle) {
             const savedTheme = localStorage.getItem("theme");
-            const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-            if (savedTheme === "dark" || (!savedTheme && systemDark)) {
-                document.body.classList.add("dark");
-                themeToggle.textContent = "☀️";
-            }
+            const isDark = savedTheme ? savedTheme === "dark" : true;
+            document.body.classList.toggle("dark", isDark);
+            themeToggle.textContent = isDark ? "☀️" : "🌙";
 
             themeToggle.addEventListener("click", () => {
                 const isDark = document.body.classList.toggle("dark");
@@ -320,7 +318,7 @@
         // Depth-projected particle field: stars race toward the viewer and the
         // whole field parallaxes with the pointer. Pauses while the tab is hidden.
         const canvas = document.getElementById("particles");
-        if (canvas && !prefersReducedMotion) {
+        if (canvas && !prefersReducedMotion && canvas.getContext("2d")) {
             const ctx = canvas.getContext("2d");
             let width = 0;
             let height = 0;
@@ -328,6 +326,10 @@
             let pointerX = 0;
             let pointerY = 0;
             let running = true;
+            const getParticleHue = () => {
+                const hue = getComputedStyle(document.documentElement).getPropertyValue("--hue").trim();
+                return Number.parseFloat(hue) || 224;
+            };
 
             function resizeCanvas() {
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -362,6 +364,7 @@
                 const centerX = width / 2 + pointerX;
                 const centerY = height / 2 + pointerY;
                 const focal = width * 0.9;
+                const hue = getParticleHue();
 
                 for (const star of stars) {
                     star.pz = star.z;
@@ -386,14 +389,14 @@
                     const size = Math.max(0.4, depth * 2.1);
                     const alpha = 0.18 + depth * 0.55;
 
-                    ctx.strokeStyle = `hsla(224, 100%, ${58 + depth * 14}%, ${alpha})`;
+                    ctx.strokeStyle = `hsla(${hue}, 100%, ${58 + depth * 14}%, ${alpha})`;
                     ctx.lineWidth = size;
                     ctx.beginPath();
                     ctx.moveTo(psx, psy);
                     ctx.lineTo(sx, sy);
                     ctx.stroke();
 
-                    ctx.fillStyle = `hsla(224, 100%, ${64 + depth * 14}%, ${alpha})`;
+                    ctx.fillStyle = `hsla(${hue}, 100%, ${64 + depth * 14}%, ${alpha})`;
                     ctx.beginPath();
                     ctx.arc(sx, sy, size / 2, 0, Math.PI * 2);
                     ctx.fill();
@@ -416,20 +419,55 @@
         }
 
         // ---------------- 3D TILT SURFACES ----------------
+        // Includes CMS-rendered cards added after the initial page load.
         if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
-            document.querySelectorAll(".hero-card, .card, .article-card").forEach((surface) => {
+            const attachTilt = (surface) => {
+                if (!(surface instanceof HTMLElement) || surface.classList.contains("tilt-3d")) return;
+                let frame = 0;
+                let pointerX = 0.5;
+                let pointerY = 0.5;
                 surface.classList.add("tilt-3d");
-                surface.addEventListener("mousemove", (e) => {
+
+                surface.addEventListener("pointermove", (e) => {
                     const rect = surface.getBoundingClientRect();
-                    const px = (e.clientX - rect.left) / rect.width - 0.5;
-                    const py = (e.clientY - rect.top) / rect.height - 0.5;
-                    surface.style.transform =
-                        `perspective(900px) translate3d(0, -4px, 0) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg)`;
+                    if (!rect.width || !rect.height) return;
+                    pointerX = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+                    pointerY = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+                    if (frame) return;
+                    frame = requestAnimationFrame(() => {
+                        const rotateY = (pointerX - 0.5) * 9;
+                        const rotateX = (0.5 - pointerY) * 9;
+                        surface.style.setProperty("--tilt-x", `${(pointerX * 100).toFixed(1)}%`);
+                        surface.style.setProperty("--tilt-y", `${(pointerY * 100).toFixed(1)}%`);
+                        surface.style.transform =
+                            `perspective(1100px) translate3d(0, -3px, 0) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+                        frame = 0;
+                    });
                 }, { passive: true });
-                surface.addEventListener("mouseleave", () => {
+
+                surface.addEventListener("pointerleave", () => {
+                    if (frame) cancelAnimationFrame(frame);
+                    frame = 0;
                     surface.style.transform = "";
+                    surface.style.setProperty("--tilt-x", "50%");
+                    surface.style.setProperty("--tilt-y", "50%");
                 });
-            });
+            };
+
+            const tiltSelector = ".hero-card, .card, .project-card, .article-card";
+            document.querySelectorAll(tiltSelector).forEach(attachTilt);
+            if ("MutationObserver" in window) {
+                const tiltObserver = new MutationObserver((mutations) => {
+                    mutations.forEach((mutation) => {
+                        mutation.addedNodes.forEach((node) => {
+                            if (!(node instanceof HTMLElement)) return;
+                            if (node.matches(tiltSelector)) attachTilt(node);
+                            node.querySelectorAll(tiltSelector).forEach(attachTilt);
+                        });
+                    });
+                });
+                tiltObserver.observe(document.body, { childList: true, subtree: true });
+            }
         }
 
         // ---------------- COPY BUTTONS ON CODE BLOCKS ----------------

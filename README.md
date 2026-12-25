@@ -1,37 +1,29 @@
-# Hi, I'm Sahil 👋
+# Sahil.dev
 
-Aspiring software developer from Bangladesh 🇧🇩
-Future CSE student at Prime University.
+An interactive portfolio for Mohammed Sahil Hoda. The site uses semantic HTML,
+CSS, and JavaScript, with a Three.js scene for its WebGL atmosphere and orbital
+sculpture.
 
-## About Me
+## Run locally
 
-* Interested in **software development, AI, cybersecurity, and startups**
-* Currently learning **programming fundamentals**
-* Goal: build useful software and eventually start a **tech business**
-* Passionate about **technology, fitness, and continuous learning**
+The portfolio reads content from JSON files, so serve the folder over HTTP:
 
-## What I'm Learning
+```bash
+python -m http.server 8000
+```
 
-* Programming fundamentals
-* C / C++ and Python
-* Web development (HTML, CSS, JavaScript)
-* Computer science concepts
+Open `http://localhost:8000`. Three.js loads from jsDelivr. If WebGL or the CDN is
+unavailable, the site keeps its CSS surfaces and content.
 
-## Current Goals
+## Pages
 
-* Build small programming projects
-* Improve problem-solving skills
-* Grow my GitHub portfolio
-* Prepare for my CSE journey
+- `index.html` — introduction and selected work
+- `projects.html` — project gallery
+- `about.html` — background and skills
+- `blog.html` — technical notes
+- `contact.html` — contact options
 
-## Projects
+Project, blog, and site content lives in `data/`. `tools/` contains the existing
+data and site validation scripts.
 
-This repository will contain:
-
-* practice projects
-* coding experiments
-* things I build while learning
-
-## Connect With Me
-
-Website link : https://sahil2007bd.github.io/sahildev/
+See `UPGRADE_NOTES.md` for the latest visual and maintenance changes.

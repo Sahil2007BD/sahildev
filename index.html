@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sahil.dev — Software Developer &amp; CSE Student</title>
-    <meta name="description" content="Mohammed Sahil Hoda — Aspiring software developer and CSE student from Bangladesh shipping fast web apps, JavaScript tools, and Python projects.">
+    <meta name="description" content="Explore the work of Mohammed Sahil Hoda, a software developer and CSE student in Bangladesh building thoughtful web apps, interactive tools, and Python projects.">
     <meta name="author" content="Mohammed Sahil Hoda">
-    <meta name="theme-color" content="#3366ff">
+    <meta name="theme-color" content="#070b14">
     <link rel="canonical" href="https://sahil2007bd.github.io/sahildev/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Sahil.dev">
     <meta property="og:title" content="Sahil.dev — Software Developer &amp; CSE Student">
-    <meta property="og:description" content="Shipping fast, accessible web apps and Python tools. Explore live projects, technical notes, and book a build today.">
+    <meta property="og:description" content="Thoughtful web apps, interactive tools, and Python projects by Mohammed Sahil Hoda. Explore the work and get in touch.">
     <meta property="og:image" content="https://sahil2007bd.github.io/sahildev/Images/og-preview.png">
     <meta property="og:url" content="https://sahil2007bd.github.io/sahildev/index.html">
 
@@ -46,9 +46,9 @@
     }
     </script>
 </head>
-<body>
+<body class="dark">
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <canvas id="particles" aria-hidden="true"></canvas>
+    <canvas id="site-3d-atmosphere" aria-hidden="true"></canvas>
     <div id="scroll-progress" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
 
@@ -103,14 +103,14 @@
                     </div>
 
                     <h1 class="hero-title">
-                        Shipping <span class="gradient-text">real software</span><br>
-                        while others wait.
+                        I build <span class="gradient-text">useful software</span><br>
+                        that feels effortless.
                     </h1>
 
                     <p class="hero-typing"><span id="typing">Web Developer</span></p>
 
                     <p class="hero-lead" id="cms-hero-lead">
-                        I'm Mohammed Sahil Hoda — a CSE student from Bangladesh turning ideas into fast web apps, interactive tools, and clean code right now.
+                        I'm Mohammed Sahil Hoda, a software developer and CSE student in Bangladesh. I turn practical ideas into fast, thoughtful web apps and tools.
                     </p>
 
                     <div class="hero-actions">
@@ -120,6 +120,12 @@
                 </div>
 
                 <aside class="hero-card" aria-label="Developer profile summary">
+                    <div class="hero-3d-stage">
+                        <canvas id="hero-3d-canvas" aria-label="Interactive 3D orbital sculpture. Move your pointer to explore."></canvas>
+                        <div class="hero-float-chip chip-code"><span>JS</span><b>01</b></div>
+                        <div class="hero-float-chip chip-build"><span class="chip-pulse"></span> BUILDING</div>
+                        <div class="hero-stage-caption">AN INTERACTIVE DIGITAL STUDY</div>
+                    </div>
                     <div class="profile-header">
                         <img class="profile-pic" src="Images/profile.jpeg" alt="Portrait of Mohammed Sahil Hoda" width="84" height="84" decoding="async">
                         <div>
@@ -135,7 +141,7 @@
                         </div>
                         <div class="stat-box">
                             <span class="stat-num" id="cms-stat-active">2026</span>
-                            <span class="stat-label">Active</span>
+                            <span class="stat-label">Started</span>
                         </div>
                         <div class="stat-box">
                             <span class="stat-num" id="cms-stat-reply">&lt;24h</span>
@@ -153,21 +159,25 @@
                         <a href="https://www.instagram.com/sahil.zze/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
                             <i class="fa-brands fa-instagram"></i>
                         </a>
-                        <a href="https://wa.me/88001764233984" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp">
+                        <a href="https://wa.me/8801764233984" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp">
                             <i class="fa-brands fa-whatsapp"></i>
                         </a>
                     </div>
                 </aside>
             </div>
+            <a class="hero-scroll" href="#selected-work" aria-label="Scroll to selected work">
+                <span>Explore the work</span>
+                <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            </a>
         </section>
 
         <!-- FEATURED PROJECTS -->
-        <section class="section reveal-group">
+        <section class="section reveal-group" id="selected-work">
             <div class="container">
                 <div class="section-header">
                     <div>
                         <span class="section-eyebrow">01 · Selected Work</span>
-                        <h2>Built and deployed today</h2>
+                        <h2>Small ideas. Real products.</h2>
                     </div>
                     <a href="projects.html" class="btn-sm outline">View All Projects</a>
                 </div>
@@ -327,10 +337,11 @@
         </div>
     </footer>
 
-    <a href="https://wa.me/88001764233984" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <a href="https://wa.me/8801764233984" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
     <script src="main.js" defer></script>
+    <script type="module" src="scene3d.js"></script>
 </body>
 </html>

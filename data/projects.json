@@ -19,13 +19,13 @@
   {
     "id": "sahildev-portfolio",
     "title": "Sahil.dev Portfolio",
-    "description": "My personal portfolio engineered with a single-hue CSS token system, dark mode, 60fps canvas particles, and accessible focus rings.",
+    "description": "My personal portfolio with a custom Three.js orbital scene, accessible navigation, and a lightweight content system.",
     "role": "Solo build — design system, code, and content.",
     "status": "Live site",
     "highlights": [
-      "One hue drives every color, shadow, and border",
-      "GPU-friendly canvas background that pauses when hidden",
-      "Admin panel keeps the GitHub token in an encrypted local vault"
+      "Interactive orbital scene built with Three.js",
+      "Reduced-motion support and lightweight CSS fallbacks",
+      "Project and blog content managed in JSON"
     ],
     "image": "Images/sahildevwebpage.jpg",
     "github": "https://github.com/Sahil2007BD/sahildev",

@@ -1,3 +1,12 @@
+## 2026-12-25 — 3D visual refresh and maintenance fixes
+
+- Added a layered 3D hero scene and ambient 3D page-header elements.
+- Extended pointer tilt to project cards, including cards rendered later by the CMS.
+- Improved tilt performance with animation-frame scheduling and reduced-motion/touch safeguards.
+- Synced the particle field with the active accent hue and guarded unsupported canvas contexts.
+- Corrected WhatsApp click-to-chat links.
+- Added `UPGRADE_NOTES.md` with implementation and validation details.
+
 # Changelog
 
 ## 2026-12-25 — blueprint batch
