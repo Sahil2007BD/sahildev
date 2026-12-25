@@ -188,7 +188,7 @@
             </div>
         </section>
 
-        <section class="section car-game-section" aria-labelledby="drive-game-title"><div class="container"><div class="mini-game-card car-game-card"><div class="mini-game-copy"><span class="section-eyebrow">Arcade ? 30 seconds</span><h2 id="drive-game-title">Neon lane runner</h2><p>Dodge traffic, stay on the road, and see how far you can drive. Use ? ? or the buttons.</p><div class="mini-game-score">Score <strong id="drive-score" aria-live="polite">0</strong><span id="drive-time">30s</span></div><button class="btn" id="drive-start" type="button">Start driving</button><div class="drive-controls"><button type="button" id="drive-left" aria-label="Steer left">?</button><button type="button" id="drive-right" aria-label="Steer right">?</button></div></div><div class="drive-field" id="drive-field" aria-label="Neon lane driving game"><div class="drive-road"><i class="road-dash"></i><i class="road-dash"></i><i class="road-dash"></i><i class="road-dash"></i></div><div class="drive-car player-car" id="player-car">??</div><div class="drive-car traffic-car" id="traffic-car" hidden>??</div><span class="drive-hint" id="drive-hint">Ready to race?</span></div></div></div></section>
+        <section class="section car-game-section" aria-labelledby="drive-game-title"><div class="container"><div class="mini-game-card car-game-card"><div class="mini-game-copy"><span class="section-eyebrow">3D arcade racer</span><h2 id="drive-game-title">Neon circuit</h2><p>Race a neon-lit island circuit. Steer with the arrow keys or the controls below. Complete laps and avoid the track markers.</p><div class="mini-game-score">Laps <strong id="drive-score" aria-live="polite">0</strong><span id="drive-speed">0 km/h</span></div><button class="btn" id="drive-start" type="button">Start race</button><div class="drive-controls"><button type="button" id="drive-left" aria-label="Steer left">&#8592;</button><button type="button" id="drive-right" aria-label="Steer right">&#8594;</button></div><p class="drive-hint" id="drive-hint">Ready at the starting line</p></div><div class="drive-field" id="drive-field" aria-label="Interactive 3D racing circuit"><canvas id="drive-canvas" aria-label="3D neon island race track"></canvas><div class="drive-hud"><span>SAHIL CIRCUIT</span><span id="drive-status">READY</span></div></div></div></div></section>
 
         <!-- FEATURED PROJECTS -->
         <section class="section reveal-group" id="selected-work">
@@ -362,5 +362,6 @@
 
     <script src="main.js" defer></script>
     <script type="module" src="scene3d.js"></script>
+    <script type="module" src="car-game.js"></script>
 </body>
 </html>
