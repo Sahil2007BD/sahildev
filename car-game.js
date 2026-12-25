@@ -113,6 +113,24 @@ if (canvas) {
     }
     scene.add(car);
 
+    // Four roadside overlooks give the drive a clear, peaceful objective.
+    const overlookNames = ["Pine overlook", "Lake bend", "Highland viewpoint", "Home stretch"];
+    const overlookTs = [.2, .4, .6, .8];
+    const overlookMarkers = overlookTs.map((at, index) => {
+        const p = route.getPointAt(at), tangent = route.getTangentAt(at).normalize();
+        const right = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize();
+        const marker = new THREE.Group();
+        marker.position.copy(p).addScaledVector(right, index % 2 ? -7 : 7);
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(.09, .12, 2.25, 8), material(0x725c43));
+        post.position.y = 1.12; marker.add(post);
+        const sign = new THREE.Mesh(new THREE.BoxGeometry(1.55, .68, .12), material(0xe5e4d4, .7));
+        sign.position.set(0, 2.05, 0); marker.add(sign);
+        const badge = new THREE.Mesh(new THREE.SphereGeometry(.2, 12, 8), new THREE.MeshBasicMaterial({ color: 0x52d8ae }));
+        badge.position.set(0, 2.07, .09); marker.add(badge);
+        scene.add(marker);
+        return { at, marker, badge, name: overlookNames[index], reached: false };
+    });
+
     const controls={up:false,down:false,left:false,right:false}, keys=new Set();
     const buttons={up:document.getElementById("drive-forward"),down:document.getElementById("drive-brake"),left:document.getElementById("drive-left"),right:document.getElementById("drive-right")};
     for (const [name,button] of Object.entries(buttons)) if (button) {
@@ -124,15 +142,21 @@ if (canvas) {
     window.addEventListener("keyup",e=>keys.delete(e.key));
     window.addEventListener("blur",()=>{keys.clear();Object.keys(controls).forEach(k=>controls[k]=false);});
     const held=name=>controls[name]||Object.keys(keyMap).some(k=>keyMap[k]===name&&keys.has(k));
-    let t=.02, lane=0, speed=0, distance=0, driving=false, hasStarted=false;
-    const start=document.getElementById("drive-start"), speedLabel=document.getElementById("drive-speed"), distanceLabel=document.getElementById("drive-distance"), status=document.getElementById("drive-status"), map=document.getElementById("drive-minimap"), mapCtx=map?.getContext("2d");
-    start.addEventListener("click",()=>{driving=!driving;hasStarted=true;start.textContent=driving?"Pause the drive":"Continue driving";status.textContent=driving?"CRUISING":"PAUSED";document.getElementById("drive-hint").textContent=driving?"WASD or arrow keys · enjoy the road":"Take a moment, then continue whenever you like.";});
+    let t=.02, lane=0, speed=0, distance=0, driving=false, hasStarted=false, stops=0, toastUntil=0;
+    const start=document.getElementById("drive-start"), reset=document.getElementById("drive-reset"), speedLabel=document.getElementById("drive-speed"), distanceLabel=document.getElementById("drive-distance"), status=document.getElementById("drive-status"), objective=document.getElementById("drive-objective"), stopsLabel=document.getElementById("drive-stops"), toast=document.getElementById("drive-toast"), map=document.getElementById("drive-minimap"), mapCtx=map?.getContext("2d");
+    function resetDrive(){t=.02;lane=0;speed=0;distance=0;stops=0;driving=false;hasStarted=false;overlookMarkers.forEach(o=>{o.reached=false;o.badge.material.color.set(0x52d8ae);});start.textContent="Start the drive";status.textContent="PARKED";distanceLabel.textContent="Distance 0.0 km";speedLabel.textContent="0 km/h";objective.textContent="Route: Highland Loop";stopsLabel.textContent="Overlooks 0 / 4";toast.textContent="";}
+    start.addEventListener("click",()=>{if(stops===4)resetDrive();driving=!driving;hasStarted=true;start.textContent=driving?"Pause the drive":"Continue driving";status.textContent=driving?"CRUISING":"PAUSED";document.getElementById("drive-hint").textContent=driving?"WASD or arrow keys to drive. Visit each overlook, then return home.":"Paused. Continue whenever you are ready.";});
+    reset.addEventListener("click",resetDrive);
     function resize(){const w=field.clientWidth,h=field.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
     new ResizeObserver(resize).observe(field); resize();
     const clock=new THREE.Clock(); let last=0;
-    function updateMap(){if(!mapCtx)return;mapCtx.clearRect(0,0,map.width,map.height);mapCtx.fillStyle="rgba(13,25,34,.88)";mapCtx.fillRect(0,0,map.width,map.height);mapCtx.beginPath();centerSamples.forEach((p,i)=>{const x=90+p.x*.68,y=66+p.z*.68;i?mapCtx.lineTo(x,y):mapCtx.moveTo(x,y);});mapCtx.closePath();mapCtx.strokeStyle="#d6e3d1";mapCtx.lineWidth=5;mapCtx.lineCap="round";mapCtx.stroke();const p=route.getPointAt(t),x=90+p.x*.68,y=66+p.z*.68;mapCtx.beginPath();mapCtx.arc(x,y,5,0,Math.PI*2);mapCtx.fillStyle="#f0a77f";mapCtx.fill();}
-    function frame(now=0){requestAnimationFrame(frame);if(now-last<32)return;last=now;const dt=Math.min(clock.getDelta(),.06);if(driving){const gas=held("up"),reverse=held("down"),turn=(held("right")?1:0)-(held("left")?1:0);if(gas)speed=Math.min(22,speed+9*dt);else if(reverse)speed=Math.max(-7,speed-12*dt);else speed*=Math.pow(.982,dt*60);if(Math.abs(speed)<.03)speed=0;lane=THREE.MathUtils.clamp(lane+turn*dt*3.2,-2.7,2.7);t=(t+speed*dt/routeLength+1)%1;distance+=Math.abs(speed)*dt;}
-        const p=route.getPointAt(t), tangent=route.getTangentAt(t).normalize(), right=new THREE.Vector3(-tangent.z,0,tangent.x).normalize();const position=p.clone().addScaledVector(right,lane);car.position.copy(position);car.position.y+=.1;car.rotation.y=Math.atan2(-tangent.x,-tangent.z);car.rotation.z=THREE.MathUtils.damp(car.rotation.z,-(held("left")?1:held("right")?-1:0)*.045,3,dt);speedLabel.textContent=`${Math.round(Math.abs(speed)*3.6)} km/h`;distanceLabel.textContent=`Distance ${(distance/1000).toFixed(1)} km`;status.textContent=driving?(Math.abs(lane)>2.25?"SLOW DOWN":"CRUISING"):(hasStarted?"PAUSED":"PARKED");
+    function updateMap(){if(!mapCtx)return;mapCtx.clearRect(0,0,map.width,map.height);mapCtx.fillStyle="rgba(13,25,34,.9)";mapCtx.fillRect(0,0,map.width,map.height);mapCtx.beginPath();centerSamples.forEach((p,i)=>{const x=90+p.x*.68,y=66+p.z*.68;i?mapCtx.lineTo(x,y):mapCtx.moveTo(x,y);});mapCtx.closePath();mapCtx.strokeStyle="#d6e3d1";mapCtx.lineWidth=5;mapCtx.lineCap="round";mapCtx.stroke();overlookMarkers.forEach(o=>{const p=route.getPointAt(o.at);mapCtx.beginPath();mapCtx.arc(90+p.x*.68,66+p.z*.68,4,0,Math.PI*2);mapCtx.fillStyle=o.reached?"#61e4bf":"#f2d58a";mapCtx.fill();});const p=route.getPointAt(t);mapCtx.beginPath();mapCtx.arc(90+p.x*.68,66+p.z*.68,5,0,Math.PI*2);mapCtx.fillStyle="#ff896c";mapCtx.fill();}
+    function crossed(from,to,mark){return to>=from?mark>from&&mark<=to:mark>from||mark<=to;}
+    function frame(now=0){requestAnimationFrame(frame);if(now-last<32)return;last=now;const dt=Math.min(clock.getDelta(),.06);if(driving){const oldT=t,gas=held("up"),brake=held("down"),turn=(held("right")?1:0)-(held("left")?1:0);if(gas)speed=Math.min(22,speed+8*dt);else if(brake)speed=Math.max(-7,speed-(speed>0?15:7)*dt);else speed*=Math.pow(.986,dt*60);if(Math.abs(speed)<.04)speed=0;const roadLimit=3.45;if(Math.abs(lane)>roadLimit)speed*=Math.pow(.91,dt*60);lane=THREE.MathUtils.clamp(lane+turn*dt*(.8+Math.abs(speed)*.11),-4.15,4.15);t=(t+speed*dt/routeLength+1)%1;distance+=Math.abs(speed)*dt;
+            if(speed>0){overlookMarkers.forEach(o=>{if(!o.reached&&crossed(oldT,t,o.at)){o.reached=true;o.badge.material.color.set(0xf2d58a);stops++;toast.textContent=`Overlook reached: ${o.name}`;toastUntil=now+2200;objective.textContent=stops<4?`Next stop: ${overlookMarkers[stops].name}`:"All overlooks visited. Head home!";stopsLabel.textContent=`Overlooks ${stops} / 4`;}});if(stops===4&&crossed(oldT,t,.02)){driving=false;speed=0;hasStarted=true;start.textContent="Drive again";status.textContent="HOME · COMPLETE";objective.textContent="You made it home. Nice drive.";toast.textContent="Highland Loop complete";toastUntil=now+5000;}}
+        }
+        if(toast&&now>toastUntil)toast.textContent="";
+        const p=route.getPointAt(t), tangent=route.getTangentAt(t).normalize(), right=new THREE.Vector3(-tangent.z,0,tangent.x).normalize();const position=p.clone().addScaledVector(right,lane);car.position.copy(position);car.position.y+=.1;const steer=(held("right")?1:0)-(held("left")?1:0);car.rotation.y=Math.atan2(-tangent.x,-tangent.z)+THREE.MathUtils.clamp(steer*Math.min(Math.abs(speed)/22,.7)*.28,-.25,.25);car.rotation.z=THREE.MathUtils.damp(car.rotation.z,-steer*Math.min(Math.abs(speed)/22,1)*.035,3,dt);speedLabel.textContent=`${Math.round(Math.abs(speed)*3.6)} km/h`;distanceLabel.textContent=`Distance ${(distance/1000).toFixed(2)} km`;status.textContent=driving?(Math.abs(lane)>3.45?"OFF ROAD · SLOW":"CRUISING"):(hasStarted?(stops===4?"HOME · COMPLETE":"PAUSED"):"PARKED");
         const desired=p.clone().addScaledVector(tangent,-12).add(new THREE.Vector3(0,6.4,0));camera.position.lerp(desired,.09);camera.lookAt(position.clone().addScaledVector(tangent,7));updateMap();renderer.render(scene,camera);
     }
     frame();
