@@ -98,18 +98,35 @@ if (canvas) {
     const paint = new THREE.MeshPhysicalMaterial({ color: 0xd8e5e2, metalness: .38, roughness: .27, clearcoat: .8 });
     const glass = new THREE.MeshPhysicalMaterial({ color: 0x45616a, metalness: .25, roughness: .16, transparent: true, opacity: .87 });
     const tire = material(0x171c20, .94), alloy = material(0xb9c8c4, .28, .78);
+    const wheelMeshes=[];
     const body = new THREE.Mesh(new THREE.BoxGeometry(2.18,.68,4.45), paint); body.position.y=.78; body.castShadow=true; car.add(body);
-    const hood = new THREE.Mesh(new THREE.BoxGeometry(1.98,.25,1.52), paint); hood.position.set(0,1.16,-1.28); car.add(hood);
+    const hood = new THREE.Mesh(new THREE.BoxGeometry(1.98,.25,1.52), paint); hood.position.set(0,1.16,-1.28); hood.castShadow=true; car.add(hood);
+    const trunk = new THREE.Mesh(new THREE.BoxGeometry(1.96,.23,.95), paint); trunk.position.set(0,1.14,1.57); car.add(trunk);
     const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.58,.76,1.82), glass); cabin.position.set(0,1.37,.22); cabin.castShadow=true; car.add(cabin);
     const roof = new THREE.Mesh(new THREE.BoxGeometry(1.48,.15,1.12), paint); roof.position.set(0,1.78,.25); car.add(roof);
+    const darkTrim=material(0x172329,.4,.28), grilleMat=material(0x20292c,.42,.5);
+    const bumperFront=new THREE.Mesh(new THREE.BoxGeometry(2.08,.16,.18),darkTrim);bumperFront.position.set(0,.47,-2.25);car.add(bumperFront);
+    const bumperRear=new THREE.Mesh(new THREE.BoxGeometry(2.08,.16,.18),darkTrim);bumperRear.position.set(0,.47,2.25);car.add(bumperRear);
+    const grille=new THREE.Mesh(new THREE.BoxGeometry(.76,.24,.045),grilleMat);grille.position.set(0,.79,-2.25);car.add(grille);
+    for(let i=0;i<4;i++){const slat=new THREE.Mesh(new THREE.BoxGeometry(.63,.018,.055),alloy);slat.position.set(0,.7+i*.055,-2.28);car.add(slat);}
+    for(const x of [-1.1,1.1]){const skirt=new THREE.Mesh(new THREE.BoxGeometry(.09,.19,2.5),darkTrim);skirt.position.set(x,.48,0);car.add(skirt);}
+    // Side glass, belt-line trim, handles and mirrors add readable real-car detail.
+    for(const side of [-1,1]){
+        for(const z of [-.28,.62]){const window=new THREE.Mesh(new THREE.BoxGeometry(.035,.42,.69),glass);window.position.set(side*.802,1.47,z);car.add(window);}
+        const belt=new THREE.Mesh(new THREE.BoxGeometry(.035,.045,1.8),alloy);belt.position.set(side*.807,1.05,.2);car.add(belt);
+        for(const z of [-.72,.58]){const handle=new THREE.Mesh(new THREE.BoxGeometry(.045,.055,.2),darkTrim);handle.position.set(side*1.105,1.03,z);car.add(handle);}
+        const mirror=new THREE.Mesh(new THREE.BoxGeometry(.19,.14,.26),paint);mirror.position.set(side*1.06,1.35,-.66);mirror.castShadow=true;car.add(mirror);
+    }
     for (const x of [-1.02,1.02]) for (const z of [-1.32,1.32]) {
-        const wheel = new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.25,18), tire); wheel.rotation.z=Math.PI/2; wheel.position.set(x,.46,z); wheel.castShadow=true; car.add(wheel);
-        const rim = new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.27,18), alloy); rim.rotation.z=Math.PI/2; rim.position.set(x*1.01,.46,z); car.add(rim);
+        const wheel = new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.25,24), tire); wheel.rotation.z=Math.PI/2; wheel.position.set(x,.46,z); wheel.castShadow=true; car.add(wheel);wheelMeshes.push(wheel);
+        const rim = new THREE.Mesh(new THREE.CylinderGeometry(.245,.245,.27,24), alloy); rim.rotation.z=Math.PI/2; rim.position.set(x*1.01,.46,z); car.add(rim);
+        for(let spoke=0;spoke<5;spoke++){const bar=new THREE.Mesh(new THREE.BoxGeometry(.045,.21,.04),material(0xd3ddda,.25,.82));bar.position.set(x*1.02,.46,z);bar.rotation.x=spoke*Math.PI/5;bar.rotation.z=Math.PI/2;car.add(bar);}
+        const hub=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.29,14),darkTrim);hub.rotation.z=Math.PI/2;hub.position.set(x*1.025,.46,z);car.add(hub);
     }
     for (const x of [-.69,.69]) {
-        const head = new THREE.Mesh(new THREE.BoxGeometry(.42,.13,.06), new THREE.MeshBasicMaterial({color:0xfff3cd})); head.position.set(x,.88,-2.14); car.add(head);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(.48,.16,.07), new THREE.MeshPhysicalMaterial({color:0xfff3d1,emissive:0x4b3a1e,emissiveIntensity:.55,roughness:.2,clearcoat:1})); head.position.set(x,.88,-2.14); car.add(head);
         const beam = new THREE.SpotLight(0xffedc8, 18, 22, .38, .6, 1.4); beam.position.set(x,.85,-1.95); beam.target.position.set(x,.2,-15); car.add(beam,beam.target);
-        const tail = new THREE.Mesh(new THREE.BoxGeometry(.44,.13,.06), new THREE.MeshBasicMaterial({color:0xc95b50})); tail.position.set(x,.83,2.14); car.add(tail);
+        const tail = new THREE.Mesh(new THREE.BoxGeometry(.48,.16,.07), new THREE.MeshPhysicalMaterial({color:0xef4e43,emissive:0x8f160d,emissiveIntensity:.45,roughness:.22,clearcoat:1})); tail.position.set(x,.83,2.14); car.add(tail);
     }
     scene.add(car);
 
@@ -156,7 +173,7 @@ if (canvas) {
             if(speed>0){overlookMarkers.forEach(o=>{if(!o.reached&&crossed(oldT,t,o.at)){o.reached=true;o.badge.material.color.set(0xf2d58a);stops++;toast.textContent=`Overlook reached: ${o.name}`;toastUntil=now+2200;objective.textContent=stops<4?`Next stop: ${overlookMarkers[stops].name}`:"All overlooks visited. Head home!";stopsLabel.textContent=`Overlooks ${stops} / 4`;}});if(stops===4&&crossed(oldT,t,.02)){driving=false;speed=0;hasStarted=true;start.textContent="Drive again";status.textContent="HOME · COMPLETE";objective.textContent="You made it home. Nice drive.";toast.textContent="Highland Loop complete";toastUntil=now+5000;}}
         }
         if(toast&&now>toastUntil)toast.textContent="";
-        const p=route.getPointAt(t), tangent=route.getTangentAt(t).normalize(), right=new THREE.Vector3(-tangent.z,0,tangent.x).normalize();const position=p.clone().addScaledVector(right,lane);car.position.copy(position);car.position.y+=.1;const steer=(held("right")?1:0)-(held("left")?1:0);car.rotation.y=Math.atan2(-tangent.x,-tangent.z)+THREE.MathUtils.clamp(steer*Math.min(Math.abs(speed)/22,.7)*.28,-.25,.25);car.rotation.z=THREE.MathUtils.damp(car.rotation.z,-steer*Math.min(Math.abs(speed)/22,1)*.035,3,dt);speedLabel.textContent=`${Math.round(Math.abs(speed)*3.6)} km/h`;distanceLabel.textContent=`Distance ${(distance/1000).toFixed(2)} km`;status.textContent=driving?(Math.abs(lane)>3.45?"OFF ROAD · SLOW":"CRUISING"):(hasStarted?(stops===4?"HOME · COMPLETE":"PAUSED"):"PARKED");
+        const p=route.getPointAt(t), tangent=route.getTangentAt(t).normalize(), right=new THREE.Vector3(-tangent.z,0,tangent.x).normalize();const position=p.clone().addScaledVector(right,lane);car.position.copy(position);car.position.y+=.1;wheelMeshes.forEach(w=>{w.rotation.x+=speed*dt/.39;});const steer=(held("right")?1:0)-(held("left")?1:0);car.rotation.y=Math.atan2(-tangent.x,-tangent.z)+THREE.MathUtils.clamp(steer*Math.min(Math.abs(speed)/22,.7)*.28,-.25,.25);car.rotation.z=THREE.MathUtils.damp(car.rotation.z,-steer*Math.min(Math.abs(speed)/22,1)*.035,3,dt);speedLabel.textContent=`${Math.round(Math.abs(speed)*3.6)} km/h`;distanceLabel.textContent=`Distance ${(distance/1000).toFixed(2)} km`;status.textContent=driving?(Math.abs(lane)>3.45?"OFF ROAD · SLOW":"CRUISING"):(hasStarted?(stops===4?"HOME · COMPLETE":"PAUSED"):"PARKED");
         const desired=p.clone().addScaledVector(tangent,-12).add(new THREE.Vector3(0,6.4,0));camera.position.lerp(desired,.09);camera.lookAt(position.clone().addScaledVector(tangent,7));updateMap();renderer.render(scene,camera);
     }
     frame();
