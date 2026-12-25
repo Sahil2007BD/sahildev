@@ -117,6 +117,60 @@
         }
     }
 
+    // ---------------- CONTENT VALIDATION (matches data/SCHEMA.md & tools/validate_data.py) ----------------
+    function textLen(value) {
+        return typeof value === "string" ? value.trim().length : 0;
+    }
+
+    function rangeProblem(label, value, lo, hi) {
+        const n = textLen(value);
+        if (n < lo) return `${label} must be at least ${lo} characters.`;
+        if (n > hi) return `${label} must be at most ${hi} characters.`;
+        return "";
+    }
+
+    function validateProjectItem(item) {
+        if (!/^[a-z0-9-]{2,60}$/.test(item.id || "")) {
+            return "Project id must be 2-60 characters: lowercase letters, numbers, and dashes.";
+        }
+        return rangeProblem("Project title", item.title, 2, 90)
+            || rangeProblem("Project description", item.description, 20, 400)
+            || rangeProblem("Project role", item.role, 0, 160)
+            || rangeProblem("Project status", item.status, 0, 24)
+            || rangeProblem("Image path", item.image, 1, 300)
+            || ((item.tags || []).length > 8 ? "Use at most 8 tech tags." : "")
+            || ((item.tags || []).some((t) => textLen(t) > 24 || !t.trim()) ? "Each tag must be 1-24 characters." : "")
+            || ((item.highlights || []).length > 5 ? "Use at most 5 highlight bullets." : "")
+            || ((item.highlights || []).some((h) => textLen(h) > 160 || textLen(h) < 4) && (item.highlights || []).length > 0
+                ? "Each highlight must be 4-160 characters." : "");
+    }
+
+    function validateBlogPost(post) {
+        if (!/^[a-z0-9-]{2,60}$/.test(post.id || "")) {
+            return "Post id must be 2-60 characters: lowercase letters, numbers, and dashes.";
+        }
+        if (post.updated && !/^\d{4}-\d{2}-\d{2}$/.test(post.updated)) {
+            return "Updated date must look like YYYY-MM-DD.";
+        }
+        return rangeProblem("Post title", post.title, 2, 90)
+            || rangeProblem("Category badge", post.category, 2, 48)
+            || rangeProblem("Read time", post.readTime, 2, 24)
+            || rangeProblem("Summary", post.summary, 20, 200)
+            || rangeProblem("Article body", post.body, 40, 1200)
+            || rangeProblem("Code snippet", post.codeSnippet, 0, 800)
+            || rangeProblem("Highlight quote", post.quote, 0, 240);
+    }
+
+    function validateSiteSettings(site) {
+        return rangeProblem("Availability status", site.hero && site.hero.status, 3, 80)
+            || rangeProblem("Hero lead copy", site.hero && site.hero.lead, 20, 320)
+            || rangeProblem("Shipped stat", site.stats && site.stats.shipped, 1, 16)
+            || rangeProblem("Active stat", site.stats && site.stats.active, 1, 16)
+            || rangeProblem("Reply stat", site.stats && site.stats.reply, 1, 16)
+            || rangeProblem("Home quote", site.quote && site.quote.text, 10, 320)
+            || rangeProblem("Quote author", site.quote && site.quote.author, 0, 80);
+    }
+
     function utf8ToBase64(str) {
         const bytes = new TextEncoder().encode(str);
         let bin = "";
@@ -536,13 +590,17 @@
 
         // Form column
         const editing = session.editingProjectIndex >= 0 ? session.projects[session.editingProjectIndex] : null;
-        const titleIn = el("input", { type: "text", required: "true", value: editing ? editing.title : "" });
-        const descIn = el("textarea", { rows: "3", required: "true" });
+        const titleIn = el("input", { type: "text", required: "true", maxlength: "90", value: editing ? editing.title : "" });
+        const descIn = el("textarea", { rows: "3", required: "true", maxlength: "400" });
         descIn.value = editing ? editing.description : "";
-        const imgIn = el("input", { type: "text", placeholder: "Images/project.png or https://...", value: editing ? editing.image : "Images/sahildevwebpage.jpg" });
-        const ghIn = el("input", { type: "url", placeholder: "https://github.com/...", value: editing ? editing.github : "" });
-        const demoIn = el("input", { type: "url", placeholder: "https://...", value: editing ? editing.demo : "" });
-        const tagsIn = el("input", { type: "text", placeholder: "JavaScript, HTML5, CSS3", value: editing ? (editing.tags || []).join(", ") : "" });
+        const roleIn = el("input", { type: "text", maxlength: "160", placeholder: "What you personally built and tested", value: editing ? (editing.role || "") : "" });
+        const statusIn = el("input", { type: "text", maxlength: "24", placeholder: "Live demo / Live site / Source code", value: editing ? (editing.status || "") : "Live demo" });
+        const hlIn = el("textarea", { rows: "3", maxlength: "800", placeholder: "One evidence bullet per line (max 5)" });
+        hlIn.value = editing ? (editing.highlights || []).join("\n") : "";
+        const imgIn = el("input", { type: "text", maxlength: "300", placeholder: "Images/project.png or https://...", value: editing ? editing.image : "Images/sahildevwebpage.jpg" });
+        const ghIn = el("input", { type: "url", maxlength: "300", placeholder: "https://github.com/...", value: editing ? editing.github : "" });
+        const demoIn = el("input", { type: "url", maxlength: "300", placeholder: "https://...", value: editing ? editing.demo : "" });
+        const tagsIn = el("input", { type: "text", maxlength: "200", placeholder: "JavaScript, HTML5, CSS3", value: editing ? (editing.tags || []).join(", ") : "" });
         const featIn = el("input", { type: "checkbox" });
         featIn.checked = editing ? Boolean(editing.featured) : true;
 
@@ -564,12 +622,22 @@
                         id: editing ? editing.id : titleIn.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
                         title: titleIn.value.trim(),
                         description: descIn.value.trim(),
+                        role: roleIn.value.trim(),
+                        status: statusIn.value.trim(),
+                        highlights: hlIn.value.split("\n").map((line) => line.trim()).filter(Boolean).slice(0, 5),
                         image: imgVal || "Images/sahildevwebpage.jpg",
                         github: ghVal,
                         demo: demoVal,
                         tags: tagsIn.value.split(",").map((t) => t.trim()).filter(Boolean),
                         featured: featIn.checked
                     };
+                    const duplicate = !editing && session.projects.some((p) => p.id === item.id);
+                    const problem = validateProjectItem(item)
+                        || (duplicate ? `A project with id "${item.id}" already exists.` : "");
+                    if (problem) {
+                        renderDashboard(problem, true);
+                        return;
+                    }
                     submitBtn.disabled = true;
                     submitBtn.textContent = "Committing to GitHub...";
                     try {
@@ -588,6 +656,9 @@
             }, [
                 el("div", { class: "field" }, [el("label", { text: "Project Title" }), titleIn]),
                 el("div", { class: "field" }, [el("label", { text: "Description" }), descIn]),
+                el("div", { class: "field" }, [el("label", { text: "Your Exact Role" }), roleIn]),
+                el("div", { class: "field" }, [el("label", { text: "Status Badge" }), statusIn]),
+                el("div", { class: "field" }, [el("label", { text: "Evidence Highlights (one per line)" }), hlIn]),
                 el("div", { class: "field" }, [el("label", { text: "Image Path or URL" }), imgIn]),
                 el("div", { class: "field" }, [el("label", { text: "GitHub URL" }), ghIn]),
                 el("div", { class: "field" }, [el("label", { text: "Live Demo URL (optional)" }), demoIn]),
@@ -656,16 +727,16 @@
         });
 
         const editing = session.editingBlogIndex >= 0 ? session.blogs[session.editingBlogIndex] : null;
-        const titleIn = el("input", { type: "text", required: "true", value: editing ? editing.title : "" });
-        const catIn = el("input", { type: "text", placeholder: "04 · Engineering", required: "true", value: editing ? editing.category : "" });
-        const timeIn = el("input", { type: "text", placeholder: "4 min read", required: "true", value: editing ? editing.readTime : "4 min read" });
-        const sumIn = el("textarea", { rows: "2", required: "true" });
+        const titleIn = el("input", { type: "text", required: "true", maxlength: "90", value: editing ? editing.title : "" });
+        const catIn = el("input", { type: "text", maxlength: "48", placeholder: "04 · Engineering", required: "true", value: editing ? editing.category : "" });
+        const timeIn = el("input", { type: "text", maxlength: "24", placeholder: "4 min read", required: "true", value: editing ? editing.readTime : "4 min read" });
+        const sumIn = el("textarea", { rows: "2", required: "true", maxlength: "200" });
         sumIn.value = editing ? editing.summary : "";
-        const bodyIn = el("textarea", { rows: "4", required: "true" });
+        const bodyIn = el("textarea", { rows: "4", required: "true", maxlength: "1200" });
         bodyIn.value = editing ? editing.body : "";
-        const codeIn = el("textarea", { rows: "3", class: "mono", placeholder: "Optional code snippet" });
+        const codeIn = el("textarea", { rows: "3", class: "mono", maxlength: "800", placeholder: "Optional code snippet" });
         codeIn.value = editing ? (editing.codeSnippet || "") : "";
-        const quoteIn = el("input", { type: "text", placeholder: "Optional hanging quote", value: editing ? (editing.quote || "") : "" });
+        const quoteIn = el("input", { type: "text", maxlength: "240", placeholder: "Optional hanging quote", value: editing ? (editing.quote || "") : "" });
 
         const blogSubmitBtn = el("button", { type: "submit", class: "btn", text: editing ? "Save & Commit" : "Publish to GitHub" });
         const formCard = el("div", { class: "card highlight", id: "admin-editor-form" }, [
@@ -678,12 +749,20 @@
                         id: editing ? editing.id : titleIn.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
                         category: catIn.value.trim(),
                         readTime: timeIn.value.trim(),
+                        updated: editing && editing.updated ? editing.updated : new Date().toISOString().slice(0, 10),
                         title: titleIn.value.trim(),
                         summary: sumIn.value.trim(),
                         body: bodyIn.value.trim(),
                         codeSnippet: codeIn.value,
                         quote: quoteIn.value.trim()
                     };
+                    const duplicatePost = !editing && session.blogs.some((p) => p.id === post.id);
+                    const postProblem = validateBlogPost(post)
+                        || (duplicatePost ? `A post with id "${post.id}" already exists.` : "");
+                    if (postProblem) {
+                        renderDashboard(postProblem, true);
+                        return;
+                    }
                     blogSubmitBtn.disabled = true;
                     blogSubmitBtn.textContent = "Committing to GitHub...";
                     try {
@@ -726,15 +805,15 @@
 
     function renderSiteTab() {
         const site = session.site || { hero: {}, stats: {}, quote: {} };
-        const statusIn = el("input", { type: "text", required: "true", value: site.hero.status || "" });
-        const leadIn = el("textarea", { rows: "3", required: "true" });
+        const statusIn = el("input", { type: "text", required: "true", maxlength: "80", value: site.hero.status || "" });
+        const leadIn = el("textarea", { rows: "3", required: "true", maxlength: "320" });
         leadIn.value = site.hero.lead || "";
-        const shippedIn = el("input", { type: "text", value: site.stats.shipped || "05+" });
-        const activeIn = el("input", { type: "text", value: site.stats.active || "2026" });
-        const replyIn = el("input", { type: "text", value: site.stats.reply || "<24h" });
-        const quoteTextIn = el("textarea", { rows: "2" });
+        const shippedIn = el("input", { type: "text", maxlength: "16", value: site.stats.shipped || "05+" });
+        const activeIn = el("input", { type: "text", maxlength: "16", value: site.stats.active || "2026" });
+        const replyIn = el("input", { type: "text", maxlength: "16", value: site.stats.reply || "<24h" });
+        const quoteTextIn = el("textarea", { rows: "2", maxlength: "320" });
         quoteTextIn.value = site.quote.text || "";
-        const quoteAuthorIn = el("input", { type: "text", value: site.quote.author || "" });
+        const quoteAuthorIn = el("input", { type: "text", maxlength: "80", value: site.quote.author || "" });
 
         const siteSubmitBtn = el("button", { type: "submit", class: "btn", text: "Save Site Settings to GitHub" });
         const card = el("div", { class: "card highlight" }, [
@@ -752,6 +831,13 @@
                             stats: { shipped: shippedIn.value.trim(), active: activeIn.value.trim(), reply: replyIn.value.trim() },
                             quote: { text: quoteTextIn.value.trim(), author: quoteAuthorIn.value.trim() }
                         };
+                        const siteProblem = validateSiteSettings(session.site);
+                        if (siteProblem) {
+                            siteSubmitBtn.disabled = false;
+                            siteSubmitBtn.textContent = "Save Site Settings to GitHub";
+                            renderDashboard(siteProblem, true);
+                            return;
+                        }
                         await saveRepoFile("data/site.json", session.site, "chore(admin): update site settings");
                         renderDashboard("Site settings saved and committed to GitHub!");
                     } catch (err) {

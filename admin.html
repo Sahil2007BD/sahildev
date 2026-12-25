@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Vault — Sahil.dev</title>
     <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Private admin vault for Sahil.dev content management. Sign-in required.">
+    <link rel="canonical" href="https://sahil2007bd.github.io/sahildev/admin.html">
     <meta name="theme-color" content="#3366ff">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' https: data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self';">
 
@@ -88,6 +90,7 @@
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="navbar" id="navbar">
         <div class="container navbar-inner">
             <a href="index.html" class="logo">
@@ -96,6 +99,7 @@
             </a>
 
             <div class="nav-right">
+                <nav aria-label="Main navigation">
                 <ul class="nav-links" id="nav-links">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
@@ -103,6 +107,14 @@
                     <li><a href="blog.html">Blog</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
+                </nav>
+
+                <button id="palette-toggle" type="button" class="nav-tool" aria-label="Open command palette (Ctrl+K)" title="Search the site (Ctrl+K)">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                </button>
+                <button id="accent-picker" type="button" class="nav-tool" aria-label="Choose accent color" aria-haspopup="true" aria-expanded="false" title="Accent color">
+                    <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                </button>
 
                 <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
                     <span></span>
@@ -115,7 +127,7 @@
         </div>
     </header>
 
-    <main class="admin-shell">
+    <main id="main-content" class="admin-shell">
         <div class="container" id="admin-root">
             <noscript>
                 <div class="card vault-card">
@@ -126,7 +138,7 @@
         </div>
     </main>
 
-    <script src="main.js"></script>
-    <script src="admin.js"></script>
+    <script src="main.js" defer></script>
+    <script src="admin.js" defer></script>
 </body>
 </html>
