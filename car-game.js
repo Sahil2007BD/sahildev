@@ -28,10 +28,11 @@ if(canvas){
  const roof=new THREE.Mesh(new THREE.BoxGeometry(1.43,.12,.9),shell);roof.position.set(0,1.5,.23);car.add(roof);
  for(const x of [-.99,.99])for(const z of [-1.18,1.18]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.24,14),rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.42,z);wheel.castShadow=true;car.add(wheel);}
  for(const x of [-.66,.66]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.42,.16,.08),new THREE.MeshBasicMaterial({color:0xc7f1ff}));lamp.position.set(x,.83,-1.94);car.add(lamp);const tail=new THREE.Mesh(new THREE.BoxGeometry(.42,.14,.08),new THREE.MeshBasicMaterial({color:0xff302b}));tail.position.set(x,.78,1.94);car.add(tail);}
- scene.add(car);
+ scene.add(car); car.position.set(0,0,-14.1);
  const rival=new THREE.Group();const rb=new THREE.Mesh(new THREE.BoxGeometry(1.8,.55,3.2),mat(0x34a8ff,.3,.5,0x061f42));rb.position.y=.62;rival.add(rb);const rc=new THREE.Mesh(new THREE.BoxGeometry(1.35,.58,1.4),glass);rc.position.set(0,1,.1);rival.add(rc);scene.add(rival);
  const clock=new THREE.Clock();let angle=-Math.PI/2,lap=0,elapsed=0,playing=false,steer=0,oldAngle=angle,lapIndex=0;const keys=new Set();
  function resize(){const w=field.clientWidth,h=field.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(field);resize();
+ camera.position.set(-9,6.4,0); camera.lookAt(0,.5,0); renderer.render(scene,camera);
  function keydown(e){if(["ArrowLeft","ArrowRight","a","d","A","D"].includes(e.key)){e.preventDefault();keys.add(e.key);}}function keyup(e){keys.delete(e.key);}window.addEventListener("keydown",keydown);window.addEventListener("keyup",keyup);
  const press=(dir)=>{steer=dir;setTimeout(()=>{if(steer===dir)steer=0;},180)};left.addEventListener("pointerdown",()=>press(-1));right.addEventListener("pointerdown",()=>press(1));
  start.addEventListener("click",()=>{playing=true;elapsed=0;lap=0;angle=-Math.PI/2;oldAngle=angle;lapIndex=0;score.textContent="0";status.textContent="RACE ON";hint.textContent="Follow the circuit and complete laps";start.textContent="Restart race";});
