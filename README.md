@@ -12,8 +12,9 @@ The portfolio reads content from JSON files, so serve the folder over HTTP:
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000`. Three.js loads from jsDelivr. If WebGL or the CDN is
-unavailable, the site keeps its CSS surfaces and content.
+Open `http://localhost:8000`. Three.js loads from jsDelivr. Do not open `index.html`
+directly as a `file://` URL: browsers block ES module imports from local files, so
+the live WebGL sculpture cannot load. The CSS terminal artwork remains as a fallback.
 
 ## Pages
 

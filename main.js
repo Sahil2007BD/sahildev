@@ -487,6 +487,15 @@
         }
 
         // ---------------- COPY BUTTONS ON CODE BLOCKS ----------------
+        const copyEmailButton = document.getElementById("copy-email");
+        if (copyEmailButton) {
+            copyEmailButton.addEventListener("click", async () => {
+                const copied = await copyText("sahiledu2007@gmail.com");
+                copyEmailButton.textContent = copied ? "Email copied" : "Copy failed";
+                window.setTimeout(() => { copyEmailButton.textContent = "Copy email address"; }, 1800);
+            });
+        }
+
         document.querySelectorAll("pre").forEach((pre) => {
             if (pre.querySelector(".copy-btn")) return;
             const btn = createNode("button", "copy-btn", "Copy");

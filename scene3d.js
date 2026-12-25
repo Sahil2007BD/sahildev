@@ -163,7 +163,7 @@ function addTerminal(scene, canvas, ambient = false) {
 
     const orbitA = new THREE.Mesh(
         new THREE.TorusGeometry(1.93, .012, 8, 180),
-        new THREE.MeshStandardMaterial({ color: 0x76a8ff, metalness: .7, roughness: .2, emissive: 0x214eaa, emissiveIntensity: .5 })
+        new THREE.MeshStandardMaterial({ color: 0xffa36d, metalness: .7, roughness: .2, emissive: 0x682719, emissiveIntensity: .42 })
     );
     orbitA.scale.set(1, .7, 1);
     orbitA.rotation.set(.76, .28, -.48);
@@ -172,7 +172,7 @@ function addTerminal(scene, canvas, ambient = false) {
 
     const orbitB = new THREE.Mesh(
         new THREE.TorusGeometry(2.12, .008, 6, 180),
-        new THREE.MeshBasicMaterial({ color: 0x9cbcff, transparent: true, opacity: .52 })
+        new THREE.MeshBasicMaterial({ color: 0xffb978, transparent: true, opacity: .48 })
     );
     orbitB.scale.set(.88, .7, 1);
     orbitB.rotation.set(1.02, -.78, .52);
@@ -182,11 +182,11 @@ function addTerminal(scene, canvas, ambient = false) {
     const nodes = [];
     const nodeGeometry = new THREE.OctahedronGeometry(.09, 0);
     const nodeMaterial = new THREE.MeshStandardMaterial({
-        color: 0x8fc0ff,
+        color: 0xffbd82,
         metalness: .6,
         roughness: .2,
-        emissive: 0x234eaa,
-        emissiveIntensity: .65
+        emissive: 0x71311b,
+        emissiveIntensity: .52
     });
     for (let index = 0; index < 6; index += 1) {
         const angle = index / 6 * Math.PI * 2;
@@ -214,9 +214,9 @@ function addTerminal(scene, canvas, ambient = false) {
 
     const width = canvas.clientWidth || window.innerWidth;
     if (ambient) {
-        assembly.position.set(width > 760 ? 2.55 : .08, width > 760 ? .05 : .62, -1.6);
+        assembly.position.set(width > 760 ? 2.45 : .08, width > 760 ? .05 : .62, -1.6);
         assembly.rotation.set(-.08, -.18, -.04);
-        assembly.scale.setScalar(width > 760 ? 1.38 : .78);
+        assembly.scale.setScalar(width > 760 ? .68 : .52);
     } else {
         assembly.position.set(0, -.02, 0);
         assembly.rotation.set(-.06, -.11, -.025);
@@ -265,7 +265,7 @@ function createScene(canvas, ambient = false) {
     const key = new THREE.DirectionalLight(0xffffff, 3.2);
     key.position.set(-3, 4, 5);
     scene.add(key);
-    const rim = new THREE.PointLight(0x4a86ff, 30, 14, 2);
+    const rim = new THREE.PointLight(0xff805d, 25, 14, 2);
     rim.position.set(3, -1.5, 3);
     scene.add(rim);
 
@@ -274,6 +274,32 @@ function createScene(canvas, ambient = false) {
     let frameRequest = 0;
     let lastFrame = 0;
     let active = !document.hidden;
+    let dragX = 0;
+    let dragY = 0;
+    let lastDrag = null;
+
+    if (canvas.id === "hero-3d-canvas") {
+        canvas.addEventListener("pointerdown", (event) => {
+            if (event.pointerType !== "mouse") return;
+            lastDrag = { x: event.clientX, y: event.clientY };
+            canvas.setPointerCapture(event.pointerId);
+        });
+        canvas.addEventListener("pointermove", (event) => {
+            if (!lastDrag) return;
+            dragY += (event.clientX - lastDrag.x) * .006;
+            dragX += (event.clientY - lastDrag.y) * .006;
+            dragX = Math.max(-.65, Math.min(.65, dragX));
+            lastDrag = { x: event.clientX, y: event.clientY };
+        });
+        const reset = document.getElementById("hero-scene-reset");
+        reset?.addEventListener("click", () => {
+            dragX = 0;
+            dragY = 0;
+            terminal.assembly.rotation.set(-.06, -.11, -.025);
+        });
+    }
+    canvas.addEventListener("pointerup", () => { lastDrag = null; });
+    canvas.addEventListener("pointercancel", () => { lastDrag = null; });
 
     function resize() {
         const bounds = canvas.getBoundingClientRect();
@@ -284,9 +310,9 @@ function createScene(canvas, ambient = false) {
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
         if (ambient) {
-            terminal.assembly.position.x = width > 760 ? 2.55 : .08;
+            terminal.assembly.position.x = width > 760 ? 2.45 : .08;
             terminal.assembly.position.y = width > 760 ? .05 : .62;
-            terminal.assembly.scale.setScalar(width > 760 ? 1.38 : .78);
+            terminal.assembly.scale.setScalar(width > 760 ? .68 : .52);
         }
         render(performance.now());
     }
@@ -310,13 +336,14 @@ function createScene(canvas, ambient = false) {
             terminal.nodes.forEach((node, index) => { node.rotation.y += .003 + index * .00025; });
         }
         terminal.assembly.rotation.x = y * -.055 + Math.sin(now * .00035) * (reducedMotion ? 0 : .018) + scroll * .22;
-        terminal.assembly.rotation.z = x * .055 - scroll * .08;
+        terminal.assembly.rotation.x += dragX;
+        terminal.assembly.rotation.y += dragY * .018;
+        terminal.assembly.rotation.z = x * .055 - scroll * .08 + dragY * .018;
         stars.rotation.x = y * .014;
         stars.rotation.y = x * .016 + scroll * .06;
         renderer.render(scene, camera);
         if (!reducedMotion) frameRequest = requestAnimationFrame(render);
-        else if (canvas.id === "hero-3d-canvas") canvas.closest(".hero-3d-stage")?.classList.add("is-3d-ready");
-        if (!reducedMotion && canvas.id === "hero-3d-canvas") canvas.closest(".hero-3d-stage")?.classList.add("is-3d-ready");
+        if (canvas.id === "hero-3d-canvas") canvas.closest(".hero-3d-stage")?.classList.add("is-3d-ready");
     }
 
     const observer = new IntersectionObserver(([entry]) => {
