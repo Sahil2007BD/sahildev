@@ -79,27 +79,6 @@
             requestAnimationFrame(tick);
         }
 
-        function initDecodeText(element) {
-            if (!element || element.dataset.decoderReady) return;
-            element.dataset.decoderReady = "true";
-            const target = element.textContent.trim();
-            const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/{}[]";
-            element.addEventListener("pointerenter", () => {
-                if (prefersReducedMotion) return;
-                let frame = 0;
-                const total = Math.max(10, target.length * 2);
-                const timer = window.setInterval(() => {
-                    frame++;
-                    const locked = Math.floor((frame / total) * target.length);
-                    element.textContent = target.split("").map((char, i) => {
-                        if (i < locked || char === " ") return char;
-                        return glyphs[Math.floor(Math.random() * glyphs.length)];
-                    }).join("");
-                    if (frame >= total) { window.clearInterval(timer); element.textContent = target; }
-                }, 28);
-            });
-        }
-
         function isSafeAssetUrl(url) {
             if (!url) return false;
             const trimmed = String(url).trim();
@@ -1289,7 +1268,6 @@
 
             buildPaletteIndex(projects, blogs);
             document.querySelectorAll(".stat-num").forEach(animateOdometer);
-            document.querySelectorAll(".gradient-text").forEach(initDecodeText);
         }
 
         hydrateFromRepoJson();
