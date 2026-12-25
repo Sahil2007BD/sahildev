@@ -1096,7 +1096,7 @@
                         }
                     }
                 } catch {
-                    showLoadNotice(document.querySelector("main .container"), "Live site copy could not load — showing the built-in copy.");
+                    // Built-in copy is complete; do not insert a notice into the hero grid.
                 }
             }
 
