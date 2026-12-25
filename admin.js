@@ -413,7 +413,7 @@
     }
 
     // ---------------- DASHBOARD UI ----------------
-    function renderDashboard(toast = "") {
+    function renderDashboard(toast = "", isError = false) {
         if (!session.token) {
             renderAuthScreen();
             return;
@@ -431,8 +431,12 @@
                     class: "btn-sm outline",
                     text: "Refresh From GitHub",
                     onclick: async () => {
-                        await loadAllData();
-                        renderDashboard("Synced latest data from GitHub.");
+                        try {
+                            await loadAllData();
+                            renderDashboard("Synced latest data from GitHub.");
+                        } catch (err) {
+                            renderDashboard(`Sync failed: ${err.message}`, true);
+                        }
                     }
                 }),
                 el("button", {
@@ -447,7 +451,12 @@
         root.appendChild(topbar);
 
         if (toast) {
-            root.appendChild(el("p", { class: "form-status", text: toast, style: "margin-bottom: 1.5rem;" }));
+            root.appendChild(el("p", {
+                class: "form-status",
+                text: toast,
+                role: "status",
+                style: isError ? "margin-bottom: 1.5rem; border-color: var(--accent);" : "margin-bottom: 1.5rem;"
+            }));
         }
 
         const tabs = el("div", { class: "admin-tabs" }, [
@@ -499,6 +508,8 @@
                         onclick: () => {
                             session.editingProjectIndex = idx;
                             renderDashboard();
+                            const formEl = document.getElementById("admin-editor-form");
+                            if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
                         }
                     }),
                     el("button", {
@@ -507,10 +518,15 @@
                         text: "Delete",
                         onclick: async () => {
                             if (!confirm(`Delete "${proj.title}" and commit to GitHub?`)) return;
-                            session.projects.splice(idx, 1);
-                            await saveRepoFile("data/projects.json", session.projects, `chore(admin): remove project ${proj.id}`);
-                            session.editingProjectIndex = -1;
-                            renderDashboard("Project deleted and committed to GitHub.");
+                            try {
+                                session.projects.splice(idx, 1);
+                                await saveRepoFile("data/projects.json", session.projects, `chore(admin): remove project ${proj.id}`);
+                                session.editingProjectIndex = -1;
+                                renderDashboard("Project deleted and committed to GitHub.");
+                            } catch (err) {
+                                await loadAllData().catch(() => {});
+                                renderDashboard(`Delete failed: ${err.message}`, true);
+                            }
                         }
                     })
                 ])
@@ -530,7 +546,8 @@
         const featIn = el("input", { type: "checkbox" });
         featIn.checked = editing ? Boolean(editing.featured) : true;
 
-        const formCard = el("div", { class: "card highlight" }, [
+        const submitBtn = el("button", { type: "submit", class: "btn", text: editing ? "Save & Commit" : "Add & Commit to GitHub" });
+        const formCard = el("div", { class: "card highlight", id: "admin-editor-form" }, [
             el("h2", { text: editing ? `Edit: ${editing.title}` : "Add New Project" }),
             el("form", {
                 class: "contact-form",
@@ -540,7 +557,7 @@
                     const ghVal = ghIn.value.trim();
                     const demoVal = demoIn.value.trim();
                     if (!isSafeUrl(imgVal) || !isSafeUrl(ghVal) || !isSafeUrl(demoVal)) {
-                        alert("URLs must use https://, http://, or a relative Images/ path.");
+                        renderDashboard("URLs must use https://, http://, or a relative Images/ path.", true);
                         return;
                     }
                     const item = {
@@ -553,12 +570,20 @@
                         tags: tagsIn.value.split(",").map((t) => t.trim()).filter(Boolean),
                         featured: featIn.checked
                     };
-                    if (editing) session.projects[session.editingProjectIndex] = item;
-                    else session.projects.unshift(item);
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = "Committing to GitHub...";
+                    try {
+                        if (editing) session.projects[session.editingProjectIndex] = item;
+                        else session.projects.unshift(item);
 
-                    await saveRepoFile("data/projects.json", session.projects, `chore(admin): ${editing ? "update" : "add"} project ${item.id}`);
-                    session.editingProjectIndex = -1;
-                    renderDashboard("Project saved and committed to GitHub!");
+                        await saveRepoFile("data/projects.json", session.projects, `chore(admin): ${editing ? "update" : "add"} project ${item.id}`);
+                        session.editingProjectIndex = -1;
+                        renderDashboard("Project saved and committed to GitHub!");
+                    } catch (err) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = editing ? "Save & Commit" : "Add & Commit to GitHub";
+                        renderDashboard(`Save failed: ${err.message}`, true);
+                    }
                 }
             }, [
                 el("div", { class: "field" }, [el("label", { text: "Project Title" }), titleIn]),
@@ -569,7 +594,7 @@
                 el("div", { class: "field" }, [el("label", { text: "Tech Tags (comma-separated)" }), tagsIn]),
                 el("label", { class: "checkbox-row" }, [featIn, el("span", { text: "Feature on Home page" })]),
                 el("div", { class: "hero-actions" }, [
-                    el("button", { type: "submit", class: "btn", text: editing ? "Save & Commit" : "Add & Commit to GitHub" }),
+                    submitBtn,
                     editing ? el("button", {
                         type: "button",
                         class: "btn-outline",
@@ -602,7 +627,12 @@
                         type: "button",
                         class: "btn-sm outline",
                         text: "Edit",
-                        onclick: () => { session.editingBlogIndex = idx; renderDashboard(); }
+                        onclick: () => {
+                            session.editingBlogIndex = idx;
+                            renderDashboard();
+                            const formEl = document.getElementById("admin-editor-form");
+                            if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                        }
                     }),
                     el("button", {
                         type: "button",
@@ -610,10 +640,15 @@
                         text: "Delete",
                         onclick: async () => {
                             if (!confirm(`Delete "${post.title}" and commit to GitHub?`)) return;
-                            session.blogs.splice(idx, 1);
-                            await saveRepoFile("data/blogs.json", session.blogs, `chore(admin): remove blog ${post.id}`);
-                            session.editingBlogIndex = -1;
-                            renderDashboard("Blog post deleted and committed to GitHub.");
+                            try {
+                                session.blogs.splice(idx, 1);
+                                await saveRepoFile("data/blogs.json", session.blogs, `chore(admin): remove blog ${post.id}`);
+                                session.editingBlogIndex = -1;
+                                renderDashboard("Blog post deleted and committed to GitHub.");
+                            } catch (err) {
+                                await loadAllData().catch(() => {});
+                                renderDashboard(`Delete failed: ${err.message}`, true);
+                            }
                         }
                     })
                 ])
@@ -632,7 +667,8 @@
         codeIn.value = editing ? (editing.codeSnippet || "") : "";
         const quoteIn = el("input", { type: "text", placeholder: "Optional hanging quote", value: editing ? (editing.quote || "") : "" });
 
-        const formCard = el("div", { class: "card highlight" }, [
+        const blogSubmitBtn = el("button", { type: "submit", class: "btn", text: editing ? "Save & Commit" : "Publish to GitHub" });
+        const formCard = el("div", { class: "card highlight", id: "admin-editor-form" }, [
             el("h2", { text: editing ? `Edit: ${editing.title}` : "Publish New Blog Post" }),
             el("form", {
                 class: "contact-form",
@@ -648,12 +684,20 @@
                         codeSnippet: codeIn.value,
                         quote: quoteIn.value.trim()
                     };
-                    if (editing) session.blogs[session.editingBlogIndex] = post;
-                    else session.blogs.unshift(post);
+                    blogSubmitBtn.disabled = true;
+                    blogSubmitBtn.textContent = "Committing to GitHub...";
+                    try {
+                        if (editing) session.blogs[session.editingBlogIndex] = post;
+                        else session.blogs.unshift(post);
 
-                    await saveRepoFile("data/blogs.json", session.blogs, `chore(admin): ${editing ? "update" : "publish"} blog ${post.id}`);
-                    session.editingBlogIndex = -1;
-                    renderDashboard("Blog post saved and committed to GitHub!");
+                        await saveRepoFile("data/blogs.json", session.blogs, `chore(admin): ${editing ? "update" : "publish"} blog ${post.id}`);
+                        session.editingBlogIndex = -1;
+                        renderDashboard("Blog post saved and committed to GitHub!");
+                    } catch (err) {
+                        blogSubmitBtn.disabled = false;
+                        blogSubmitBtn.textContent = editing ? "Save & Commit" : "Publish to GitHub";
+                        renderDashboard(`Save failed: ${err.message}`, true);
+                    }
                 }
             }, [
                 el("div", { class: "field" }, [el("label", { text: "Post Title" }), titleIn]),
@@ -664,7 +708,7 @@
                 el("div", { class: "field" }, [el("label", { text: "Code Snippet (optional)" }), codeIn]),
                 el("div", { class: "field" }, [el("label", { text: "Highlight Quote (optional)" }), quoteIn]),
                 el("div", { class: "hero-actions" }, [
-                    el("button", { type: "submit", class: "btn", text: editing ? "Save & Commit" : "Publish to GitHub" }),
+                    blogSubmitBtn,
                     editing ? el("button", {
                         type: "button",
                         class: "btn-outline",
@@ -692,20 +736,29 @@
         quoteTextIn.value = site.quote.text || "";
         const quoteAuthorIn = el("input", { type: "text", value: site.quote.author || "" });
 
+        const siteSubmitBtn = el("button", { type: "submit", class: "btn", text: "Save Site Settings to GitHub" });
         const card = el("div", { class: "card highlight" }, [
             el("h2", { text: "Site Copy & Stats (data/site.json)" }),
             el("form", {
                 class: "contact-form",
                 onsubmit: async (e) => {
                     e.preventDefault();
-                    session.site = {
-                        repo: site.repo || { owner: session.owner, name: session.repo, branch: session.branch },
-                        hero: { status: statusIn.value.trim(), lead: leadIn.value.trim() },
-                        stats: { shipped: shippedIn.value.trim(), active: activeIn.value.trim(), reply: replyIn.value.trim() },
-                        quote: { text: quoteTextIn.value.trim(), author: quoteAuthorIn.value.trim() }
-                    };
-                    await saveRepoFile("data/site.json", session.site, "chore(admin): update site settings");
-                    renderDashboard("Site settings saved and committed to GitHub!");
+                    siteSubmitBtn.disabled = true;
+                    siteSubmitBtn.textContent = "Committing to GitHub...";
+                    try {
+                        session.site = {
+                            repo: site.repo || { owner: session.owner, name: session.repo, branch: session.branch },
+                            hero: { status: statusIn.value.trim(), lead: leadIn.value.trim() },
+                            stats: { shipped: shippedIn.value.trim(), active: activeIn.value.trim(), reply: replyIn.value.trim() },
+                            quote: { text: quoteTextIn.value.trim(), author: quoteAuthorIn.value.trim() }
+                        };
+                        await saveRepoFile("data/site.json", session.site, "chore(admin): update site settings");
+                        renderDashboard("Site settings saved and committed to GitHub!");
+                    } catch (err) {
+                        siteSubmitBtn.disabled = false;
+                        siteSubmitBtn.textContent = "Save Site Settings to GitHub";
+                        renderDashboard(`Save failed: ${err.message}`, true);
+                    }
                 }
             }, [
                 el("div", { class: "field" }, [el("label", { text: "Availability Status Pill" }), statusIn]),
@@ -717,7 +770,7 @@
                 ]),
                 el("div", { class: "field" }, [el("label", { text: "Home Quote" }), quoteTextIn]),
                 el("div", { class: "field" }, [el("label", { text: "Quote Author" }), quoteAuthorIn]),
-                el("div", {}, [el("button", { type: "submit", class: "btn", text: "Save Site Settings to GitHub" })])
+                el("div", {}, [siteSubmitBtn])
             ])
         ]);
 
