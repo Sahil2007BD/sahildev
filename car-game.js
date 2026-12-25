@@ -27,16 +27,31 @@ if(canvas){
  const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.48,.68,1.65),glass);cabin.position.set(0,1.12,.2);cabin.castShadow=true;car.add(cabin);
  const roof=new THREE.Mesh(new THREE.BoxGeometry(1.43,.12,.9),shell);roof.position.set(0,1.5,.23);car.add(roof);
  for(const x of [-.99,.99])for(const z of [-1.18,1.18]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.24,14),rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.42,z);wheel.castShadow=true;car.add(wheel);}
+ for(const x of [-.99,.99]){const rim=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.255,16),mat(0x9fb8ce,.25,.8));rim.rotation.z=Math.PI/2;rim.position.set(x*1.015,.42,0);car.add(rim);}
+ const spoilerBar=new THREE.Mesh(new THREE.BoxGeometry(1.8,.12,.22),mat(0xff8974,.25,.5));spoilerBar.position.set(0,1.15,1.82);car.add(spoilerBar);for(const x of [-.62,.62]){const support=new THREE.Mesh(new THREE.BoxGeometry(.1,.35,.1),mat(0xddeaff,.35,.35));support.position.set(x,1.01,1.82);car.add(support);}
+ const bumper=new THREE.Mesh(new THREE.BoxGeometry(1.95,.18,.15),mat(0x202a3b,.35,.55));bumper.position.set(0,.42,-1.95);car.add(bumper);
  for(const x of [-.66,.66]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.42,.16,.08),new THREE.MeshBasicMaterial({color:0xc7f1ff}));lamp.position.set(x,.83,-1.94);car.add(lamp);const tail=new THREE.Mesh(new THREE.BoxGeometry(.42,.14,.08),new THREE.MeshBasicMaterial({color:0xff302b}));tail.position.set(x,.78,1.94);car.add(tail);}
  scene.add(car); car.position.set(0,0,-14.1);
  const rival=new THREE.Group();const rb=new THREE.Mesh(new THREE.BoxGeometry(1.8,.55,3.2),mat(0x34a8ff,.3,.5,0x061f42));rb.position.y=.62;rival.add(rb);const rc=new THREE.Mesh(new THREE.BoxGeometry(1.35,.58,1.4),glass);rc.position.set(0,1,.1);rival.add(rc);scene.add(rival);
- const clock=new THREE.Clock();let angle=-Math.PI/2,lap=0,elapsed=0,playing=false,steer=0,oldAngle=angle,lapIndex=0;const keys=new Set();
- function resize(){const w=field.clientWidth,h=field.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(field);resize();
- camera.position.set(-9,6.4,0); camera.lookAt(0,.5,0); renderer.render(scene,camera);
- function keydown(e){if(["ArrowLeft","ArrowRight","a","d","A","D"].includes(e.key)){e.preventDefault();keys.add(e.key);}}function keyup(e){keys.delete(e.key);}window.addEventListener("keydown",keydown);window.addEventListener("keyup",keyup);
- const press=(dir)=>{steer=dir;setTimeout(()=>{if(steer===dir)steer=0;},180)};left.addEventListener("pointerdown",()=>press(-1));right.addEventListener("pointerdown",()=>press(1));
- start.addEventListener("click",()=>{playing=true;elapsed=0;lap=0;angle=-Math.PI/2;oldAngle=angle;lapIndex=0;score.textContent="0";status.textContent="RACE ON";hint.textContent="Follow the circuit and complete laps";start.textContent="Restart race";});
- function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05);if(playing){elapsed+=dt;const turn=(keys.has("ArrowLeft")||keys.has("a")||keys.has("A")?-1:0)+(keys.has("ArrowRight")||keys.has("d")||keys.has("D")?1:0)+(steer||0);angle+=dt*(.58+Math.min(elapsed,8)*.018)*turn;const x=21.1*Math.cos(angle),z=14.1*Math.sin(angle);car.position.set(x,0,z);const dx=-21.1*Math.sin(angle),dz=14.1*Math.cos(angle);car.rotation.y=-Math.atan2(dz,dx);const nextLapIndex=Math.floor((angle+Math.PI/2)/(Math.PI*2));if(nextLapIndex!==lapIndex){lap+=Math.abs(nextLapIndex-lapIndex);lapIndex=nextLapIndex;score.textContent=String(lap);if(lap>=3){playing=false;status.textContent="FINISHED";hint.textContent="Podium finish! Start a new race to go again.";}}oldAngle=angle;const ra=angle+.9;const rx=21.1*Math.cos(ra),rz=14.1*Math.sin(ra);rival.position.set(rx,0,rz);rival.rotation.y=-Math.atan2(-21.1*Math.sin(ra),14.1*Math.cos(ra));speedLabel.textContent=`${playing?Math.round(118+Math.abs(turn)*12):0} km/h`;}
- const tangent=new THREE.Vector3(-21.1*Math.sin(angle),0,14.1*Math.cos(angle)).normalize();const behind=tangent.clone().multiplyScalar(-9);const desired=new THREE.Vector3(car.position.x+behind.x,6.4,car.position.z+behind.z);camera.position.lerp(desired,.085);camera.lookAt(car.position.x,0.5,car.position.z);renderer.render(scene,camera);}
+ const clock=new THREE.Clock();
+ let carX=1.2,carZ=-14.1,yaw=-Math.PI/2,speed=0,lap=0,playing=false,oldX=carX,renderAccumulator=0;
+ const keys=new Set(); const controls={up:false,down:false,left:false,right:false};
+ function resize(){const w=field.clientWidth,h=field.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ new ResizeObserver(resize).observe(field);resize();
+ function setHeld(button,key){if(!button)return;button.addEventListener("pointerdown",e=>{e.preventDefault();button.setPointerCapture(e.pointerId);controls[key]=true;});for(const name of ["pointerup","pointercancel","lostpointercapture"]){button.addEventListener(name,()=>{controls[key]=false;});}}
+ setHeld(document.getElementById("drive-forward"),"up");setHeld(document.getElementById("drive-brake"),"down");setHeld(left,"left");setHeld(right,"right");
+ const bindings={ArrowUp:"up",w:"up",W:"up",ArrowDown:"down",s:"down",S:"down",ArrowLeft:"left",a:"left",A:"left",ArrowRight:"right",d:"right",D:"right"};
+ window.addEventListener("keydown",e=>{if(bindings[e.key]){e.preventDefault();keys.add(e.key);}});window.addEventListener("keyup",e=>keys.delete(e.key));window.addEventListener("blur",()=>{keys.clear();Object.keys(controls).forEach(k=>controls[k]=false);});
+ function held(k){return controls[k]||["up","down","left","right"].some(name=>bindings[keyNameFor(name)]===k&&keys.has(keyNameFor(name)));}
+ function keyNameFor(name){return ({up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"})[name];}
+ start.addEventListener("click",()=>{playing=true;carX=1.2;carZ=-14.1;yaw=-Math.PI/2;speed=0;lap=0;oldX=carX;score.textContent="0";speedLabel.textContent="0 km/h";status.textContent="RACE ON";hint.textContent="WASD / arrows: drive ? complete 3 laps";start.textContent="Restart race";});
+ const clock3=new THREE.Clock();let lastFrame=0;
+ function frame(now=0){requestAnimationFrame(frame);if(now-lastFrame<32)return;lastFrame=now;const dt=Math.min(clock3.getDelta(),.06);if(playing){const gas=held("up"),reverse=held("down"),steer=(held("left")?-1:0)+(held("right")?1:0);if(gas)speed=Math.min(25,speed+18*dt);else if(reverse)speed=Math.max(-9,speed-20*dt);else speed*=Math.pow(.965,dt*60);if(Math.abs(speed)<.025)speed=0;
+ const outer=(carX*carX)/(24.5*24.5)+(carZ*carZ)/(17.5*17.5);const inner=(carX*carX)/(17.3*17.3)+(carZ*carZ)/(10.3*10.3);const onRoad=outer<=1&&inner>=1;const steerPower=Math.min(1,Math.abs(speed)/5);yaw+=steer*dt*1.65*steerPower*Math.sign(speed||1);if(!onRoad)speed*=Math.pow(.91,dt*60);
+ const forwardX=-Math.sin(yaw),forwardZ=-Math.cos(yaw);carX+=forwardX*speed*dt;carZ+=forwardZ*speed*dt;
+ // Count a lap only when the car crosses the start line on the upper straight.
+ if(oldX<0&&carX>=0&&carZ<-12.2&&forwardX>0){lap++;score.textContent=String(lap);if(lap>=3){playing=false;status.textContent="FINISH";hint.textContent="Three laps complete. Nice driving!";start.textContent="Race again";}}
+ oldX=carX;car.position.set(carX,0,carZ);car.rotation.y=yaw;speedLabel.textContent=`${Math.round(Math.abs(speed)*9)} km/h`;status.textContent=onRoad?"RACE ON":"OFF TRACK";}
+ const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const desired=new THREE.Vector3(carX-forward.x*9,6.2,carZ-forward.z*9);camera.position.lerp(desired,.12);camera.lookAt(carX+forward.x*3,.7,carZ+forward.z*3);renderer.render(scene,camera);}
  frame();
 }
