@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">Sahil.dev Studio</title><desc id="desc">Sahil.dev Studio, websites and apps thoughtfully built.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111b31"/><stop offset="1" stop-color="#07101f"/></linearGradient><linearGradient id="blue" x1=".15" y1="0" x2=".85" y2="1"><stop stop-color="#6aa5ff"/><stop offset="1" stop-color="#3568f5"/></linearGradient></defs>
+<rect width="1200" height="320" rx="42" fill="#f8faff"/>
+<g transform="translate(56 42) scale(.46)"><rect width="512" height="512" rx="120" fill="url(#bg)"/><rect x="5" y="5" width="502" height="502" rx="116" fill="none" stroke="#91b9ff" stroke-opacity=".18" stroke-width="4"/><path d="M347 120H222c-62 0-102 35-102 88 0 47 31 70 85 86l103 31c18 5 28 14 28 27 0 17-15 28-42 28H150v60h148c64 0 105-35 105-90 0-46-31-71-86-87l-103-30c-18-5-27-13-27-26 0-16 14-26 39-26h121z" fill="url(#blue)"/><circle cx="384" cy="111" r="22" fill="#40e4c2"/></g>
+<text x="340" y="153" fill="#101b31" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="94" font-weight="800" letter-spacing="-4">Sahil.dev</text>
+<text x="345" y="224" fill="#4d6fbd" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="35" font-weight="700" letter-spacing="8">STUDIO</text>
+<text x="345" y="270" fill="#64748b" font-family="Arial,sans-serif" font-size="23" font-weight="500">Websites and apps, thoughtfully built.</text>
+</svg>
