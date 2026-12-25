@@ -231,5 +231,6 @@ function createScene(canvas, ambient = false) {
     draw(performance.now());
 }
 
-createScene(document.getElementById("site-3d-atmosphere"), true);
+// Keep one decorative WebGL context on the homepage so the interactive race can
+// create its own renderer on browsers with a low WebGL context limit.
 createScene(document.getElementById("hero-3d-canvas"), false);

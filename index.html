@@ -362,6 +362,6 @@
 
     <script src="main.js" defer></script>
     <script type="module" src="scene3d.js"></script>
-    <script type="module">import("./car-game.js").catch(() => { const fallback=document.getElementById("drive-fallback"); if(fallback) fallback.hidden=false; const status=document.getElementById("drive-status"); if(status) status.textContent="3D UNAVAILABLE"; });</script>
+    <script type="module">import("./car-game.js").catch((error) => { const fallback=document.getElementById("drive-fallback"); if(fallback) { fallback.hidden=false; fallback.textContent=`3D scene error: ${error?.message || "unknown startup error"}`; } const status=document.getElementById("drive-status"); if(status) status.textContent="3D UNAVAILABLE"; });</script>
 </body>
 </html>
