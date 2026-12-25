@@ -12,6 +12,94 @@
             return node;
         }
 
+        // Small shared motion helpers used by theme, form, and copy feedback.
+        const toastStack = createNode("div", "toast-stack");
+        toastStack.setAttribute("role", "region");
+        toastStack.setAttribute("aria-label", "Notifications");
+        toastStack.setAttribute("aria-live", "polite");
+        toastStack.setAttribute("aria-relevant", "additions");
+        document.body.appendChild(toastStack);
+
+        function showToast(text, kind = "info") {
+            const toast = createNode("div", `site-toast ${kind}`);
+            toast.setAttribute("role", "status");
+            if (kind === "success") {
+                const mark = createNode("span", "toast-check", "✓");
+                mark.setAttribute("aria-hidden", "true");
+                toast.appendChild(mark);
+            }
+            toast.appendChild(createNode("span", "toast-copy", text));
+            const close = createNode("button", "toast-close", "×");
+            close.type = "button";
+            close.setAttribute("aria-label", "Dismiss notification");
+            toast.appendChild(close);
+            toastStack.appendChild(toast);
+            while (toastStack.children.length > 3) dismissToast(toastStack.firstElementChild);
+            let startX = 0;
+            toast.addEventListener("pointerdown", (event) => { startX = event.clientX; });
+            toast.addEventListener("pointerup", (event) => { if (Math.abs(event.clientX - startX) > 48) dismissToast(toast); });
+            close.addEventListener("click", () => dismissToast(toast));
+            window.setTimeout(() => dismissToast(toast), 3600);
+        }
+
+        function dismissToast(toast) {
+            if (!toast || toast.classList.contains("is-leaving")) return;
+            toast.classList.add("is-leaving");
+            window.setTimeout(() => toast.remove(), 260);
+        }
+
+        function withColorWipe(update, event) {
+            const root = document.documentElement;
+            const x = event?.clientX ?? window.innerWidth - 32;
+            const y = event?.clientY ?? 32;
+            root.style.setProperty("--wipe-x", `${x}px`);
+            root.style.setProperty("--wipe-y", `${y}px`);
+            if (document.startViewTransition && !prefersReducedMotion) {
+                document.startViewTransition(update);
+            } else update();
+        }
+
+        function animateOdometer(element) {
+            if (!element) return;
+            const raw = element.dataset.odoValue || element.textContent.trim();
+            const match = raw.match(/^(\D*)(\d+)(\D*)$/);
+            if (!match) return;
+            element.dataset.odoValue = raw;
+            const prefix = match[1], target = Number(match[2]), suffix = match[3];
+            const start = target > 100 ? Math.max(0, target - 18) : 0;
+            const duration = prefersReducedMotion ? 0 : 850;
+            const began = performance.now();
+            function tick(now) {
+                const p = duration ? Math.min(1, (now - began) / duration) : 1;
+                const eased = 1 - Math.pow(1 - p, 3);
+                const value = Math.round(start + (target - start) * eased);
+                element.textContent = `${prefix}${String(value).padStart(match[2].length, "0")}${suffix}`;
+                if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+
+        function initDecodeText(element) {
+            if (!element || element.dataset.decoderReady) return;
+            element.dataset.decoderReady = "true";
+            const target = element.textContent.trim();
+            const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/{}[]";
+            element.addEventListener("pointerenter", () => {
+                if (prefersReducedMotion) return;
+                let frame = 0;
+                const total = Math.max(10, target.length * 2);
+                const timer = window.setInterval(() => {
+                    frame++;
+                    const locked = Math.floor((frame / total) * target.length);
+                    element.textContent = target.split("").map((char, i) => {
+                        if (i < locked || char === " ") return char;
+                        return glyphs[Math.floor(Math.random() * glyphs.length)];
+                    }).join("");
+                    if (frame >= total) { window.clearInterval(timer); element.textContent = target; }
+                }, 28);
+            });
+        }
+
         function isSafeAssetUrl(url) {
             if (!url) return false;
             const trimmed = String(url).trim();
@@ -142,10 +230,14 @@
             document.body.classList.toggle("dark", isDark);
             themeToggle.textContent = isDark ? "☀️" : "🌙";
 
-            themeToggle.addEventListener("click", () => {
-                const isDark = document.body.classList.toggle("dark");
-                themeToggle.textContent = isDark ? "☀️" : "🌙";
-                localStorage.setItem("theme", isDark ? "dark" : "light");
+            themeToggle.addEventListener("click", (event) => {
+                const nextIsDark = !document.body.classList.contains("dark");
+                withColorWipe(() => {
+                    document.body.classList.toggle("dark", nextIsDark);
+                    themeToggle.textContent = nextIsDark ? "☀️" : "🌙";
+                    localStorage.setItem("theme", nextIsDark ? "dark" : "light");
+                }, event);
+                showToast(`${nextIsDark ? "Dark" : "Light"} theme`, "success");
             });
         }
 
@@ -1196,6 +1288,8 @@
             }
 
             buildPaletteIndex(projects, blogs);
+            document.querySelectorAll(".stat-num").forEach(animateOdometer);
+            document.querySelectorAll(".gradient-text").forEach(initDecodeText);
         }
 
         hydrateFromRepoJson();

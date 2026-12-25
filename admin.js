@@ -572,6 +572,8 @@
                         text: "Delete",
                         onclick: async () => {
                             if (!confirm(`Delete "${proj.title}" and commit to GitHub?`)) return;
+                            item.classList.add("is-collapsing");
+                            await new Promise((resolve) => setTimeout(resolve, 240));
                             try {
                                 session.projects.splice(idx, 1);
                                 await saveRepoFile("data/projects.json", session.projects, `chore(admin): remove project ${proj.id}`);
@@ -711,6 +713,9 @@
                         text: "Delete",
                         onclick: async () => {
                             if (!confirm(`Delete "${post.title}" and commit to GitHub?`)) return;
+                            const row = listCard.querySelectorAll(".admin-item")[idx];
+                            if (row) row.classList.add("is-collapsing");
+                            await new Promise((resolve) => setTimeout(resolve, 240));
                             try {
                                 session.blogs.splice(idx, 1);
                                 await saveRepoFile("data/blogs.json", session.blogs, `chore(admin): remove blog ${post.id}`);
