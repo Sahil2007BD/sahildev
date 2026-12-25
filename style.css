@@ -733,7 +733,7 @@ blockquote.quote cite {
     margin-bottom: 1rem;
 }
 
-.gradient-text {
+.gradient-text, .hero-gradient-text {
     /* Eased multi-stop text gradient in hue 224 */
     background: linear-gradient(
         105deg,
@@ -747,7 +747,7 @@ blockquote.quote cite {
     color: transparent;
 }
 
-body.dark .gradient-text {
+body.dark .gradient-text, body.dark .hero-gradient-text {
     background: linear-gradient(
         105deg,
         hsl(var(--hue), 100%, 66%) 0%,
@@ -2192,11 +2192,11 @@ body:not(.dark) .page-hero {
     line-height: 1.06;
 }
 
-.gradient-text {
+.gradient-text, .hero-gradient-text {
     background-image: linear-gradient(115deg, #ffbd73 0%, #ff815d 52%, #ee708d 100%);
 }
 
-body.dark .gradient-text {
+body.dark .gradient-text, body.dark .hero-gradient-text {
     background: linear-gradient(112deg, #ffbd73 0%, #ff815d 52%, #ee708d 100%);
     -webkit-background-clip: text;
     background-clip: text;
