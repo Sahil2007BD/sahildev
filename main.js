@@ -249,13 +249,41 @@
         const ambienceButton = document.getElementById("ambience-toggle");
         if (ambienceButton) {
             let audioContext = null, ambienceNodes = [];
-            const setAmbience = (on) => {
+            const stopAmbience = () => {
+                ambienceNodes.forEach(node => { try { node.stop(); } catch {} });
+                ambienceNodes = [];
+                if (audioContext) { audioContext.close().catch(() => {}); audioContext = null; }
+            };
+            const setAmbience = async (on) => {
                 ambienceButton.setAttribute("aria-pressed", String(on));
                 ambienceButton.setAttribute("aria-label", on ? "Turn ambient sound off" : "Turn ambient sound on");
                 ambienceButton.title = on ? "Ambient sound on" : "Ambient sound off";
                 ambienceButton.innerHTML = `<i class="fa-solid ${on ? "fa-volume-high" : "fa-volume-xmark"}" aria-hidden="true"></i>`;
-                if (!on && audioContext) { ambienceNodes.forEach(n => { try { n.stop(); } catch {} }); ambienceNodes=[]; audioContext.close(); audioContext=null; }
-                if (on) { audioContext = new (window.AudioContext || window.webkitAudioContext)(); const gain=audioContext.createGain(); gain.gain.value=.025; gain.connect(audioContext.destination); [174.61,261.63,349.23].forEach((hz,i)=>{const o=audioContext.createOscillator();o.type="sine";o.frequency.value=hz;o.connect(gain);o.start();ambienceNodes.push(o);}); }
+                if (!on) { stopAmbience(); return; }
+                const AudioAPI = window.AudioContext || window.webkitAudioContext;
+                if (!AudioAPI) { ambienceButton.title = "Ambient sound is not supported by this browser"; return; }
+                try {
+                    audioContext = new AudioAPI();
+                    await audioContext.resume();
+                    const master = audioContext.createGain();
+                    master.gain.value = 0.045;
+                    const filter = audioContext.createBiquadFilter();
+                    filter.type = "lowpass"; filter.frequency.value = 950; filter.Q.value = 0.45;
+                    filter.connect(master); master.connect(audioContext.destination);
+                    // A soft, slow-moving D major ninth pad, synthesized locally with Web Audio.
+                    [146.83, 220, 293.66, 369.99, 440].forEach((hz, index) => {
+                        const voice = audioContext.createOscillator();
+                        const level = audioContext.createGain();
+                        voice.type = index === 0 ? "sine" : "triangle";
+                        voice.frequency.value = hz;
+                        level.gain.value = index === 0 ? 0.22 : 0.1;
+                        voice.connect(level); level.connect(filter); voice.start(); ambienceNodes.push(voice);
+                    });
+                    const lfo = audioContext.createOscillator();
+                    const lfoGain = audioContext.createGain();
+                    lfo.frequency.value = 0.055; lfoGain.gain.value = 180;
+                    lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start(); ambienceNodes.push(lfo);
+                } catch { stopAmbience(); ambienceButton.setAttribute("aria-pressed", "false"); }
             };
             ambienceButton.addEventListener("click", () => setAmbience(ambienceButton.getAttribute("aria-pressed") !== "true"));
         }
