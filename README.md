@@ -19,6 +19,7 @@ the live WebGL sculpture cannot load. The CSS terminal artwork remains as a fall
 ## Pages
 
 - `index.html` — introduction and selected work
+- homepage — the 20-second Signal Catch mini-game with a saved personal best
 - `projects.html` — project gallery
 - `about.html` — background and skills
 - `blog.html` — technical notes

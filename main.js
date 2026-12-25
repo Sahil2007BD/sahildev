@@ -496,6 +496,76 @@
             });
         }
 
+        // ---------------- SIGNAL CATCH MINI GAME ----------------
+        const signalStart = document.getElementById("signal-start");
+        const signalTarget = document.getElementById("signal-target");
+        const signalScore = document.getElementById("signal-score");
+        const signalTime = document.getElementById("signal-time");
+        const signalBest = document.getElementById("signal-best");
+        const signalStatus = document.getElementById("signal-status");
+        if (signalStart && signalTarget && signalScore && signalTime && signalBest && signalStatus) {
+            let score = 0;
+            let best = 0;
+            let endAt = 0;
+            let timer = 0;
+            let positionIndex = -1;
+            const positions = [
+                [50, 50], [28, 35], [74, 32], [80, 65],
+                [34, 72], [57, 24], [62, 78], [22, 56], [76, 48]
+            ];
+            try { best = Number(localStorage.getItem("signalRunBest")) || 0; } catch { best = 0; }
+            signalBest.textContent = String(best);
+
+            const moveSignal = () => {
+                let next = Math.floor(Math.random() * positions.length);
+                if (next === positionIndex) next = (next + 3) % positions.length;
+                positionIndex = next;
+                const [left, top] = positions[positionIndex];
+                signalTarget.style.left = `${left}%`;
+                signalTarget.style.top = `${top}%`;
+            };
+
+            const finishRound = () => {
+                window.clearInterval(timer);
+                timer = 0;
+                signalTarget.disabled = true;
+                signalStart.disabled = false;
+                signalStart.textContent = "Play again";
+                if (score > best) {
+                    best = score;
+                    signalBest.textContent = String(best);
+                    try { localStorage.setItem("signalRunBest", String(best)); } catch { /* storage can be disabled */ }
+                }
+                signalStatus.textContent = `Round complete. You caught ${score} signal${score === 1 ? "" : "s"}.`;
+            };
+
+            signalStart.addEventListener("click", () => {
+                window.clearInterval(timer);
+                score = 0;
+                endAt = performance.now() + 20000;
+                signalScore.textContent = "00";
+                signalTime.textContent = "20";
+                signalStatus.textContent = "Go! Catch the signal.";
+                signalTarget.disabled = false;
+                signalStart.disabled = true;
+                signalStart.textContent = "Round in progress";
+                moveSignal();
+                timer = window.setInterval(() => {
+                    const remaining = Math.max(0, endAt - performance.now());
+                    signalTime.textContent = String(Math.ceil(remaining / 1000)).padStart(2, "0");
+                    if (remaining <= 0) finishRound();
+                }, 100);
+            });
+
+            signalTarget.addEventListener("click", () => {
+                if (signalTarget.disabled) return;
+                score += 1;
+                signalScore.textContent = String(score).padStart(2, "0");
+                if (score % 5 === 0) signalStatus.textContent = `${score} caught. Keep going.`;
+                moveSignal();
+            });
+        }
+
         document.querySelectorAll("pre").forEach((pre) => {
             if (pre.querySelector(".copy-btn")) return;
             const btn = createNode("button", "copy-btn", "Copy");

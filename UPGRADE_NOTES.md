@@ -10,6 +10,12 @@
 
 The Three.js module loads from jsDelivr. CSS surfaces remain in place as a fallback if WebGL or the CDN is unavailable.
 
+## Game and frame pacing update
+- Added Signal Catch, a keyboard- and touch-friendly 20-second mini-game with a locally saved high score.
+- Kept the orbital sculpture design unchanged.
+- Capped the WebGL loop at 30 FPS, normalized rotation by elapsed frame time, and reduced render resolution plus ambient particles after repeated slow frames.
+- The adaptive quality setting helps on slower devices; actual frame rate still depends on the browser, GPU, and system load.
+
 ## Preserved interactions
 - Kept pointer-driven card depth, responsive navigation, search, theme and accent controls.
 - Kept visible keyboard focus, reduced-motion handling, the contact form, admin vault, and GitHub CMS.

@@ -154,7 +154,7 @@
                         </button>
                         <div class="hero-float-chip chip-code"><span>JS</span><b>01</b></div>
                         <div class="hero-float-chip chip-build"><span class="chip-pulse"></span> BUILDING</div>
-                        <div class="hero-stage-caption">DRAG TO EXPLORE · SCROLL TO ORBIT</div>
+                        <div class="hero-stage-caption">AN INTERACTIVE DIGITAL STUDY</div>
                     </div>
                     <div class="profile-header">
                         <img class="profile-pic" src="Images/profile.jpeg" alt="Portrait of Mohammed Sahil Hoda" width="84" height="84" decoding="async">
@@ -270,12 +270,50 @@
             </div>
         </section>
 
+        <!-- INTERACTIVE MINI GAME -->
+        <section class="section reveal-group signal-section" id="signal-game">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">02 · Quick Play</span>
+                        <h2>Catch the signal.</h2>
+                    </div>
+                    <span class="signal-difficulty"><i aria-hidden="true"></i> 20 second challenge</span>
+                </div>
+                <div class="signal-game-card">
+                    <div class="signal-game-copy">
+                        <span class="signal-kicker">A tiny focus test</span>
+                        <h3>Can you keep up?</h3>
+                        <p>Start the round, then catch the moving signal as many times as you can before the clock runs out.</p>
+                        <div class="signal-game-controls">
+                            <button class="btn" id="signal-start" type="button">Start a round</button>
+                            <p class="signal-game-status" id="signal-status" role="status" aria-live="polite">Ready when you are.</p>
+                        </div>
+                        <p class="signal-best-line">Personal best <strong id="signal-best">0</strong></p>
+                    </div>
+                    <div class="signal-arena" id="signal-arena" aria-label="Signal game arena">
+                        <div class="signal-arena-grid" aria-hidden="true"></div>
+                        <div class="signal-arena-orbit orbit-one" aria-hidden="true"></div>
+                        <div class="signal-arena-orbit orbit-two" aria-hidden="true"></div>
+                        <div class="signal-game-hud" aria-hidden="true">
+                            <span>SCORE <strong id="signal-score">00</strong></span>
+                            <span>TIME <strong id="signal-time">20</strong></span>
+                        </div>
+                        <button class="signal-target" id="signal-target" type="button" aria-label="Catch the signal" disabled>
+                            <span></span>
+                        </button>
+                        <span class="signal-arena-caption" aria-hidden="true">SIGNAL / LIVE</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- CORE STACK & CODE -->
         <section class="section reveal-group">
             <div class="container">
                 <div class="section-header">
                     <div>
-                        <span class="section-eyebrow">02 · Capabilities</span>
+                        <span class="section-eyebrow">03 · Capabilities</span>
                         <h2>Stack &amp; engineering focus</h2>
                     </div>
                     <a href="about.html" class="btn-sm outline">Full Background</a>
@@ -320,7 +358,7 @@
             <div class="container">
                 <div class="section-header">
                     <div>
-                        <span class="section-eyebrow">03 · Technical Notes</span>
+                        <span class="section-eyebrow">04 · Technical Notes</span>
                         <h2>Latest writing</h2>
                     </div>
                     <a href="blog.html" class="btn-sm outline">Read All Posts</a>

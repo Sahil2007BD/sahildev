@@ -2265,6 +2265,193 @@ body.dark .gradient-text {
     align-self: flex-start;
 }
 
+.signal-section {
+    overflow: hidden;
+}
+
+.signal-difficulty,
+.signal-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    color: #a9b8d0;
+    font: 600 .72rem var(--font-mono);
+    letter-spacing: .11em;
+    text-transform: uppercase;
+}
+
+.signal-difficulty i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #65d8ae;
+    box-shadow: 0 0 13px rgba(101, 216, 174, .75);
+}
+
+.signal-game-card {
+    display: grid;
+    grid-template-columns: minmax(230px, .72fr) minmax(320px, 1.28fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    padding: clamp(1.25rem, 3.4vw, 2.5rem);
+    overflow: hidden;
+    border: 1px solid rgba(166, 188, 231, .15);
+    border-radius: 24px;
+    background:
+        radial-gradient(ellipse at 95% 5%, rgba(68, 113, 207, .12), transparent 42%),
+        linear-gradient(145deg, rgba(16, 25, 43, .94), rgba(9, 15, 28, .93));
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .23);
+}
+
+.signal-game-copy h3 {
+    margin: .7rem 0 .65rem;
+    font-size: clamp(1.45rem, 2.7vw, 2rem);
+    letter-spacing: -.04em;
+}
+
+.signal-game-copy > p:not(.signal-best-line) {
+    max-width: 36ch;
+}
+
+.signal-game-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .9rem;
+    margin-top: 1.4rem;
+}
+
+.signal-game-status {
+    min-height: 1.5em;
+    font-size: .86rem;
+}
+
+.signal-best-line {
+    margin-top: 1.4rem;
+    color: #9aabc4;
+    font-size: .86rem;
+}
+
+.signal-best-line strong {
+    margin-left: .35rem;
+    color: #e8efff;
+    font-family: var(--font-mono);
+}
+
+.signal-arena {
+    position: relative;
+    min-height: clamp(260px, 34vw, 390px);
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(149, 179, 238, .16);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(48, 88, 160, .18), transparent 45%),
+        rgba(6, 12, 23, .7);
+}
+
+.signal-arena-grid {
+    position: absolute;
+    inset: -20%;
+    opacity: .28;
+    background-image: linear-gradient(rgba(109, 149, 222, .14) 1px, transparent 1px), linear-gradient(90deg, rgba(109, 149, 222, .14) 1px, transparent 1px);
+    background-size: 34px 34px;
+    transform: perspective(500px) rotateX(57deg) scale(1.12);
+    mask-image: linear-gradient(transparent, #000 22%, #000 80%, transparent);
+}
+
+.signal-arena-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(60%, 300px);
+    height: 46%;
+    border: 1px solid rgba(104, 151, 245, .22);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-24deg);
+}
+
+.signal-arena-orbit.orbit-two {
+    width: min(42%, 210px);
+    height: 72%;
+    border-color: rgba(174, 198, 247, .14);
+    transform: translate(-50%, -50%) rotate(37deg);
+}
+
+.signal-game-hud {
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    color: #8294b1;
+    font: 600 .65rem var(--font-mono);
+    letter-spacing: .1em;
+}
+
+.signal-game-hud strong {
+    margin-left: .45rem;
+    color: #e6efff;
+    font-size: .85rem;
+}
+
+.signal-target {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border: 1px solid rgba(190, 216, 255, .75);
+    border-radius: 17px;
+    background: linear-gradient(145deg, #91baff, #4879db 62%, #254682);
+    box-shadow: 0 0 0 8px rgba(94, 145, 243, .08), 0 0 36px rgba(94, 145, 243, .48), inset 0 1px 7px rgba(255, 255, 255, .45);
+    transform: translate(-50%, -50%) rotate(45deg) scale(.88);
+    transition: left 150ms cubic-bezier(.2,.8,.2,1), top 150ms cubic-bezier(.2,.8,.2,1), transform 150ms ease, opacity 150ms ease;
+    cursor: crosshair;
+    touch-action: manipulation;
+}
+
+.signal-target span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f4f8ff;
+    box-shadow: 0 0 14px #fff, 0 0 28px #79aaff;
+    transform: rotate(-45deg);
+}
+
+.signal-target:not(:disabled) { animation: signalPulse 1.15s ease-in-out infinite; }
+.signal-target:disabled { opacity: .58; cursor: default; }
+
+@keyframes signalPulse {
+    0%, 100% { scale: .9; }
+    50% { scale: 1.05; }
+}
+
+.signal-arena-caption {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    color: rgba(148, 169, 207, .58);
+    font: 500 .56rem var(--font-mono);
+    letter-spacing: .13em;
+}
+
+@media (max-width: 760px) {
+    .signal-game-card { grid-template-columns: 1fr; }
+    .signal-game-copy > p:not(.signal-best-line) { max-width: 48ch; }
+    .signal-arena { min-height: 280px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .signal-target:not(:disabled) { animation: none; }
+}
+
 .hero-float-chip {
     color: #e9f0ff;
     background: rgba(12, 20, 35, .68);

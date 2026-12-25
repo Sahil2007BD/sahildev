@@ -277,6 +277,8 @@ function createScene(canvas, ambient = false) {
     let dragX = 0;
     let dragY = 0;
     let lastDrag = null;
+    let slowFrames = 0;
+    let reducedRenderScale = false;
 
     if (canvas.id === "hero-3d-canvas") {
         canvas.addEventListener("pointerdown", (event) => {
@@ -305,7 +307,7 @@ function createScene(canvas, ambient = false) {
         const bounds = canvas.getBoundingClientRect();
         const width = Math.max(1, bounds.width);
         const height = Math.max(1, bounds.height);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.15));
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
@@ -319,21 +321,31 @@ function createScene(canvas, ambient = false) {
 
     function render(now = 0) {
         if (!active || document.hidden) return;
-        if (!reducedMotion && now - lastFrame < 32) {
+        const frameGap = lastFrame ? now - lastFrame : 1000 / 30;
+        if (!reducedMotion && frameGap < 1000 / 30) {
             frameRequest = requestAnimationFrame(render);
             return;
         }
         lastFrame = now;
+        const step = Math.min(2, Math.max(.5, frameGap / (1000 / 60)));
+        if (frameGap > 48) slowFrames += 1;
+        else slowFrames = Math.max(0, slowFrames - 1);
+        if (slowFrames >= 6 && !reducedRenderScale) {
+            reducedRenderScale = true;
+            renderer.setPixelRatio(1);
+            renderer.setSize(canvas.clientWidth || 1, canvas.clientHeight || 1, false);
+            if (ambient) stars.visible = false;
+        }
         const x = finePointer ? pointer.x : 0;
         const y = finePointer ? pointer.y : 0;
         const scroll = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         if (!reducedMotion) {
-            terminal.assembly.rotation.y += .0015;
-            terminal.orbitA.rotation.z += .0013;
-            terminal.orbitB.rotation.y -= .001;
-            terminal.codeCube.rotation.y += .008;
-            terminal.sideCube.rotation.x += .007;
-            terminal.nodes.forEach((node, index) => { node.rotation.y += .003 + index * .00025; });
+            terminal.assembly.rotation.y += .0015 * step;
+            terminal.orbitA.rotation.z += .0013 * step;
+            terminal.orbitB.rotation.y -= .001 * step;
+            terminal.codeCube.rotation.y += .008 * step;
+            terminal.sideCube.rotation.x += .007 * step;
+            terminal.nodes.forEach((node, index) => { node.rotation.y += (.003 + index * .00025) * step; });
         }
         terminal.assembly.rotation.x = y * -.055 + Math.sin(now * .00035) * (reducedMotion ? 0 : .018) + scroll * .22;
         terminal.assembly.rotation.x += dragX;
