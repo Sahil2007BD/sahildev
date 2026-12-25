@@ -63,8 +63,9 @@ if (canvas) {
             if (d < near) { near = d; baseY = q.y; }
         }
         const dist = Math.sqrt(near);
-        const roll = Math.sin(x * .055 + z * .025) * 1.1 + Math.cos(z * .042 - x * .018) * .8;
-        const y = baseY - .08 + Math.max(0, dist - 5.5) * .34 + roll * 1.45 + Math.sin(x*.11)*.65;
+        const hillFade = THREE.MathUtils.smoothstep(dist, 5.2, 20);
+        const roll = (Math.sin(x * .055 + z * .025) * 1.1 + Math.cos(z * .042 - x * .018) * .8 + Math.sin(x*.11)*.45) * hillFade;
+        const y = baseY - .16 + Math.max(0, dist - 5.4) * .34 + roll;
         terrainVerts.push(x, y, z);
         if (ix < grid && iz < grid) { const a = iz*(grid+1)+ix, b = a+grid+1; terrainIdx.push(a,b,a+1,b,b+1,a+1); }
     }
