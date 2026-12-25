@@ -22,5 +22,9 @@ desktop.ini
 __pycache__/
 *.pyc
 
+# Local planning documents (blueprint PDFs stay off the public site)
+develpmentproject.pdf
+*.pdf.local
+
 # Dependencies (if added later)
 node_modules/
