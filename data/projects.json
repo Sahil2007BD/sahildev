@@ -3,6 +3,13 @@
     "id": "online-test-platform",
     "title": "Online Test Platform",
     "description": "Built for students and teachers with real-time question loading, auto-saving, anti-cheating checks, and PDF answer export.",
+    "role": "Solo build — designed, coded, and tested end to end.",
+    "status": "Live demo",
+    "highlights": [
+      "Questions load in real time and answers auto-save",
+      "Anti-cheating checks run during the attempt",
+      "One-click PDF export of finished answer sheets"
+    ],
     "image": "Images/online-test-platofrm.png",
     "github": "https://github.com/Sahil2007BD/online-test-platform",
     "demo": "https://sahil2007bd.github.io/online-test-platform/",
@@ -13,6 +20,13 @@
     "id": "sahildev-portfolio",
     "title": "Sahil.dev Portfolio",
     "description": "My personal portfolio engineered with a single-hue CSS token system, dark mode, 60fps canvas particles, and accessible focus rings.",
+    "role": "Solo build — design system, code, and content.",
+    "status": "Live site",
+    "highlights": [
+      "One hue drives every color, shadow, and border",
+      "GPU-friendly canvas background that pauses when hidden",
+      "Admin panel keeps the GitHub token in an encrypted local vault"
+    ],
     "image": "Images/sahildevwebpage.jpg",
     "github": "https://github.com/Sahil2007BD/sahildev",
     "demo": "https://sahil2007bd.github.io/sahildev/index.html",
@@ -23,6 +37,13 @@
     "id": "todo-list-app",
     "title": "To-Do List App",
     "description": "Fast daily task manager with instant add, complete, and remove interactions designed to keep you moving.",
+    "role": "Solo build — built and shipped as a single-page app.",
+    "status": "Live demo",
+    "highlights": [
+      "Add, complete, and remove tasks with no page reloads",
+      "State updates instantly with vanilla JavaScript",
+      "Runs entirely in the browser with no dependencies"
+    ],
     "image": "Images/ToDoLIst.jpg",
     "github": "https://github.com/Sahil2007BD/Todo-List-App",
     "demo": "https://sahil2007bd.github.io/Todo-List-App/",
@@ -33,6 +54,13 @@
     "id": "simple-web-calculator",
     "title": "Simple Web Calculator",
     "description": "Clean arithmetic calculator with crisp button feedback and instant evaluation right in the browser.",
+    "role": "Solo build — logic and interface built from scratch.",
+    "status": "Live demo",
+    "highlights": [
+      "Evaluates arithmetic instantly as you press buttons",
+      "Clear button feedback states for every press",
+      "Works offline in any modern browser"
+    ],
     "image": "Images/Calculator.jpg",
     "github": "https://github.com/Sahil2007BD/Simple-Web-Calculator",
     "demo": "https://sahil2007bd.github.io/Simple-Web-Calculator/",
@@ -43,6 +71,13 @@
     "id": "snake-game-python",
     "title": "Snake Game in Python",
     "description": "Classic arcade Snake built in Python with Pygame, featuring smooth grid movement and real-time collision detection.",
+    "role": "Solo build — game loop and collision logic written from scratch.",
+    "status": "Source code",
+    "highlights": [
+      "Fixed-timestep game loop for smooth grid movement",
+      "Real-time collision and score tracking",
+      "Runs from a single Python file with Pygame"
+    ],
     "image": "Images/Snake.py.thumbnail.png",
     "github": "https://github.com/Sahil2007BD/snake-game-python",
     "demo": "",
