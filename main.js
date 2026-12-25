@@ -470,6 +470,22 @@
             }
         }
 
+        // ---------------- HERO 3D FALLBACK PARALLAX ----------------
+        const heroStage = document.querySelector(".hero-3d-stage");
+        if (heroStage && !prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+            heroStage.addEventListener("pointermove", (event) => {
+                const rect = heroStage.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / Math.max(rect.width, 1) - .5;
+                const y = (event.clientY - rect.top) / Math.max(rect.height, 1) - .5;
+                heroStage.style.setProperty("--stage-tilt-x", `${(-y * 9).toFixed(2)}deg`);
+                heroStage.style.setProperty("--stage-tilt-y", `${(x * 12).toFixed(2)}deg`);
+            }, { passive: true });
+            heroStage.addEventListener("pointerleave", () => {
+                heroStage.style.setProperty("--stage-tilt-x", "0deg");
+                heroStage.style.setProperty("--stage-tilt-y", "0deg");
+            }, { passive: true });
+        }
+
         // ---------------- COPY BUTTONS ON CODE BLOCKS ----------------
         document.querySelectorAll("pre").forEach((pre) => {
             if (pre.querySelector(".copy-btn")) return;
