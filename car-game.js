@@ -51,6 +51,7 @@ if (canvas) {
         scene.add(mesh);
     }
     tube(edgeLeft, .11, 0xe6e2d6); tube(edgeRight, .11, 0xe6e2d6);
+    const centerMark = material(0xe5dfc5,.85);for(let i=8;i<samples;i+=24){const p=centerSamples[i],tangent=route.getTangentAt(i/samples).normalize();const dash=new THREE.Mesh(new THREE.BoxGeometry(.14,.035,2.1),centerMark);dash.position.set(p.x,p.y+.105,p.z);dash.rotation.y=Math.atan2(-tangent.x,-tangent.z);scene.add(dash);}
 
     // Rolling terrain follows the route valley, with soft ridges rising away from the road.
     const grid = 76, span = 190, terrainVerts = [], terrainIdx = [];
@@ -63,14 +64,17 @@ if (canvas) {
         }
         const dist = Math.sqrt(near);
         const roll = Math.sin(x * .055 + z * .025) * 1.1 + Math.cos(z * .042 - x * .018) * .8;
-        const y = baseY - .5 + Math.max(0, dist - 7) * .19 + roll;
+        const y = baseY - .08 + Math.max(0, dist - 5.5) * .34 + roll * 1.45 + Math.sin(x*.11)*.65;
         terrainVerts.push(x, y, z);
         if (ix < grid && iz < grid) { const a = iz*(grid+1)+ix, b = a+grid+1; terrainIdx.push(a,b,a+1,b,b+1,a+1); }
     }
     const terrainGeo = new THREE.BufferGeometry();
     terrainGeo.setAttribute("position", new THREE.Float32BufferAttribute(terrainVerts, 3));
     terrainGeo.setIndex(terrainIdx); terrainGeo.computeVertexNormals();
-    const land = new THREE.Mesh(terrainGeo, material(0x73865b, 1)); land.receiveShadow = true; scene.add(land);
+    const landMaterial = new THREE.MeshStandardMaterial({ color:0x8b9c70, roughness:1, vertexColors:true });
+    const landColors=[];for(let i=0;i<terrainVerts.length;i+=3){const h=terrainVerts[i+1];const t=THREE.MathUtils.clamp((h-1)/15,0,1);const low=new THREE.Color(0x778b62),high=new THREE.Color(0x657a68);low.lerp(high,t);landColors.push(low.r,low.g,low.b);}
+    terrainGeo.setAttribute("color",new THREE.Float32BufferAttribute(landColors,3));
+    const land = new THREE.Mesh(terrainGeo, landMaterial); land.receiveShadow = true; scene.add(land);
     // Far mountain silhouettes give the small scene a clear horizon.
     for (let i = 0; i < 18; i++) {
         const a = i / 18 * Math.PI * 2, radius = 112 + (i % 3) * 10;
@@ -93,10 +97,10 @@ if (canvas) {
     const paint = new THREE.MeshPhysicalMaterial({ color: 0xd8e5e2, metalness: .38, roughness: .27, clearcoat: .8 });
     const glass = new THREE.MeshPhysicalMaterial({ color: 0x45616a, metalness: .25, roughness: .16, transparent: true, opacity: .87 });
     const tire = material(0x171c20, .94), alloy = material(0xb9c8c4, .28, .78);
-    const body = new THREE.Mesh(new THREE.BoxGeometry(2.1,.62,4.25), paint); body.position.y=.8; body.castShadow=true; car.add(body);
-    const hood = new THREE.Mesh(new THREE.BoxGeometry(1.94,.24,1.48), paint); hood.position.set(0,1.12,-1.22); car.add(hood);
-    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.52,.76,1.8), glass); cabin.position.set(0,1.34,.25); cabin.castShadow=true; car.add(cabin);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(1.46,.13,1.1), paint); roof.position.set(0,1.75,.28); car.add(roof);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(2.18,.68,4.45), paint); body.position.y=.78; body.castShadow=true; car.add(body);
+    const hood = new THREE.Mesh(new THREE.BoxGeometry(1.98,.25,1.52), paint); hood.position.set(0,1.16,-1.28); car.add(hood);
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.58,.76,1.82), glass); cabin.position.set(0,1.37,.22); cabin.castShadow=true; car.add(cabin);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(1.48,.15,1.12), paint); roof.position.set(0,1.78,.25); car.add(roof);
     for (const x of [-1.02,1.02]) for (const z of [-1.32,1.32]) {
         const wheel = new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.25,18), tire); wheel.rotation.z=Math.PI/2; wheel.position.set(x,.46,z); wheel.castShadow=true; car.add(wheel);
         const rim = new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.27,18), alloy); rim.rotation.z=Math.PI/2; rim.position.set(x*1.01,.46,z); car.add(rim);
@@ -127,7 +131,7 @@ if (canvas) {
     const clock=new THREE.Clock(); let last=0;
     function updateMap(){if(!mapCtx)return;mapCtx.clearRect(0,0,map.width,map.height);mapCtx.fillStyle="rgba(13,25,34,.88)";mapCtx.fillRect(0,0,map.width,map.height);mapCtx.beginPath();centerSamples.forEach((p,i)=>{const x=90+p.x*.68,y=66+p.z*.68;i?mapCtx.lineTo(x,y):mapCtx.moveTo(x,y);});mapCtx.closePath();mapCtx.strokeStyle="#d6e3d1";mapCtx.lineWidth=5;mapCtx.lineCap="round";mapCtx.stroke();const p=route.getPointAt(t),x=90+p.x*.68,y=66+p.z*.68;mapCtx.beginPath();mapCtx.arc(x,y,5,0,Math.PI*2);mapCtx.fillStyle="#f0a77f";mapCtx.fill();}
     function frame(now=0){requestAnimationFrame(frame);if(now-last<32)return;last=now;const dt=Math.min(clock.getDelta(),.06);if(driving){const gas=held("up"),reverse=held("down"),turn=(held("right")?1:0)-(held("left")?1:0);if(gas)speed=Math.min(22,speed+9*dt);else if(reverse)speed=Math.max(-7,speed-12*dt);else speed*=Math.pow(.982,dt*60);if(Math.abs(speed)<.03)speed=0;lane=THREE.MathUtils.clamp(lane+turn*dt*3.2,-2.7,2.7);t=(t+speed*dt/routeLength+1)%1;distance+=Math.abs(speed)*dt;}
-        const p=route.getPointAt(t), tangent=route.getTangentAt(t).normalize(), right=new THREE.Vector3(-tangent.z,0,tangent.x).normalize();const position=p.clone().addScaledVector(right,lane);car.position.copy(position);car.rotation.y=Math.atan2(-tangent.x,-tangent.z);car.rotation.z=THREE.MathUtils.damp(car.rotation.z,-(held("left")?1:held("right")?-1:0)*.045,3,dt);speedLabel.textContent=`${Math.round(Math.abs(speed)*3.6)} km/h`;distanceLabel.textContent=`Distance ${(distance/1000).toFixed(1)} km`;status.textContent=driving?(Math.abs(lane)>2.25?"SLOW DOWN":"CRUISING"):(hasStarted?"PAUSED":"PARKED");
+        const p=route.getPointAt(t), tangent=route.getTangentAt(t).normalize(), right=new THREE.Vector3(-tangent.z,0,tangent.x).normalize();const position=p.clone().addScaledVector(right,lane);car.position.copy(position);car.position.y+=.1;car.rotation.y=Math.atan2(-tangent.x,-tangent.z);car.rotation.z=THREE.MathUtils.damp(car.rotation.z,-(held("left")?1:held("right")?-1:0)*.045,3,dt);speedLabel.textContent=`${Math.round(Math.abs(speed)*3.6)} km/h`;distanceLabel.textContent=`Distance ${(distance/1000).toFixed(1)} km`;status.textContent=driving?(Math.abs(lane)>2.25?"SLOW DOWN":"CRUISING"):(hasStarted?"PAUSED":"PARKED");
         const desired=p.clone().addScaledVector(tangent,-12).add(new THREE.Vector3(0,6.4,0));camera.position.lerp(desired,.09);camera.lookAt(position.clone().addScaledVector(tangent,7));updateMap();renderer.render(scene,camera);
     }
     frame();
