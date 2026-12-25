@@ -188,7 +188,7 @@
             </div>
         </section>
 
-        <section class="section car-game-section" aria-labelledby="drive-game-title"><div class="container"><div class="mini-game-card car-game-card"><div class="mini-game-copy"><span class="section-eyebrow">3D arcade racer</span><h2 id="drive-game-title">Neon circuit</h2><p>Race a neon-lit island circuit. Steer with the arrow keys or the controls below. Complete laps and avoid the track markers.</p><div class="mini-game-score">Laps <strong id="drive-score" aria-live="polite">0</strong><span id="drive-speed">0 km/h</span></div><button class="btn" id="drive-start" type="button">Start race</button><div class="drive-controls"><button type="button" id="drive-left" aria-label="Steer left">&#8592;</button><button type="button" id="drive-right" aria-label="Steer right">&#8594;</button></div><p class="drive-hint" id="drive-hint">Ready at the starting line</p></div><div class="drive-field" id="drive-field" aria-label="Interactive 3D racing circuit"><canvas id="drive-canvas" aria-label="3D neon island race track"></canvas><div class="drive-hud"><span>SAHIL CIRCUIT</span><span id="drive-status">READY</span></div></div></div></div></section>
+        <section class="section car-game-section" aria-labelledby="drive-game-title"><div class="container"><div class="mini-game-card car-game-card"><div class="mini-game-copy"><span class="section-eyebrow">3D arcade racer</span><h2 id="drive-game-title">Neon circuit</h2><p>Race a neon-lit island circuit. Steer with the arrow keys or the controls below. Complete laps and avoid the track markers.</p><div class="mini-game-score">Laps <strong id="drive-score" aria-live="polite">0</strong><span id="drive-speed">0 km/h</span></div><button class="btn" id="drive-start" type="button">Start race</button><div class="drive-controls"><button type="button" id="drive-left" aria-label="Steer left">&#8592;</button><button type="button" id="drive-right" aria-label="Steer right">&#8594;</button></div><p class="drive-hint" id="drive-hint">Ready at the starting line</p></div><div class="drive-field" id="drive-field" aria-label="Interactive 3D racing circuit"><canvas id="drive-canvas" aria-label="3D neon island race track"></canvas><div class="drive-fallback" id="drive-fallback" hidden>3D mode could not start in this browser. Enable WebGL or try a current version of Chrome, Edge, or Firefox.</div><div class="drive-hud"><span>SAHIL CIRCUIT</span><span id="drive-status">READY</span></div></div></div></div></section>
 
         <!-- FEATURED PROJECTS -->
         <section class="section reveal-group" id="selected-work">
@@ -362,6 +362,6 @@
 
     <script src="main.js" defer></script>
     <script type="module" src="scene3d.js"></script>
-    <script type="module" src="car-game.js"></script>
+    <script type="module">import("./car-game.js").catch(() => { const fallback=document.getElementById("drive-fallback"); if(fallback) fallback.hidden=false; const status=document.getElementById("drive-status"); if(status) status.textContent="3D UNAVAILABLE"; });</script>
 </body>
 </html>
