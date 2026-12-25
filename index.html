@@ -7,6 +7,7 @@
     <meta name="description" content="Mohammed Sahil Hoda — Aspiring software developer and CSE student from Bangladesh shipping fast web apps, JavaScript tools, and Python projects.">
     <meta name="author" content="Mohammed Sahil Hoda">
     <meta name="theme-color" content="#3366ff">
+    <link rel="canonical" href="https://sahil2007bd.github.io/sahildev/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -28,8 +29,25 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Mohammed Sahil Hoda",
+      "url": "https://sahil2007bd.github.io/sahildev/",
+      "image": "https://sahil2007bd.github.io/sahildev/Images/profile.jpeg",
+      "jobTitle": "Software Developer & CSE Student",
+      "description": "CSE student from Bangladesh building fast web apps, interactive tools, and Python projects.",
+      "sameAs": [
+        "https://github.com/Sahil2007BD",
+        "https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/",
+        "https://www.instagram.com/sahil.zze/"
+      ]
+    }
+    </script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <canvas id="particles" aria-hidden="true"></canvas>
     <div id="scroll-progress" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -46,13 +64,22 @@
             </a>
 
             <div class="nav-right">
+                <nav aria-label="Main navigation">
                 <ul class="nav-links" id="nav-links">
-                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="index.html" class="active" aria-current="page">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="projects.html">Projects</a></li>
                     <li><a href="blog.html">Blog</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
+                </nav>
+
+                <button id="palette-toggle" type="button" class="nav-tool" aria-label="Open command palette (Ctrl+K)" title="Search the site (Ctrl+K)">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                </button>
+                <button id="accent-picker" type="button" class="nav-tool" aria-label="Choose accent color" aria-haspopup="true" aria-expanded="false" title="Accent color">
+                    <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                </button>
 
                 <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
                     <span></span>
@@ -65,7 +92,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
         <!-- HERO (svh full screen) -->
         <section class="hero">
             <div class="container hero-grid">
@@ -94,7 +121,7 @@
 
                 <aside class="hero-card" aria-label="Developer profile summary">
                     <div class="profile-header">
-                        <img class="profile-pic" src="Images/profile.jpeg" alt="Mohammed Sahil Hoda">
+                        <img class="profile-pic" src="Images/profile.jpeg" alt="Portrait of Mohammed Sahil Hoda" width="84" height="84" decoding="async">
                         <div>
                             <div class="profile-name">Mohammed Sahil Hoda</div>
                             <div class="profile-role">CSE Student · Prime University</div>
@@ -148,7 +175,7 @@
                 <div class="grid-3" id="cms-featured-projects">
                     <article class="project-card">
                         <div class="project-media">
-                            <img src="Images/online-test-platofrm.png" class="project-img" alt="Online Test Platform interface">
+                            <img src="Images/online-test-platofrm.png" class="project-img" alt="Online Test Platform interface" width="640" height="400" loading="lazy" decoding="async">
                             <div class="project-overlay">
                                 <a href="https://github.com/Sahil2007BD/online-test-platform" target="_blank" rel="noopener noreferrer" class="btn-sm">GitHub</a>
                                 <a href="https://sahil2007bd.github.io/online-test-platform/" target="_blank" rel="noopener noreferrer" class="btn-sm outline">Live Demo</a>
@@ -166,7 +193,7 @@
 
                     <article class="project-card">
                         <div class="project-media">
-                            <img src="Images/ToDoLIst.jpg" class="project-img" alt="To-Do List web app">
+                            <img src="Images/ToDoLIst.jpg" class="project-img" alt="To-Do List web app" width="640" height="400" loading="lazy" decoding="async">
                             <div class="project-overlay">
                                 <a href="https://github.com/Sahil2007BD/Todo-List-App" target="_blank" rel="noopener noreferrer" class="btn-sm">GitHub</a>
                                 <a href="https://sahil2007bd.github.io/Todo-List-App/" target="_blank" rel="noopener noreferrer" class="btn-sm outline">Live Demo</a>
@@ -185,7 +212,7 @@
 
                     <article class="project-card">
                         <div class="project-media">
-                            <img src="Images/Snake.py.thumbnail.png" class="project-img" alt="Snake Game in Python">
+                            <img src="Images/Snake.py.thumbnail.png" class="project-img" alt="Snake Game in Python" width="640" height="400" loading="lazy" decoding="async">
                             <div class="project-overlay">
                                 <a href="https://github.com/Sahil2007BD/snake-game-python" target="_blank" rel="noopener noreferrer" class="btn-sm">Download Code</a>
                             </div>
@@ -295,6 +322,7 @@
                 <a href="https://github.com/Sahil2007BD" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
                 <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
                 <a href="https://www.instagram.com/sahil.zze/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#main-content" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>
@@ -303,6 +331,6 @@
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <script src="main.js"></script>
+    <script src="main.js" defer></script>
 </body>
 </html>

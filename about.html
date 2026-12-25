@@ -7,6 +7,7 @@
     <meta name="description" content="Learn about Mohammed Sahil Hoda — CSE student at Prime University, aspiring software engineer, and builder from Bangladesh.">
     <meta name="author" content="Mohammed Sahil Hoda">
     <meta name="theme-color" content="#3366ff">
+    <link rel="canonical" href="https://sahil2007bd.github.io/sahildev/about.html">
 
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="Sahil.dev">
@@ -28,6 +29,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <canvas id="particles" aria-hidden="true"></canvas>
     <div id="scroll-progress" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -40,13 +42,22 @@
             </a>
 
             <div class="nav-right">
+                <nav aria-label="Main navigation">
                 <ul class="nav-links" id="nav-links">
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="about.html" class="active" aria-current="page">About</a></li>
                     <li><a href="projects.html">Projects</a></li>
                     <li><a href="blog.html">Blog</a></li>
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
+                </nav>
+
+                <button id="palette-toggle" type="button" class="nav-tool" aria-label="Open command palette (Ctrl+K)" title="Search the site (Ctrl+K)">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                </button>
+                <button id="accent-picker" type="button" class="nav-tool" aria-label="Choose accent color" aria-haspopup="true" aria-expanded="false" title="Accent color">
+                    <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                </button>
 
                 <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
                     <span></span>
@@ -59,7 +70,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
         <section class="page-hero">
             <div class="container">
                 <span class="section-eyebrow">About Me</span>
@@ -156,6 +167,7 @@ const goal = 0x64; // 100</code></pre>
                 <a href="https://github.com/Sahil2007BD" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
                 <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
                 <a href="https://www.instagram.com/sahil.zze/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#main-content" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>
@@ -164,6 +176,6 @@ const goal = 0x64; // 100</code></pre>
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <script src="main.js"></script>
+    <script src="main.js" defer></script>
 </body>
 </html>

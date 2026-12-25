@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://sahil2007bd.github.io/sahildev/sitemap.xml
