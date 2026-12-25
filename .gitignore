@@ -1,0 +1,26 @@
+# OS & Finder / Explorer files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local environment & secrets (never commit tokens or env files)
+.env
+.env.*
+*.pem
+*.key
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+__pycache__/
+*.pyc
+
+# Dependencies (if added later)
+node_modules/
