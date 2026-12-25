@@ -2642,3 +2642,21 @@ body:not(.dark) .footer { color: #526077; background: rgba(241, 245, 251, .94); 
 body:not(.dark) .hero-scroll { color: #64738b; }
 body:not(.dark) .hero-scroll i { color: #315eaf; }
 body:not(.dark) .page-hero { border-bottom-color: rgba(31, 52, 84, .1); }
+
+
+/* Scroll-scaled header and small orbital game */
+.navbar-inner { min-height: 88px; transition: min-height .32s cubic-bezier(.2,.7,.2,1); }
+.navbar.scrolled .navbar-inner { min-height: 62px; }
+.navbar, .navbar .logo, .navbar .nav-links a, .navbar .nav-tool, .navbar #theme-toggle { transition-duration: .32s; }
+.mini-game-card { display:grid; grid-template-columns:minmax(230px,.8fr) 1.2fr; gap:2rem; align-items:center; padding:clamp(1.25rem,4vw,3rem); border:1px solid var(--border-strong); border-radius:var(--radius-lg); background:var(--surface); box-shadow:var(--shadow-md); }
+.mini-game-copy h2 { margin:.55rem 0; color:var(--text); font-size:clamp(1.8rem,4vw,2.7rem); }
+.mini-game-copy p { color:var(--text-muted); }
+.mini-game-score { display:flex; gap:.6rem; align-items:center; margin:1rem 0; color:var(--text-muted); }
+.mini-game-score strong { color:var(--accent); font:700 1.3rem 'JetBrains Mono',monospace; }
+.mini-game-score span { margin-left:auto; }
+.orbit-playfield { position:relative; min-height:270px; overflow:hidden; display:grid; place-items:center; border:1px solid var(--border); border-radius:1.25rem; background:radial-gradient(ellipse at center,rgba(54,115,230,.2),transparent 64%),var(--bg-soft,#101a2d); }
+.game-planet { width:90px;height:90px;display:grid;place-items:center;border-radius:50%;color:#d9e9ff;font-size:2rem;background:radial-gradient(circle at 32% 28%,#a6d4ff,#397ce8 48%,#111e4b);box-shadow:0 0 42px #4b8eff88; }
+.game-satellite { position:absolute;left:50%;top:50%;width:24px;height:24px;border:3px solid #fff;border-radius:50%;background:#ff8059;box-shadow:0 0 18px #ff8059;cursor:pointer;transform:translate(-50%,-50%); }
+.game-hint { position:absolute;bottom:1rem;color:var(--text-muted);font-size:.85rem; }
+@media(max-width:700px){.navbar-inner{min-height:72px}.navbar.scrolled .navbar-inner{min-height:58px}.mini-game-card{grid-template-columns:1fr}.orbit-playfield{min-height:230px}}
+@media(prefers-reduced-motion:reduce){.navbar-inner{transition:none}}

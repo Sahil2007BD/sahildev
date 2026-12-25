@@ -245,6 +245,25 @@
         }, { passive: true });
         updateScrollUI();
 
+        // ---------------- OPTIONAL AMBIENT SOUND ----------------
+        const ambienceButton = document.getElementById("ambience-toggle");
+        if (ambienceButton) {
+            let audioContext = null, ambienceNodes = [];
+            const setAmbience = (on) => {
+                ambienceButton.setAttribute("aria-pressed", String(on));
+                ambienceButton.setAttribute("aria-label", on ? "Turn ambient sound off" : "Turn ambient sound on");
+                ambienceButton.title = on ? "Ambient sound on" : "Ambient sound off";
+                ambienceButton.innerHTML = `<i class="fa-solid ${on ? "fa-volume-high" : "fa-volume-xmark"}" aria-hidden="true"></i>`;
+                if (!on && audioContext) { ambienceNodes.forEach(n => { try { n.stop(); } catch {} }); ambienceNodes=[]; audioContext.close(); audioContext=null; }
+                if (on) { audioContext = new (window.AudioContext || window.webkitAudioContext)(); const gain=audioContext.createGain(); gain.gain.value=.025; gain.connect(audioContext.destination); [174.61,261.63,349.23].forEach((hz,i)=>{const o=audioContext.createOscillator();o.type="sine";o.frequency.value=hz;o.connect(gain);o.start();ambienceNodes.push(o);}); }
+            };
+            ambienceButton.addEventListener("click", () => setAmbience(ambienceButton.getAttribute("aria-pressed") !== "true"));
+        }
+
+        // ---------------- ORBIT CATCH MINI GAME ----------------
+        const startGame=document.getElementById("orbit-start"), target=document.getElementById("game-satellite"), field=document.getElementById("orbit-playfield");
+        if(startGame && target && field){let score=0,remaining=30,timer,active=false;const scoreEl=document.getElementById("orbit-score"),timeEl=document.getElementById("orbit-time"),hint=document.getElementById("game-hint");startGame.addEventListener("click",()=>{clearInterval(timer);score=0;remaining=30;active=true;scoreEl.textContent="0";timeEl.textContent="30s";hint.textContent="Catch it!";target.hidden=false;startGame.textContent="Restart game";timer=setInterval(()=>{remaining--;timeEl.textContent=`${remaining}s`;if(remaining<=0){active=false;clearInterval(timer);target.hidden=true;hint.textContent=`Time! You caught ${score}.`;startGame.textContent="Play again";}},1000);});target.addEventListener("click",()=>{if(!active)return;score++;scoreEl.textContent=String(score);const r=field.getBoundingClientRect();target.style.left=`${12+Math.random()*76}%`;target.style.top=`${18+Math.random()*64}%`;});}
+
         // ---------------- GROUP SCROLL REVEAL ----------------
         const revealGroups = document.querySelectorAll(".reveal-group");
         if (revealGroups.length > 0) {
