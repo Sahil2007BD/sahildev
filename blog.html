@@ -3,52 +3,140 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <title>Blog — Sahil.dev</title>
+    <meta name="description" content="Technical notes on CSS design systems, React fundamentals, and JavaScript by Mohammed Sahil Hoda.">
+    <meta name="author" content="Mohammed Sahil Hoda">
+    <meta name="theme-color" content="#3366ff">
+
+    <meta property="og:type" content="blog">
+    <meta property="og:site_name" content="Sahil.dev">
+    <meta property="og:title" content="Blog — Sahil.dev">
+    <meta property="og:description" content="Practical notes on CSS, React, and JavaScript from building real projects.">
+    <meta property="og:image" content="https://sahil2007bd.github.io/sahildev/Images/og-preview.png">
+    <meta property="og:url" content="https://sahil2007bd.github.io/sahildev/blog.html">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Blog — Sahil.dev">
+    <meta name="twitter:description" content="Practical notes on CSS, React, and JavaScript by Mohammed Sahil Hoda.">
+    <meta name="twitter:image" content="https://sahil2007bd.github.io/sahildev/Images/og-preview.png">
+
+    <link rel="icon" type="image/png" href="Images/LOGO.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-
-    <title>Blog</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-            <div class="cursor-glow"></div>
-            <canvas id="particles"></canvas>
-            <div id="scroll-progress"></div>
-            <nav class="navbar">
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
 
-            <div class="logo">Sahil.dev</div>
+    <header class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-dot" aria-hidden="true"></span>
+                <span>Sahil.dev</span>
+            </a>
 
             <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="blog.html" class="active">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
 
-            <ul class="nav-links" id="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            </ul>
+                <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
 
-            <div id="menu-toggle" class="menu-toggle">
-            <span></span>
-            <span></span>
-            <span></span>
+                <button id="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
             </div>
+        </div>
+    </header>
 
-            <button id="theme-toggle">🌙</button>
-
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <span class="section-eyebrow">Engineering Notes</span>
+                <h1>Write to understand. Ship to prove.</h1>
+                <p class="hero-lead">
+                    Short, practical breakdowns of the CSS, JavaScript, and React patterns I use in my own builds.
+                </p>
             </div>
+        </section>
 
-        </nav>
+        <section class="section reveal-group">
+            <div class="container" id="cms-all-blogs" style="display: flex; flex-direction: column; gap: 1.75rem;">
+                <article id="why-i-choose-css" class="article-card">
+                    <div class="article-meta">
+                        <span class="tech-tag">01 · CSS Systems</span>
+                        <span>4 min read</span>
+                    </div>
+                    <h2>Why I Choose CSS</h2>
+                    <p>
+                        Modern CSS gives you custom properties, Grid, <code>svh</code> viewport units, and GPU-composited motion without shipping a single kilobyte of extra runtime JavaScript.
+                    </p>
+                    <pre><code>:root {
+  --hue: 224;
+  --accent: hsl(var(--hue), 100%, 60%);
+  --shadow: 0 12px 30px hsla(var(--hue), 70%, 16%, 0.16);
+}</code></pre>
+                    <blockquote class="quote">
+                        When your design tokens share one hue, every shadow, border, and surface feels like it belongs to the same world.
+                    </blockquote>
+                </article>
 
-     <h1>On construction</h1>
+                <article id="getting-started-with-react" class="article-card">
+                    <div class="article-meta">
+                        <span class="tech-tag">02 · React</span>
+                        <span>5 min read</span>
+                    </div>
+                    <h2>Getting Started with React</h2>
+                    <p>
+                        React clicks the moment you stop thinking about manual DOM mutations and start thinking about state driving UI. Keep components small, pure, and single-purpose.
+                    </p>
+                    <pre><code>function StatusBadge({ count = 0 }) {
+  return &lt;span className="mono"&gt;Builds: {count}&lt;/span&gt;;
+}</code></pre>
+                </article>
 
+                <article id="introduction-to-javascript" class="article-card">
+                    <div class="article-meta">
+                        <span class="tech-tag">03 · JavaScript</span>
+                        <span>4 min read</span>
+                    </div>
+                    <h2>Introduction to JavaScript</h2>
+                    <p>
+                        Before reaching for libraries, master event listeners, <code>fetch()</code>, <code>IntersectionObserver</code>, and <code>requestAnimationFrame</code>. Those four primitives power 90% of interactive web experiences.
+                    </p>
+                    <div class="project-links">
+                        <a href="projects.html" class="btn-sm">See It in Action</a>
+                        <a href="contact.html" class="btn-sm outline">Discuss a Build</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
 
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© 2026 Sahil.dev — Built with HTML, CSS &amp; JavaScript</p>
+            <div class="social-links">
+                <a href="https://github.com/Sahil2007BD" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/sahil.zze/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
 
-
-         <footer class="footer">
-            <p>© 2026 Sahil.dev — Built with HTML, CSS & JavaScript</p>
-        </footer>
+    <a href="https://wa.me/88001764233984" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
 
     <script src="main.js"></script>
 </body>

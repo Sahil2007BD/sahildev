@@ -1,0 +1,32 @@
+[
+  {
+    "id": "why-i-choose-css",
+    "category": "01 · CSS Systems",
+    "readTime": "4 min read",
+    "title": "Why I Choose CSS",
+    "summary": "Why mastering layout systems, custom properties, and motion beats reaching for heavy frameworks too early.",
+    "body": "Modern CSS gives you custom properties, Grid, svh viewport units, and GPU-composited motion without shipping a single kilobyte of extra runtime JavaScript.",
+    "codeSnippet": ":root {\n  --hue: 224;\n  --accent: hsl(var(--hue), 100%, 60%);\n  --shadow: 0 12px 30px hsla(var(--hue), 70%, 16%, 0.16);\n}",
+    "quote": "When your design tokens share one hue, every shadow, border, and surface feels like it belongs to the same world."
+  },
+  {
+    "id": "getting-started-with-react",
+    "category": "02 · React",
+    "readTime": "5 min read",
+    "title": "Getting Started with React",
+    "summary": "A practical path from vanilla DOM manipulation to composable components and predictable state.",
+    "body": "React clicks the moment you stop thinking about manual DOM mutations and start thinking about state driving UI. Keep components small, pure, and single-purpose.",
+    "codeSnippet": "function StatusBadge({ count = 0 }) {\n  return <span className=\"mono\">Builds: {count}</span>;\n}",
+    "quote": ""
+  },
+  {
+    "id": "introduction-to-javascript",
+    "category": "03 · JavaScript",
+    "readTime": "4 min read",
+    "title": "Introduction to JavaScript",
+    "summary": "Master event listeners, fetch(), IntersectionObserver, and requestAnimationFrame before reaching for heavy libraries.",
+    "body": "Before reaching for libraries, master event listeners, fetch(), IntersectionObserver, and requestAnimationFrame. Those four primitives power 90% of interactive web experiences.",
+    "codeSnippet": "",
+    "quote": ""
+  }
+]

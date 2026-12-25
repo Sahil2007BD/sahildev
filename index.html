@@ -3,214 +3,306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sahildev</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Sahil.dev — Software Developer &amp; CSE Student</title>
+    <meta name="description" content="Mohammed Sahil Hoda — Aspiring software developer and CSE student from Bangladesh shipping fast web apps, JavaScript tools, and Python projects.">
+    <meta name="author" content="Mohammed Sahil Hoda">
+    <meta name="theme-color" content="#3366ff">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sahil.dev">
+    <meta property="og:title" content="Sahil.dev — Software Developer &amp; CSE Student">
+    <meta property="og:description" content="Shipping fast, accessible web apps and Python tools. Explore live projects, technical notes, and book a build today.">
+    <meta property="og:image" content="https://sahil2007bd.github.io/sahildev/Images/og-preview.png">
+    <meta property="og:url" content="https://sahil2007bd.github.io/sahildev/index.html">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sahil.dev — Software Developer &amp; CSE Student">
+    <meta name="twitter:description" content="Shipping fast, accessible web apps and Python tools. Explore live projects and reach out today.">
+    <meta name="twitter:image" content="https://sahil2007bd.github.io/sahildev/Images/og-preview.png">
+
+    <link rel="icon" type="image/png" href="Images/LOGO.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-            <canvas id="particles"></canvas>
-            <div id="scroll-progress"></div>
-            <div class="cursor-glow"></div>
-            <div id="intro-loader">
-                <h1 class="intro-text">Sahil.dev</h1>
-            </div>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
 
-
-
-            <nav class="navbar">
-
-            <div class="logo">Sahil.dev</div>
-
-            <div class="nav-right">
-
-            <ul class="nav-links" id="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            </ul>
-
-            <div id="menu-toggle" class="menu-toggle">
-            <span></span>
-            <span></span>
-            <span></span>
-            </div>
-
-            <button id="theme-toggle">🌙</button>
-
-            </div>
-
-        </nav>
-
-    <section class="hero">
-        <div class="hero-text">
-            <h1>Hi, I'm Sahil</h1>
-            <p><span id="typing"></span></p>
-            <div class="hero-buttons">
-                <a href="projects.html" class="btn">View Projects</a>
-                <a href="contact.html" class="btn-outline">Contact Me</a>
-            </div>
-        </div>
-    </section>
-
-
-
-   <div class="page-wrapper">
-        <div class="side1">
-            <div class="wrapper">
-                        <div class="profile-box">
-
-                            <img class="profile-pic" src="Images/profile.jpeg" alt="">
-
-                            <h3 class="profile-name">Mohammed Sahil Hoda</h3>
-                            <div class="social-links">
-
-                                    <a href="https://github.com/Sahil2007BD" target="_blank" class="icon">
-                                    <i class="fa-brands fa-github"></i>
-                                    <span class="tooltip">View my GitHub</span>
-                                    </a>
-
-                                    <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" class="icon">
-                                    <i class="fa-brands fa-linkedin"></i>
-                                    <span class="tooltip">Connect on LinkedIn</span>
-                                    </a>
-
-                                    <a href="https://www.instagram.com/sahil.zze/" target="_blank" class="icon">
-                                    <i class="fa-brands fa-instagram"></i>
-                                    <span class="tooltip">Follow me on Instagram</span>
-                                    </a>
-                                    <a href="https://wa.me/88001764233984" target="_blank" class="icon">
-                                    <i class="fa-brands fa-whatsapp"></i>
-                                    <span class="tooltip">Chat on WhatsApp</span>
-                                    </a>
-
-                                </div>
-
-                        </div>
-            </div>
-            <div class="wrapper">
-                <h1>Work History</h1>
-                <ul class="work-cont">
-                    <li>
-                        <p>
-                            <b>Software Engineer Intern</b><br>
-                            <i>Company Name</i><br>
-                            Jan 2023 - Apr 2023<br>
-                            <ul>
-                                <li>Worked on developing a web application using React and Node.js.</li>
-                                <li>Collaborated with a team of developers to implement new features and fix bugs.</li>
-                                <li>Participated in code reviews and contributed to improving code quality.</li>
-                            </ul>
-                        </p>
-                    </li>
-                </ul>
-            </div>
-            <div class="wrapper">
-                <h1>Skills</h1>
-                <ul class="skills-cont">
-                    <li>
-                        <p>
-                            <b>Programming Languages:</b> Java, Python, C++<br>
-                            <b>Web Development:</b> HTML, CSS, JavaScript, React, Node.js<br>
-                            <b>Database Management:</b> MySQL, MongoDB<br>
-                            <b>Version Control:</b> Git, GitHub<br>
-                        </p>
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-
-        <div class="side2">
-            <div class="wrapper">
-                <h1>About Me</h1>
-                      <p>
-                        Hello! I'm Mohammed Sahil Hoda, an aspiring Computer Science student from Bangladesh. 
-                        I recently completed my A-Levels and will be starting my BSc in Computer Science soon. 
-                        I am passionate about technology, programming, and building useful digital products.
-                        </p>
-
-                        <p>
-                        Currently, I am learning web development and improving my skills in HTML, CSS, JavaScript, 
-                        and version control using Git and GitHub. I enjoy experimenting with projects, building 
-                        websites, and exploring different areas of computer science.
-                        </p>
-
-                        <p>
-                        My goal is to become a skilled software developer and eventually work on innovative 
-                        technologies in fields like artificial intelligence, cybersecurity, and software engineering.
-                    </p>  
-            </div>
-            <div class="wrapper">
-                <h1>Blog Posts</h1>
-                <ul class="blogs-cont">
-                    <li class="card-1">
-                        <h2>Why I choose CSS</h2>
-                        <p>My passion for CSS stems from its ability to create visually appealing and responsive web designs.</p>
-                        <a href="#why-i-choose-css">Read More</a>
-                    </li>
-                    <li class="card-1">
-                        <h2>Getting Started with React</h2>
-                        <p>A beginner's guide to learning React and building your first application.</p>
-                        <a href="#getting-started-with-react">Read More</a>
-                    </li>
-                    <li class="card-1">
-                        <h2>Introduction to JavaScript</h2>
-                        <p>Learn the basics of JavaScript and how to use it for interactive web development.</p>
-                        <a href="#introduction-to-javascript">Read More</a>
-                    </li>
-                </ul>
-            </div>
-            <div class="wrapper">
-                <h1>Projects</h1>
-                    <ul class="project-cont">
-                        <li class="card-2">
-                            <h2>To do list App</h2>
-                            <a href="">View</a> 
-                        </li>
-                        <li class="card-2">
-                            <h2>Calculator App</h2>
-                            <a href="">View</a> 
-                        </li>
-                        <li class="card-2">
-                            <h2>Camera</h2>
-                            <a href="">View</a> 
-                        </li>                                                
-                    </ul>
-            </div>
-        </div>
+    <div id="intro-loader" aria-hidden="true">
+        <span class="intro-text">Sahil.dev</span>
     </div>
 
+    <header class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-dot" aria-hidden="true"></span>
+                <span>Sahil.dev</span>
+            </a>
 
+            <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
 
+                <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
 
+                <button id="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+            </div>
+        </div>
+    </header>
 
+    <main>
+        <!-- HERO (svh full screen) -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="status-pill">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span id="cms-hero-status">Open for Internships &amp; Freelance Builds</span>
+                    </div>
 
+                    <h1 class="hero-title">
+                        Shipping <span class="gradient-text">real software</span><br>
+                        while others wait.
+                    </h1>
 
+                    <p class="hero-typing"><span id="typing">Web Developer</span></p>
 
+                    <p class="hero-lead" id="cms-hero-lead">
+                        I'm Mohammed Sahil Hoda — a CSE student from Bangladesh turning ideas into fast web apps, interactive tools, and clean code right now.
+                    </p>
 
+                    <div class="hero-actions">
+                        <a href="projects.html" class="btn">Explore Live Projects</a>
+                        <a href="contact.html" class="btn-outline">Start a Conversation</a>
+                    </div>
+                </div>
 
+                <aside class="hero-card" aria-label="Developer profile summary">
+                    <div class="profile-header">
+                        <img class="profile-pic" src="Images/profile.jpeg" alt="Mohammed Sahil Hoda">
+                        <div>
+                            <div class="profile-name">Mohammed Sahil Hoda</div>
+                            <div class="profile-role">CSE Student · Prime University</div>
+                        </div>
+                    </div>
 
+                    <div class="stat-row">
+                        <div class="stat-box">
+                            <span class="stat-num" id="cms-stat-shipped">05+</span>
+                            <span class="stat-label">Shipped</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num" id="cms-stat-active">2026</span>
+                            <span class="stat-label">Active</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num" id="cms-stat-reply">&lt;24h</span>
+                            <span class="stat-label">Reply</span>
+                        </div>
+                    </div>
 
+                    <div class="social-links">
+                        <a href="https://github.com/Sahil2007BD" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </a>
+                        <a href="https://www.instagram.com/sahil.zze/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/88001764233984" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- FEATURED PROJECTS -->
+        <section class="section reveal-group">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">01 · Selected Work</span>
+                        <h2>Built and deployed today</h2>
+                    </div>
+                    <a href="projects.html" class="btn-sm outline">View All Projects</a>
+                </div>
+
+                <div class="grid-3" id="cms-featured-projects">
+                    <article class="project-card">
+                        <div class="project-media">
+                            <img src="Images/online-test-platofrm.png" class="project-img" alt="Online Test Platform interface">
+                            <div class="project-overlay">
+                                <a href="https://github.com/Sahil2007BD/online-test-platform" target="_blank" rel="noopener noreferrer" class="btn-sm">GitHub</a>
+                                <a href="https://sahil2007bd.github.io/online-test-platform/" target="_blank" rel="noopener noreferrer" class="btn-sm outline">Live Demo</a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Online Test Platform</h3>
+                            <p>Real-time question loading, auto-save, anti-cheating checks, and instant PDF export for students and teachers.</p>
+                            <div class="tag-list">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">PDF Export</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-media">
+                            <img src="Images/ToDoLIst.jpg" class="project-img" alt="To-Do List web app">
+                            <div class="project-overlay">
+                                <a href="https://github.com/Sahil2007BD/Todo-List-App" target="_blank" rel="noopener noreferrer" class="btn-sm">GitHub</a>
+                                <a href="https://sahil2007bd.github.io/Todo-List-App/" target="_blank" rel="noopener noreferrer" class="btn-sm outline">Live Demo</a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>To-Do List App</h3>
+                            <p>Zero-friction task manager engineered for fast daily capture, instant state updates, and clean focus.</p>
+                            <div class="tag-list">
+                                <span class="tech-tag">HTML5</span>
+                                <span class="tech-tag">CSS3</span>
+                                <span class="tech-tag">JS</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-media">
+                            <img src="Images/Snake.py.thumbnail.png" class="project-img" alt="Snake Game in Python">
+                            <div class="project-overlay">
+                                <a href="https://github.com/Sahil2007BD/snake-game-python" target="_blank" rel="noopener noreferrer" class="btn-sm">Download Code</a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Snake Game in Python</h3>
+                            <p>Classic arcade loop built from scratch in Python and Pygame with responsive collision and score tracking.</p>
+                            <div class="tag-list">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Pygame</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CORE STACK & CODE -->
+        <section class="section reveal-group">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">02 · Capabilities</span>
+                        <h2>Stack &amp; engineering focus</h2>
+                    </div>
+                    <a href="about.html" class="btn-sm outline">Full Background</a>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card highlight">
+                        <h3>Core Technologies</h3>
+                        <p>Focused on fundamentals that ship: clean semantic markup, modern CSS systems, interactive JavaScript, and systems programming.</p>
+                        <div class="tag-list">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">C / C++</span>
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Git</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Current Build Loop</h3>
+                        <pre><code>const dev = {
+  name: "Sahil",
+  version: "v2.0.26",
+  ports: [3000, 8080],
+  shipping: true
+};</code></pre>
+                        <blockquote class="quote" id="cms-quote">
+                            Every week without shipping is a missed lesson. Build small, test fast, and polish until it feels effortless.
+                            <cite>— Mohammed Sahil Hoda</cite>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOG TEASER & URGENT CTA -->
+        <section class="section reveal-group">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">03 · Technical Notes</span>
+                        <h2>Latest writing</h2>
+                    </div>
+                    <a href="blog.html" class="btn-sm outline">Read All Posts</a>
+                </div>
+
+                <div class="grid-3" id="cms-blog-teasers">
+                    <article class="card">
+                        <h3>Why I Choose CSS</h3>
+                        <p>Why mastering layout systems, custom properties, and motion beats reaching for heavy frameworks too early.</p>
+                        <div class="project-links">
+                            <a href="blog.html#why-i-choose-css" class="btn-sm outline">Read Article</a>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <h3>Getting Started with React</h3>
+                        <p>A practical path from vanilla DOM manipulation to composable components and predictable state.</p>
+                        <div class="project-links">
+                            <a href="blog.html#getting-started-with-react" class="btn-sm outline">Read Article</a>
+                        </div>
+                    </article>
+
+                    <article class="card highlight">
+                        <h3>Need a fast build?</h3>
+                        <p>Slots for new web projects and collaborations fill quickly. Send your idea now and get a response within 24 hours.</p>
+                        <div class="project-links">
+                            <a href="contact.html" class="btn-sm">Message Me Now</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer class="footer">
-
-        <p>© 2026 Sahil.dev — Built with HTML, CSS & JavaScript</p>
-
+        <div class="container footer-inner">
+            <p>© 2026 Sahil.dev — Built with HTML, CSS &amp; JavaScript</p>
+            <div class="social-links">
+                <a href="https://github.com/Sahil2007BD" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/sahil.zze/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
     </footer>
 
-    
-                <a href="https://wa.me/88001764233984" class="whatsapp-float" target="_blank">
-                <i class="fa-brands fa-whatsapp"></i>
-                </a>
+    <a href="https://wa.me/88001764233984" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
 
-<script src="main.js"></script>
+    <script src="main.js"></script>
 </body>
-
 </html>

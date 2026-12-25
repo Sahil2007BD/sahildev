@@ -1,0 +1,52 @@
+[
+  {
+    "id": "online-test-platform",
+    "title": "Online Test Platform",
+    "description": "Built for students and teachers with real-time question loading, auto-saving, anti-cheating checks, and PDF answer export.",
+    "image": "Images/online-test-platofrm.png",
+    "github": "https://github.com/Sahil2007BD/online-test-platform",
+    "demo": "https://sahil2007bd.github.io/online-test-platform/",
+    "tags": ["JavaScript", "PDF"],
+    "featured": true
+  },
+  {
+    "id": "sahildev-portfolio",
+    "title": "Sahil.dev Portfolio",
+    "description": "My personal portfolio engineered with a single-hue CSS token system, dark mode, 60fps canvas particles, and accessible focus rings.",
+    "image": "Images/sahildevwebpage.jpg",
+    "github": "https://github.com/Sahil2007BD/sahildev",
+    "demo": "https://sahil2007bd.github.io/sahildev/index.html",
+    "tags": ["HTML5", "CSS3", "JS"],
+    "featured": false
+  },
+  {
+    "id": "todo-list-app",
+    "title": "To-Do List App",
+    "description": "Fast daily task manager with instant add, complete, and remove interactions designed to keep you moving.",
+    "image": "Images/ToDoLIst.jpg",
+    "github": "https://github.com/Sahil2007BD/Todo-List-App",
+    "demo": "https://sahil2007bd.github.io/Todo-List-App/",
+    "tags": ["HTML5", "CSS3", "JS"],
+    "featured": true
+  },
+  {
+    "id": "simple-web-calculator",
+    "title": "Simple Web Calculator",
+    "description": "Clean arithmetic calculator with crisp button feedback and instant evaluation right in the browser.",
+    "image": "Images/Calculator.jpg",
+    "github": "https://github.com/Sahil2007BD/Simple-Web-Calculator",
+    "demo": "https://sahil2007bd.github.io/Simple-Web-Calculator/",
+    "tags": ["JavaScript", "UI"],
+    "featured": false
+  },
+  {
+    "id": "snake-game-python",
+    "title": "Snake Game in Python",
+    "description": "Classic arcade Snake built in Python with Pygame, featuring smooth grid movement and real-time collision detection.",
+    "image": "Images/Snake.py.thumbnail.png",
+    "github": "https://github.com/Sahil2007BD/snake-game-python",
+    "demo": "",
+    "tags": ["Python", "Pygame"],
+    "featured": true
+  }
+]

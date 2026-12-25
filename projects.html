@@ -3,237 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <title>Projects — Sahil.dev</title>
+    <meta name="description" content="Explore live web apps and Python projects built by Mohammed Sahil Hoda — Online Test Platform, To-Do List, Calculator, and Snake Game.">
+    <meta name="author" content="Mohammed Sahil Hoda">
+    <meta name="theme-color" content="#3366ff">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sahil.dev">
+    <meta property="og:title" content="Projects — Sahil.dev">
+    <meta property="og:description" content="Live web applications, interactive tools, and Python games built by Sahil.">
+    <meta property="og:image" content="https://sahil2007bd.github.io/sahildev/Images/og-preview.png">
+    <meta property="og:url" content="https://sahil2007bd.github.io/sahildev/projects.html">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Projects — Sahil.dev">
+    <meta name="twitter:description" content="Explore live web apps and Python projects by Mohammed Sahil Hoda.">
+    <meta name="twitter:image" content="https://sahil2007bd.github.io/sahildev/Images/og-preview.png">
+
+    <link rel="icon" type="image/png" href="Images/LOGO.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-
-    <title>Projects</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-            <div class="cursor-glow"></div>
-            <canvas id="particles"></canvas>
-            <div id="scroll-progress"></div>
-            <nav class="navbar">
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
 
-            <div class="logo">Sahil.dev</div>
+    <header class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-dot" aria-hidden="true"></span>
+                <span>Sahil.dev</span>
+            </a>
 
             <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html" class="active">Projects</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
 
-            <ul class="nav-links" id="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            </ul>
+                <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
 
-            <div id="menu-toggle" class="menu-toggle">
-            <span></span>
-            <span></span>
-            <span></span>
+                <button id="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
             </div>
-
-            <button id="theme-toggle">🌙</button>
-
-            </div>
-
-        </nav>
-
-
-
-
-
-
-        <section id="projects">
-        <h2>My Projects</h2>
-
-        <div class="projects-container">
-
-
-
-
-                        <!-- Sahil.dev Website   --> 
-                        <div class="project-card">
-
-                            <img src="Images/sahildevwebpage.jpg" class="project-img" alt="Calculator">
-
-                            <h3>Sahil.dev Website</h3>
-
-                            <p class="project-desc">
-                                The personal portfolio website showcasing my projects, skills, and contact information.
-
-                            <div class="project-links">
-                                <a href="https://github.com/Sahil2007BD/sahildev" target="_blank">GitHub</a>
-                                <a href="https://sahil2007bd.github.io/sahildev/index.html" target="_blank">Live Demo</a>
-                            </div>
-
-                        </div>
-
-
-                        <!-- To Do List   --> 
-                        <div class="project-card">
-
-                            <img src="Images/ToDoLIst.jpg" class="project-img">
-
-                            <h3>To Do List</h3>
-
-                            <p class="project-desc">
-                               A simple to-do list application for managing tasks.
-                            </p>
-
-                            <div class="project-links">
-                                <a href="https://github.com/Sahil2007BD/Todo-List-App" target="_blank">GitHub</a>
-                                <a href="https://sahil2007bd.github.io/Todo-List-App/" target="_blank">Live Demo</a>
-                            </div>
-
-                        </div>
-
-
-                        
-                        <!-- Calculator   --> 
-                        <div class="project-card">
-
-                            <img src="Images/Calculator.jpg" class="project-img" alt="Calculator">
-
-                            <h3>Calculator</h3>
-
-                            <p class="project-desc">
-                                A basic calculator that performs arithmetic operations and has a clean interface.
-                            </p>
-
-                            <div class="project-links">
-                                <a href="https://github.com/Sahil2007BD/Simple-Web-Calculator" target="_blank">GitHub</a>
-                                <a href="https://sahil2007bd.github.io/Simple-Web-Calculator/" target="_blank">Live Demo</a>
-                            </div>
-
-                        </div>
-
-
- 
-
-
-                        <!--  online-test-platform     --> 
-                        <div class="project-card">
-
-                            <img src="Images/online-test-platofrm.png" class="project-img">
-
-                            <h3>Online Test Platform</h3>
-
-                            <p class="project-desc">
-                               Designed for students and teachers, this platform supports real-time question loading, auto-saving, anti-cheating measures, and PDF export of answers.
-                            </p>
-
-                            <div class="project-links">
-                                <a href="https://github.com/Sahil2007BD/online-test-platform" target="_blank">GitHub</a>
-                                <a href="https://sahil2007bd.github.io/online-test-platform/" target="_blank">Live Demo</a>
-                            </div>
-
-                        </div>
-
-
-                        
-
-                        <!--   Snake Game in Python   --> 
-                        <div class="project-card">
-
-                            <img src="Images/Snake.py.thumbnail.png" class="project-img">
-
-                            <h3>Snake Game in Python</h3>
-
-                            <p class="project-desc">
-                               A classic Snake game implemented in Python using the Pygame library.
-                            </p>
-
-                            <div class="project-links">
-                                <a href="https://github.com/Sahil2007BD/snake-game-python" target="_blank">Download</a>
-                            </div>
-
-                        </div>
-
-
-                        <!--      --> 
-                        <div class="project-card">
-
-                            <img src="https://picsum.photos/600/400" class="project-img">
-
-                            <h3>TEmMPLATE</h3>
-
-                            <p class="project-desc">
-                                TEmMPLATE
-                            </p>
-
-                            <div class="project-links">
-                                <a href="r" target="_blank">GitHub</a>
-                                <a href="" target="_blank">Live Demo</a>
-                            </div>
-
-                        </div>
-
-
-
-                        <!--      --> 
-                        <div class="project-card">
-
-                            <img src="https://picsum.photos/600/400" class="project-img">
-
-                            <h3>TEmMPLATE</h3>
-
-                            <p class="project-desc">
-                                TEmMPLATE
-                            </p>
-
-                            <div class="project-links">
-                                <a href="r" target="_blank">GitHub</a>
-                                <a href="" target="_blank">Live Demo</a>
-                            </div>
-
-                        </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <span class="section-eyebrow">05 Shipped Builds</span>
+                <h1>Projects you can run right now.</h1>
+                <p class="hero-lead">
+                    Every project below has live source code or a working deployment. Click through to inspect the code or test it live.
+                </p>
+            </div>
         </section>
 
+        <section class="section reveal-group">
+            <div class="container">
+                <div class="grid-3" id="cms-all-projects">
+                    <!-- Online Test Platform -->
+                    <article class="project-card">
+                        <div class="project-media">
+                            <img src="Images/online-test-platofrm.png" class="project-img" alt="Online Test Platform screenshot">
+                            <div class="project-overlay">
+                                <a href="https://github.com/Sahil2007BD/online-test-platform" target="_blank" rel="noopener noreferrer" class="btn-sm">GitHub</a>
+                                <a href="https://sahil2007bd.github.io/online-test-platform/" target="_blank" rel="noopener noreferrer" class="btn-sm outline">Live Demo</a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Online Test Platform</h3>
+                            <p>Built for students and teachers with real-time question loading, auto-saving, anti-cheating checks, and PDF answer export.</p>
+                            <div class="tag-list">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">PDF</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sahil2007BD/online-test-platform" target="_blank" rel="noopener noreferrer" class="btn-sm">GitHub</a>
+                                <a href="https://sahil2007bd.github.io/online-test-platform/" target="_blank" rel="noopener noreferrer" class="btn-sm outline">Live Demo</a>
+                            </div>
+                        </div>
+                    </article>
 
+                    <!-- Sahil.dev Website -->
+                    <article class="project-card">
+                        <div class="project-media">
+                            <img src="Images/sahildevwebpage.jpg" class="project-img" alt="Sahil.dev portfolio website">
+                            <div class="project-overlay">
+                                <a href="https://github.com/Sahil2007BD/sahildev" target="_blank" rel="noopener noreferrer" class="btn-sm">GitHub</a>
+                                <a href="https://sahil2007bd.github.io/sahildev/index.html" target="_blank" rel="noopener noreferrer" class="btn-sm outline">Live Demo</a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Sahil.dev Portfolio</h3>
+                            <p>My personal portfolio engineered with a single-hue CSS token system, dark mode, 60fps canvas particles, and accessible focus rings.</p>
+                            <div class="tag-list">
+                                <span class="tech-tag">HTML5</span>
+                                <span class="tech-tag">CSS3</span>
+                                <span class="tech-tag">JS</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sahil2007BD/sahildev" target="_blank" rel="noopener noreferrer" class="btn-sm">GitHub</a>
+                                <a href="https://sahil2007bd.github.io/sahildev/index.html" target="_blank" rel="noopener noreferrer" class="btn-sm outline">Live Demo</a>
+                            </div>
+                        </div>
+                    </article>
 
-        <footer class="footer">
+                    <!-- To Do List -->
+                    <article class="project-card">
+                        <div class="project-media">
+                            <img src="Images/ToDoLIst.jpg" class="project-img" alt="To-Do List application">
+                            <div class="project-overlay">
+                                <a href="https://github.com/Sahil2007BD/Todo-List-App" target="_blank" rel="noopener noreferrer" class="btn-sm">GitHub</a>
+                                <a href="https://sahil2007bd.github.io/Todo-List-App/" target="_blank" rel="noopener noreferrer" class="btn-sm outline">Live Demo</a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>To-Do List App</h3>
+                            <p>Fast daily task manager with instant add, complete, and remove interactions designed to keep you moving.</p>
+                            <div class="tag-list">
+                                <span class="tech-tag">HTML</span>
+                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">JS</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sahil2007BD/Todo-List-App" target="_blank" rel="noopener noreferrer" class="btn-sm">GitHub</a>
+                                <a href="https://sahil2007bd.github.io/Todo-List-App/" target="_blank" rel="noopener noreferrer" class="btn-sm outline">Live Demo</a>
+                            </div>
+                        </div>
+                    </article>
 
-            <p>© 2026 Sahil.dev — Built with HTML, CSS & JavaScript</p>
+                    <!-- Calculator -->
+                    <article class="project-card">
+                        <div class="project-media">
+                            <img src="Images/Calculator.jpg" class="project-img" alt="Simple Web Calculator">
+                            <div class="project-overlay">
+                                <a href="https://github.com/Sahil2007BD/Simple-Web-Calculator" target="_blank" rel="noopener noreferrer" class="btn-sm">GitHub</a>
+                                <a href="https://sahil2007bd.github.io/Simple-Web-Calculator/" target="_blank" rel="noopener noreferrer" class="btn-sm outline">Live Demo</a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Simple Web Calculator</h3>
+                            <p>Clean arithmetic calculator with crisp button feedback and instant evaluation right in the browser.</p>
+                            <div class="tag-list">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">UI</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sahil2007BD/Simple-Web-Calculator" target="_blank" rel="noopener noreferrer" class="btn-sm">GitHub</a>
+                                <a href="https://sahil2007bd.github.io/Simple-Web-Calculator/" target="_blank" rel="noopener noreferrer" class="btn-sm outline">Live Demo</a>
+                            </div>
+                        </div>
+                    </article>
 
-        </footer>
+                    <!-- Snake Game in Python -->
+                    <article class="project-card">
+                        <div class="project-media">
+                            <img src="Images/Snake.py.thumbnail.png" class="project-img" alt="Snake Game in Python">
+                            <div class="project-overlay">
+                                <a href="https://github.com/Sahil2007BD/snake-game-python" target="_blank" rel="noopener noreferrer" class="btn-sm">Download Code</a>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <h3>Snake Game in Python</h3>
+                            <p>Classic arcade Snake built in Python with Pygame, featuring smooth grid movement and real-time collision detection.</p>
+                            <div class="tag-list">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Pygame</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Sahil2007BD/snake-game-python" target="_blank" rel="noopener noreferrer" class="btn-sm">Download</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© 2026 Sahil.dev — Built with HTML, CSS &amp; JavaScript</p>
+            <div class="social-links">
+                <a href="https://github.com/Sahil2007BD" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/sahil.zze/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/88001764233984" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
 
     <script src="main.js"></script>
 </body>

@@ -3,57 +3,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <title>About — Sahil.dev</title>
+    <meta name="description" content="Learn about Mohammed Sahil Hoda — CSE student at Prime University, aspiring software engineer, and builder from Bangladesh.">
+    <meta name="author" content="Mohammed Sahil Hoda">
+    <meta name="theme-color" content="#3366ff">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Sahil.dev">
+    <meta property="og:title" content="About Mohammed Sahil Hoda — Sahil.dev">
+    <meta property="og:description" content="CSE student, software developer, and builder focused on web engineering, AI, and cybersecurity.">
+    <meta property="og:image" content="https://sahil2007bd.github.io/sahildev/Images/og-preview.png">
+    <meta property="og:url" content="https://sahil2007bd.github.io/sahildev/about.html">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Mohammed Sahil Hoda — Sahil.dev">
+    <meta name="twitter:description" content="CSE student and aspiring software engineer shipping projects from Bangladesh.">
+    <meta name="twitter:image" content="https://sahil2007bd.github.io/sahildev/Images/og-preview.png">
+
+    <link rel="icon" type="image/png" href="Images/LOGO.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-
-    <title>About</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-                        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-            <div class="cursor-glow"></div>
-            <canvas id="particles"></canvas>
-            <div id="scroll-progress"></div>
-            <nav class="navbar">
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
 
-            <div class="logo">Sahil.dev</div>
+    <header class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-dot" aria-hidden="true"></span>
+                <span>Sahil.dev</span>
+            </a>
 
             <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
 
-            <ul class="nav-links" id="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            </ul>
+                <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
 
-            <div id="menu-toggle" class="menu-toggle">
-            <span></span>
-            <span></span>
-            <span></span>
+                <button id="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
             </div>
+        </div>
+    </header>
 
-            <button id="theme-toggle">🌙</button>
-
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <span class="section-eyebrow">About Me</span>
+                <h1>Building momentum early.</h1>
+                <p class="hero-lead">
+                    I'm Mohammed Sahil Hoda — an A-Levels graduate and incoming BSc Computer Science &amp; Engineering student at Prime University, Bangladesh.
+                </p>
             </div>
+        </section>
 
-        </nav>
+        <section class="section reveal-group">
+            <div class="container grid-2">
+                <div class="card highlight">
+                    <h3>Who I Am</h3>
+                    <p>
+                        I don't wait for a degree to start shipping. I build web applications, interactive utilities, and Python tools to sharpen my engineering fundamentals every day.
+                    </p>
+                    <p>
+                        My long-term mission is to master software engineering, artificial intelligence, and cybersecurity — and launch impactful tech products from Bangladesh.
+                    </p>
+                    <blockquote class="quote">
+                        Clarity comes from shipping. Write the code, break it, fix it, and put it live.
+                        <cite>— Engineering Principle #01</cite>
+                    </blockquote>
+                </div>
 
-     <h1>On construction</h1>
+                <div class="card">
+                    <h3>Experience &amp; Education</h3>
+                    <p>
+                        <strong>BSc in Computer Science &amp; Engineering</strong><br>
+                        <span class="meta">Prime University · Starting 2026</span>
+                    </p>
+                    <p>
+                        <strong>Software Engineer Intern</strong><br>
+                        <span class="meta">Web Application Development · Jan 2023 – Apr 2023</span><br>
+                        Built React and Node.js features, resolved production bugs, and participated in peer code reviews.
+                    </p>
+                    <div class="tag-list">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Git &amp; GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <section class="section reveal-group">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">Technical Toolkit</span>
+                        <h2>Languages &amp; tools I use</h2>
+                    </div>
+                    <a href="contact.html" class="btn-sm">Work With Me</a>
+                </div>
 
+                <div class="grid-3">
+                    <div class="card">
+                        <h3>Frontend</h3>
+                        <p>Accessible HTML5, modern CSS token systems, responsive Grid/Flexbox, and vanilla JavaScript.</p>
+                        <div class="tag-list">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">JavaScript</span>
+                        </div>
+                    </div>
 
+                    <div class="card">
+                        <h3>Backend &amp; Systems</h3>
+                        <p>Core problem-solving in C/C++, Python scripting, Java OOP, and relational/document databases.</p>
+                        <div class="tag-list">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">C / C++</span>
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">MySQL</span>
+                        </div>
+                    </div>
 
-     
+                    <div class="card highlight">
+                        <h3>Next Up</h3>
+                        <p>Currently deepening algorithms, AI tooling, and full-stack deployment workflows.</p>
+                        <pre><code>// Target: 100+ commits
+const goal = 0x64; // 100</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <footer class="footer">
-
-        <p>© 2026 Sahil.dev — Built with HTML, CSS & JavaScript</p>
-
- 
-
+        <div class="container footer-inner">
+            <p>© 2026 Sahil.dev — Built with HTML, CSS &amp; JavaScript</p>
+            <div class="social-links">
+                <a href="https://github.com/Sahil2007BD" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/sahil.zze/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
     </footer>
+
+    <a href="https://wa.me/88001764233984" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
 
     <script src="main.js"></script>
 </body>

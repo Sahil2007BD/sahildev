@@ -1,0 +1,20 @@
+{
+  "repo": {
+    "owner": "Sahil2007BD",
+    "name": "sahildev",
+    "branch": "main"
+  },
+  "hero": {
+    "status": "Open for Internships & Freelance Builds",
+    "lead": "I'm Mohammed Sahil Hoda — a CSE student from Bangladesh turning ideas into fast web apps, interactive tools, and clean code right now."
+  },
+  "stats": {
+    "shipped": "05+",
+    "active": "2026",
+    "reply": "<24h"
+  },
+  "quote": {
+    "text": "Every week without shipping is a missed lesson. Build small, test fast, and polish until it feels effortless.",
+    "author": "Mohammed Sahil Hoda"
+  }
+}

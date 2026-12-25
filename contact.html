@@ -3,140 +3,144 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <title>Contact — Sahil.dev</title>
+    <meta name="description" content="Get in touch with Mohammed Sahil Hoda for software development, web projects, internships, or collaborations. Replies within 24 hours.">
+    <meta name="author" content="Mohammed Sahil Hoda">
+    <meta name="theme-color" content="#3366ff">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sahil.dev">
+    <meta property="og:title" content="Contact — Sahil.dev">
+    <meta property="og:description" content="Start a project or collaboration with Mohammed Sahil Hoda today.">
+    <meta property="og:image" content="https://sahil2007bd.github.io/sahildev/Images/og-preview.png">
+    <meta property="og:url" content="https://sahil2007bd.github.io/sahildev/contact.html">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact — Sahil.dev">
+    <meta name="twitter:description" content="Send a message to Mohammed Sahil Hoda — fast response within 24 hours.">
+    <meta name="twitter:image" content="https://sahil2007bd.github.io/sahildev/Images/og-preview.png">
+
+    <link rel="icon" type="image/png" href="Images/LOGO.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-
-    <title>Contact</title>
-    <script src="https://www.google.com/recaptcha/api.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-            <div class="cursor-glow"></div>
-            <canvas id="particles"></canvas>
-            <div id="scroll-progress"></div>
-            <nav class="navbar">
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
 
-            <div class="logo">Sahil.dev</div>
+    <header class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-dot" aria-hidden="true"></span>
+                <span>Sahil.dev</span>
+            </a>
 
             <div class="nav-right">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
 
-            <ul class="nav-links" id="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            </ul>
+                <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
 
-            <div id="menu-toggle" class="menu-toggle">
-            <span></span>
-            <span></span>
-            <span></span>
+                <button id="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
             </div>
+        </div>
+    </header>
 
-            <button id="theme-toggle">🌙</button>
-
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <span class="section-eyebrow">Direct Line · &lt;24h Response</span>
+                <h1>Let's build something today.</h1>
+                <p class="hero-lead">
+                    Have a project, internship opportunity, or collaboration in mind? Send your details now — I reply fast.
+                </p>
             </div>
+        </section>
 
-        </nav>
+        <section class="section reveal-group">
+            <div class="container contact-grid">
+                <div class="card highlight">
+                    <h2>Get in Touch</h2>
+                    <p>
+                        <strong>Email:</strong><br>
+                        <a href="mailto:sahiledu2007@gmail.com">sahiledu2007@gmail.com</a>
+                    </p>
+                    <p>
+                        <strong>Location:</strong><br>
+                        Bangladesh (UTC+06:00)
+                    </p>
+                    <p>
+                        <strong>Fastest Channels:</strong>
+                    </p>
+                    <div class="social-links">
+                        <a href="https://github.com/Sahil2007BD" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://www.instagram.com/sahil.zze/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/88001764233984" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
 
+                <div class="card">
+                    <form class="contact-form" id="contactForm" action="https://formspree.io/f/mzdjjgow" method="POST">
+                        <p id="form-message" class="form-status hidden" role="status"></p>
 
-    <section class="contact-section contact-card">
+                        <div class="field">
+                            <label for="contact-name">Your Name</label>
+                            <input id="contact-name" type="text" name="name" placeholder="e.g. Alex Rahman" required>
+                        </div>
 
-            <h1>Contact Me</h1>
-            <p>Feel free to reach out for collaboration or just a friendly hello 👋</p>
+                        <div class="field">
+                            <label for="contact-email">Your Email</label>
+                            <input id="contact-email" type="email" name="email" placeholder="you@example.com" required>
+                        </div>
 
-            <div class="contact-container">
+                        <div class="field">
+                            <label for="contact-msg">Project or Message</label>
+                            <textarea id="contact-msg" name="message" rows="5" placeholder="Tell me what we're building and your timeline..." required></textarea>
+                        </div>
 
-            <div class="contact-info">
-            <h2>Get In Touch</h2>
+                        <div class="field">
+                            <label for="captcha-input" id="captcha-question">Quick check</label>
+                            <input type="number" id="captcha-input" placeholder="Enter answer" required>
+                        </div>
 
-            <p>📧 Email: sahiledu2007@gmail.com</p>
-            <p>📍 Location: Bangladesh</p>
+                        <div>
+                            <button type="submit" class="btn">Send Message Now</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
 
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© 2026 Sahil.dev — Built with HTML, CSS &amp; JavaScript</p>
             <div class="social-links">
-
-                <a href="https://github.com/Sahil2007BD" target="_blank" class="icon">
-                <i class="fa-brands fa-github"></i>
-                <span class="tooltip">View my GitHub</span>
-                </a>
-
-                <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" class="icon">
-                <i class="fa-brands fa-linkedin"></i>
-                <span class="tooltip">Connect on LinkedIn</span>
-                </a>
-
-                <a href="https://www.instagram.com/sahil.zze/" target="_blank" class="icon">
-                <i class="fa-brands fa-instagram"></i>
-                <span class="tooltip">Follow me on Instagram</span>
-                </a>
-                <a href="https://wa.me/88001764233984" target="_blank" class="icon">
-                <i class="fa-brands fa-whatsapp"></i>
-                <span class="tooltip">Chat on WhatsApp</span>
-                </a>
-
+                <a href="https://github.com/Sahil2007BD" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/sahil.zze/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
             </div>
+        </div>
+    </footer>
 
-            </div>
+    <a href="https://wa.me/88001764233984" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
 
-           <form class="contact-form" id="contactForm" action="https://formspree.io/f/mzdjjgow" method="POST">
-
-            <!-- MESSAGE (TOP) -->
-            <p id="form-message" class="hidden"></p>
-
-            <div class="input-group">
-                <input type="text" name="name" placeholder=" " required>
-                <label>Your Name</label>
-            </div>
-
-            <div class="input-group">
-                <input type="email" name="email" placeholder=" " required>
-                <label>Your Email</label>
-            </div>
-
-            <div class="input-group">
-                <textarea name="message" rows="5" placeholder=" " required></textarea>
-                <label>Your Message</label>
-            </div>
-
-            <!--  MATH CAPTCHA -->
-            <div class="math-captcha">
-                <p id="captcha-question"></p>
-                <input type="number" id="captcha-input" placeholder="Enter answer" required>
-            </div>
-
-            <button type="submit">Send Message</button>
-
-            </form>
-
-            </div>
-
-    </section>
-
-
-
-
-
-
-
-
-
-
-
-                <footer class="footer">
-
-                                <p>© 2026 Sahil.dev — Built with HTML, CSS & JavaScript</p>
-
-                </footer>
-
-
-
-    
-                <a href="https://wa.me/88001764233984" class="whatsapp-float" target="_blank">
-                <i class="fa-brands fa-whatsapp"></i>
-                </a>
     <script src="main.js"></script>
 </body>
 </html>
