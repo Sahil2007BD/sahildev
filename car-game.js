@@ -44,7 +44,8 @@ if (canvas) {
     const roadGeo = new THREE.BufferGeometry();
     roadGeo.setAttribute("position", new THREE.Float32BufferAttribute(roadVerts, 3));
     roadGeo.setIndex(roadIdx); roadGeo.computeVertexNormals();
-    const road = new THREE.Mesh(roadGeo, material(0x555c5d, .95)); road.receiveShadow = true; scene.add(road);
+    const asphaltCanvas=document.createElement("canvas");asphaltCanvas.width=256;asphaltCanvas.height=256;const asphaltCtx=asphaltCanvas.getContext("2d");asphaltCtx.fillStyle="#50585a";asphaltCtx.fillRect(0,0,256,256);let seed=1979;for(let i=0;i<1800;i++){seed=(seed*1664525+1013904223)>>>0;const x=seed%256;seed=(seed*1664525+1013904223)>>>0;const y=seed%256;const v=seed%42;asphaltCtx.fillStyle=`rgba(${v+90},${v+91},${v+88},.22)`;asphaltCtx.fillRect(x,y,1+(seed%2),1+(seed%2));}const asphaltMap=new THREE.CanvasTexture(asphaltCanvas);asphaltMap.wrapS=THREE.RepeatWrapping;asphaltMap.wrapT=THREE.RepeatWrapping;asphaltMap.repeat.set(1,18);asphaltMap.colorSpace=THREE.SRGBColorSpace;
+    const roadMat=material(0xffffff,.97);roadMat.map=asphaltMap;roadMat.bumpMap=asphaltMap;roadMat.bumpScale=.045;roadMat.needsUpdate=true;const road = new THREE.Mesh(roadGeo, roadMat); road.receiveShadow = true; scene.add(road);
     function tube(points, radius, color) {
         const path = new THREE.CatmullRomCurve3(points);
         const mesh = new THREE.Mesh(new THREE.TubeGeometry(path, samples, radius, 5, false), material(color, .75));
@@ -174,7 +175,7 @@ if (canvas) {
         }
         if(toast&&now>toastUntil)toast.textContent="";
         const p=route.getPointAt(t), tangent=route.getTangentAt(t).normalize(), right=new THREE.Vector3(-tangent.z,0,tangent.x).normalize();const position=p.clone().addScaledVector(right,lane);car.position.copy(position);car.position.y+=.1;wheelMeshes.forEach(w=>{w.rotation.x+=speed*dt/.39;});const steer=(held("right")?1:0)-(held("left")?1:0);car.rotation.y=Math.atan2(-tangent.x,-tangent.z)+THREE.MathUtils.clamp(steer*Math.min(Math.abs(speed)/22,.7)*.28,-.25,.25);car.rotation.z=THREE.MathUtils.damp(car.rotation.z,-steer*Math.min(Math.abs(speed)/22,1)*.035,3,dt);speedLabel.textContent=`${Math.round(Math.abs(speed)*3.6)} km/h`;distanceLabel.textContent=`Distance ${(distance/1000).toFixed(2)} km`;status.textContent=driving?(Math.abs(lane)>3.45?"OFF ROAD · SLOW":"CRUISING"):(hasStarted?(stops===4?"HOME · COMPLETE":"PAUSED"):"PARKED");
-        const desired=p.clone().addScaledVector(tangent,-12).add(new THREE.Vector3(0,6.4,0));camera.position.lerp(desired,.09);camera.lookAt(position.clone().addScaledVector(tangent,7));updateMap();renderer.render(scene,camera);
+        const desired=p.clone().addScaledVector(tangent,-12).add(new THREE.Vector3(0,6.4,0));camera.position.lerp(desired,1-Math.exp(-dt*3.2));const lookAt=position.clone().addScaledVector(tangent,7);camera.lookAt(lookAt);updateMap();renderer.render(scene,camera);
     }
     frame();
 }

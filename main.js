@@ -5,7 +5,7 @@
         const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         // Interruptible, pointer driven micro-interactions for cards and controls.
-        const interactiveSelector = ".btn,.btn-outline,.btn-sm,.nav-tool,#theme-toggle,.chip";
+        const interactiveSelector = ".btn,.btn-outline,.btn-sm,.chip";
         document.querySelectorAll(interactiveSelector).forEach((button) => {
             button.addEventListener("pointermove", (event) => {
                 if (!window.matchMedia("(pointer: fine)").matches) return;

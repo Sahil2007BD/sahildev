@@ -2673,9 +2673,10 @@ body:not(.dark) .page-hero { border-bottom-color: rgba(31, 52, 84, .1); }
 
 
 /* Scroll-scaled header and small orbital game */
-.navbar-inner { min-height: 88px; transition: min-height .32s cubic-bezier(.2,.7,.2,1); }
-.navbar.scrolled .navbar-inner { min-height: 62px; }
-.navbar, .navbar .logo, .navbar .nav-links a, .navbar .nav-tool, .navbar #theme-toggle { transition-duration: .32s; }
+.navbar-inner { min-height: 76px; transition: min-height .28s cubic-bezier(.2,.7,.2,1); }
+.navbar.scrolled .navbar-inner { min-height: 64px; }
+.navbar, .navbar .logo, .navbar .nav-links a, .navbar .nav-tool, .navbar #theme-toggle { transition-duration: .24s; }
+.navbar .nav-tool,.navbar #theme-toggle{transform:none!important;transition:background-color .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease!important}.navbar .nav-tool:active,.navbar #theme-toggle:active{transform:scale(.94)!important}.navbar .nav-links a.active{animation:none;box-shadow:inset 0 -2px 0 var(--accent)}
 .mini-game-card { display:grid; grid-template-columns:minmax(230px,.8fr) 1.2fr; gap:2rem; align-items:center; padding:clamp(1.25rem,4vw,3rem); border:1px solid var(--border-strong); border-radius:var(--radius-lg); background:var(--surface); box-shadow:var(--shadow-md); }
 .mini-game-copy h2 { margin:.55rem 0; color:var(--text); font-size:clamp(1.8rem,4vw,2.7rem); }
 .mini-game-copy p { color:var(--text-muted); }
