@@ -41,6 +41,26 @@ function addOrbitalCore(scene, canvas, ambient = false) {
     const center = new THREE.Mesh(new THREE.IcosahedronGeometry(.68, 2), blue);
     core.add(center);
 
+    // A restrained hologram shell and procedurally painted canvas texture.
+    const textureCanvas = document.createElement("canvas");
+    textureCanvas.width = 256; textureCanvas.height = 128;
+    const textureCtx = textureCanvas.getContext("2d");
+    const textureGradient = textureCtx.createLinearGradient(0, 0, 256, 128);
+    textureGradient.addColorStop(0, "#163a80"); textureGradient.addColorStop(.5, "#276fe0"); textureGradient.addColorStop(1, "#142850");
+    textureCtx.fillStyle = textureGradient; textureCtx.fillRect(0, 0, 256, 128);
+    textureCtx.strokeStyle = "rgba(170,210,255,.14)"; textureCtx.lineWidth = 1;
+    for (let y = 8; y < 128; y += 12) { textureCtx.beginPath(); textureCtx.moveTo(0, y); textureCtx.lineTo(256, y); textureCtx.stroke(); }
+    const planetTexture = new THREE.CanvasTexture(textureCanvas);
+    planetTexture.colorSpace = THREE.SRGBColorSpace;
+    center.material.map = planetTexture; center.material.needsUpdate = true;
+    const holo = new THREE.Mesh(new THREE.SphereGeometry(.735, 40, 28), new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        uniforms: { uTime: { value: 0 }, uTint: { value: new THREE.Color(0x73b9ff) } },
+        vertexShader: `varying vec3 vNormal; varying vec3 vView; varying vec3 vPos; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vNormal=normalize(normalMatrix*normal); vView=normalize(-mv.xyz); vPos=position; gl_Position=projectionMatrix*mv; }`,
+        fragmentShader: `uniform float uTime; uniform vec3 uTint; varying vec3 vNormal; varying vec3 vView; varying vec3 vPos; void main(){ float fres=pow(1.0-max(dot(normalize(vNormal),normalize(vView)),0.0),2.1); float scan=0.5+0.5*sin(vPos.y*44.0+uTime*2.0); float bands=smoothstep(0.78,1.0,scan)*0.12; float alpha=fres*0.32+bands; gl_FragColor=vec4(uTint*(0.5+fres+bands),alpha); }`
+    }));
+    core.add(holo);
+
     const wire = new THREE.Mesh(new THREE.IcosahedronGeometry(.81, 1), dark);
     core.add(wire);
 
@@ -96,11 +116,23 @@ function addOrbitalCore(scene, canvas, ambient = false) {
     }
     scene.add(core);
 
-    return { core, center, knot, orbitA, orbitB, satellites };
+    return { core, center, knot, orbitA, orbitB, satellites, holo };
 }
 
 function createScene(canvas, ambient = false) {
     if (!canvas) return;
+
+    let loader = null;
+    if (!ambient) {
+        loader = document.createElement("div");
+        loader.className = "ascii-preloader";
+        loader.setAttribute("aria-hidden", "true");
+        loader.textContent = "[ orbital core ]\\n  .  *  .\\n < 0x3D >\\n  .  *  .";
+        canvas.parentElement?.appendChild(loader);
+        requestAnimationFrame(() => loader?.classList.add("is-ready"));
+        window.setTimeout(() => loader?.classList.add("is-gone"), 520);
+        window.setTimeout(() => loader?.remove(), 950);
+    }
 
     let renderer;
     try {
@@ -191,6 +223,7 @@ function createScene(canvas, ambient = false) {
         const move = finePointer ? pointer : { x: 0, y: 0 };
         const float = reducedMotion ? 0 : Math.sin(now * .00035) * .045;
         objects.core.rotation.y += reducedMotion ? 0 : .0018 * step;
+        objects.holo.material.uniforms.uTime.value = now * .001;
         objects.core.rotation.x = move.y * -.09 + float + progress * .38;
         objects.core.rotation.z = move.x * .1 + progress * -.16;
         objects.knot.rotation.x += reducedMotion ? 0 : .0012 * step;
@@ -202,6 +235,14 @@ function createScene(canvas, ambient = false) {
         });
         stars.rotation.y = move.x * .02 + progress * .08;
         stars.rotation.x = move.y * .018;
+        // Curl-like orbital drift keeps the field alive without per-frame allocations.
+        const positions = starsGeometry.attributes.position.array;
+        if (!reducedMotion) for (let i = 0; i < starCount; i += 1) {
+            const k = i * 3, x = positions[k], y = positions[k + 1];
+            positions[k] += Math.sin(y * .42 + now * .00018) * .0012;
+            positions[k + 1] += Math.cos(x * .38 - now * .00016) * .0012;
+        }
+        starsGeometry.attributes.position.needsUpdate = !reducedMotion;
         renderer.render(scene, camera);
 
         if (!reducedMotion) frameRequest = window.requestAnimationFrame(draw);

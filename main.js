@@ -28,6 +28,24 @@
                 card.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
             });
         });
+        const heroTitle = document.querySelector(".hero-title");
+        if (heroTitle && !prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+            let titleFrame = 0;
+            heroTitle.addEventListener("pointermove", (event) => {
+                if (titleFrame) cancelAnimationFrame(titleFrame);
+                titleFrame = requestAnimationFrame(() => {
+                    const r = heroTitle.getBoundingClientRect();
+                    const x = (event.clientX - r.left) / r.width - .5;
+                    const y = (event.clientY - r.top) / r.height - .5;
+                    heroTitle.style.setProperty("--letter-x", `${x * 5}px`);
+                    heroTitle.style.setProperty("--letter-y", `${y * 4}px`);
+                });
+            });
+            heroTitle.addEventListener("pointerleave", () => {
+                heroTitle.style.setProperty("--letter-x", "0px");
+                heroTitle.style.setProperty("--letter-y", "0px");
+            });
+        }
 
         // Drag to reorder project cards. A single undo toast restores the previous order.
         document.querySelectorAll("#projects-grid,.projects-grid,#cms-all-projects").forEach((grid) => {
