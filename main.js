@@ -4,6 +4,62 @@
     document.addEventListener("DOMContentLoaded", () => {
         const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+        // Interruptible, pointer driven micro-interactions for cards and controls.
+        const interactiveSelector = ".btn,.btn-outline,.btn-sm,.nav-tool,#theme-toggle,.chip";
+        document.querySelectorAll(interactiveSelector).forEach((button) => {
+            button.addEventListener("pointermove", (event) => {
+                if (!window.matchMedia("(pointer: fine)").matches) return;
+                const rect = button.getBoundingClientRect();
+                const dx = event.clientX - (rect.left + rect.width / 2);
+                const dy = event.clientY - (rect.top + rect.height / 2);
+                button.style.setProperty("--mag-x", `${Math.max(-5, Math.min(5, dx * .12))}px`);
+                button.style.setProperty("--mag-y", `${Math.max(-5, Math.min(5, dy * .12))}px`);
+            });
+            button.addEventListener("pointerleave", () => {
+                button.style.setProperty("--mag-x", "0px");
+                button.style.setProperty("--mag-y", "0px");
+            });
+        });
+        document.querySelectorAll(".project-card,.article-card,.card").forEach((card) => {
+            card.addEventListener("pointermove", (event) => {
+                if (!window.matchMedia("(pointer: fine)").matches) return;
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
+                card.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
+            });
+        });
+
+        // Drag to reorder project cards. A single undo toast restores the previous order.
+        document.querySelectorAll("#projects-grid,.projects-grid,#cms-all-projects").forEach((grid) => {
+            let dragged = null, beforeOrder = [];
+            grid.querySelectorAll(":scope > .project-card").forEach((card) => {
+                card.draggable = true;
+                card.addEventListener("dragstart", (event) => {
+                    dragged = card;
+                    beforeOrder = [...grid.children];
+                    card.classList.add("is-dragging");
+                    document.body.classList.add("is-reordering");
+                    event.dataTransfer.effectAllowed = "move";
+                    event.dataTransfer.setData("text/plain", card.querySelector("h3")?.textContent || "project");
+                });
+                card.addEventListener("dragover", (event) => {
+                    if (!dragged || dragged === card) return;
+                    event.preventDefault();
+                    const after = event.clientY > card.getBoundingClientRect().top + card.offsetHeight / 2;
+                    grid.insertBefore(dragged, after ? card.nextSibling : card);
+                });
+                card.addEventListener("drop", (event) => event.preventDefault());
+                card.addEventListener("dragend", () => {
+                    if (!dragged) return;
+                    dragged.classList.remove("is-dragging");
+                    document.body.classList.remove("is-reordering");
+                    const restore = beforeOrder;
+                    showToast("Project order changed", "info", () => restore.forEach((item) => grid.appendChild(item)));
+                    dragged = null;
+                });
+            });
+        });
+
         // ---------------- SHARED HELPERS ----------------
         function createNode(tag, className, text) {
             const node = document.createElement(tag);
@@ -20,7 +76,7 @@
         toastStack.setAttribute("aria-relevant", "additions");
         document.body.appendChild(toastStack);
 
-        function showToast(text, kind = "info") {
+        function showToast(text, kind = "info", undoAction = null) {
             const toast = createNode("div", `site-toast ${kind}`);
             toast.setAttribute("role", "status");
             if (kind === "success") {
@@ -29,6 +85,12 @@
                 toast.appendChild(mark);
             }
             toast.appendChild(createNode("span", "toast-copy", text));
+            if (undoAction) {
+                const undo = createNode("button", "toast-undo", "Undo");
+                undo.type = "button";
+                undo.addEventListener("click", () => { undoAction(); dismissToast(toast); showToast("Order restored", "success"); });
+                toast.appendChild(undo);
+            }
             const close = createNode("button", "toast-close", "×");
             close.type = "button";
             close.setAttribute("aria-label", "Dismiss notification");
