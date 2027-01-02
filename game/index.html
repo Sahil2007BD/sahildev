@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1512" />
+    <meta
+      name="description"
+      content="Hillcrest Drive — an endless procedural road through hills, lakes and forests. Slow driving, no timer, no destination."
+    />
+    <title>Hillcrest Drive — Endless Hills, Lakes and Forests</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f2a22'/%3E%3Cpath d='M18 62h64M25 62l8-20h34l8 20M35 62a7 7 0 1 0 14 0 7 7 0 0 0-14 0zm22 0a7 7 0 1 0 14 0 7 7 0 0 0-14 0z' fill='none' stroke='%23ffc65c' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-Bkl20itN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BYup6GCD.css">
+    <style>
+      .site-back {
+        color: rgba(255, 246, 231, 0.66);
+        font-size: 0.84rem;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .site-back:hover { color: #fff6e7; }
+      body.is-embedded .title-screen { display: none !important; }
+      body.is-embedded .site-back { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="3D view of the endless hills"></canvas>
+      <div class="screen-shade" aria-hidden="true"></div>
+
+      <!-- ============ HUD ============ -->
+      <div id="hud" class="hud is-hidden" aria-live="off">
+        <section class="hud-card area-card" aria-label="Current area">
+          <div class="brand-row">
+            <span class="brand-dot"></span>
+            <span class="brand-mini">Hillcrest Drive</span>
+            <span class="weather">Golden hour · 24°C</span>
+          </div>
+          <div class="area-name" id="area-en">Endless Road</div>
+          <div class="area-bn" id="area-bn">Seed · hills, lakes, forests and traffic</div>
+        </section>
+
+        <section class="speedo" aria-label="Speedometer">
+          <div class="speedo-dial">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="gauge-track" cx="60" cy="60" r="46" transform="rotate(135 60 60)" />
+              <circle class="gauge-fill" id="gauge-fill" cx="60" cy="60" r="46" transform="rotate(135 60 60)" />
+            </svg>
+            <div class="speedo-readout">
+              <span id="speed-value">0</span>
+              <small>km/h</small>
+            </div>
+          </div>
+          <div class="speedo-meta">
+            <div class="gear-row"><span class="gear" id="gear">D</span><span class="gear-label">Automatic</span></div>
+            <div class="trip-row"><span>Trip</span><strong id="trip-dist">0.0 km</strong></div>
+            <div class="trip-row"><span>Top speed</span><strong id="top-speed">0 km/h</strong></div>
+          </div>
+        </section>
+
+        <!-- In-car heads-up display, shown in the Inside camera -->
+        <section class="car-hud" aria-hidden="true">
+          <div class="car-hud-speed"><span id="car-speed">0</span><small>km/h</small></div>
+          <div class="car-hud-gear" id="car-gear">D</div>
+          <div class="car-hud-route">
+            <div class="car-hud-line">
+              <small>Endless road</small>
+              <strong>No destination — just drive</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="hud-bottom-right" aria-label="Controls and options">
+          <div class="hint-grid">
+            <div class="hint"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Drive</span></div>
+            <div class="hint"><span class="keys"><kbd>Space</kbd></span><span>Handbrake</span></div>
+            <div class="hint"><span class="keys"><kbd>Drag</kbd></span><span>Look around</span></div>
+            <div class="hint"><span class="keys"><kbd>C</kbd></span><span>Camera</span></div>
+            <div class="hint"><span class="keys"><kbd>R</kbd></span><span>Back to road</span></div>
+            <div class="hint"><span class="keys"><kbd>N</kbd></span><span>New road</span></div>
+            <div class="hint"><span class="keys"><kbd>H</kbd></span><span>Horn</span></div>
+          </div>
+          <div class="hud-buttons">
+            <button class="chip-btn" id="btn-new" type="button">New road</button>
+            <button class="chip-btn" id="btn-camera" type="button">Camera · <span id="camera-name">Chase</span></button>
+            <button class="chip-btn" id="btn-sound" type="button">Sound · <span id="sound-name">On</span></button>
+          </div>
+        </section>
+
+        <div id="toast" class="toast" role="status"></div>
+
+        <!-- Touch controls for phones and tablets -->
+        <div id="touch" class="touch" aria-label="Touch controls">
+          <div class="touch-pad">
+            <button type="button" class="touch-btn" data-action="left" aria-label="Steer left">◀</button>
+            <button type="button" class="touch-btn" data-action="right" aria-label="Steer right">▶</button>
+          </div>
+          <div class="touch-pedals">
+            <button type="button" class="touch-btn small" data-action="handbrake" aria-label="Handbrake">✋</button>
+            <button type="button" class="touch-btn brake" data-action="brake" aria-label="Brake and reverse">Brake</button>
+            <button type="button" class="touch-btn gas" data-action="gas" aria-label="Accelerate">Go</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ TITLE ============ -->
+      <section id="title-screen" class="title-screen is-hidden" aria-label="Start screen">
+        <div class="title-content">
+          <p class="eyebrow"><span class="eyebrow-line"></span>Endless roads · Golden Hour</p>
+          <h1>Hillcrest<br /><em>Drive</em></h1>
+          <p class="title-sub">No timer. No destination. Just drive.</p>
+          <p class="lede">
+            A new road is generated ahead of you for as long as you drive. Roll over soft hills,
+            pass lakes and forests, and follow the bends at your own pace. Leave the road whenever
+            you like, or press N for a brand new landscape.
+          </p>
+          <div class="chips" aria-label="Game features">
+            <span class="chip">Endless procedural road</span>
+            <span class="chip">Hills, lakes, forests &amp; traffic</span>
+            <span class="chip">Inspired by slowroads.io</span>
+            <span class="chip">No timer, no pressure</span>
+          </div>
+          <div class="title-actions">
+            <button id="btn-start" class="btn-primary" type="button">Start driving <span aria-hidden="true">→</span></button>
+            <a class="site-back" href="../index.html" target="_top">Back to Sahil.dev</a>
+            <span class="title-note">WASD or arrow keys · Works with touch too</span>
+          </div>
+          <p class="title-credits">
+            Inspired by slowroads.io · Built with Three.js · Every road is generated, not real
+          </p>
+        </div>
+        <div class="title-coords" aria-hidden="true">
+          <div class="coords-card">
+            <span class="coords-kicker">Today’s drive</span>
+            <strong>Endless open road</strong>
+            <span>Hills · Lakes · Forests · Golden hour</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LOADING ============ -->
+      <section id="loading-screen" class="loading-screen" aria-label="Loading">
+        <div class="loader-box">
+          <div class="loader-mark" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><path d="M18 62h64M25 62l8-20h34l8 20M35 62a7 7 0 1 0 14 0 7 7 0 0 0-14 0zm22 0a7 7 0 1 0 14 0 7 7 0 0 0-14 0z" /></svg>
+          </div>
+          <h2>Hillcrest <em>Drive</em></h2>
+          <p id="loading-text">Building the road…</p>
+          <div class="loader-bar"><div id="loader-fill" class="loader-fill"></div></div>
+        </div>
+      </section>
+
+      <!-- ============ ERROR ============ -->
+      <section id="error-screen" class="error-screen is-hidden" aria-label="Error">
+        <div class="finish-card">
+          <p class="eyebrow"><span class="eyebrow-line"></span>Could not start</p>
+          <h2>Engine <em>stalled</em></h2>
+          <p class="finish-lede" id="error-text">The 3D view could not load. Open this page in a browser with WebGL2 and try again.</p>
+        </div>
+      </section>
+    </div>
+    <script>
+      (function () {
+        if (window.self === window.top) return;
+        document.body.classList.add("is-embedded");
+        window.addEventListener("message", function (event) {
+          if (event.data && event.data.type === "hillcrest-start") {
+            var btn = document.getElementById("btn-start");
+            if (btn) btn.click();
+          }
+        });
+        var waited = 0;
+        var wait = setInterval(function () {
+          var title = document.getElementById("title-screen");
+          waited += 200;
+          if ((title && !title.classList.contains("is-hidden")) || waited > 20000) {
+            clearInterval(wait);
+            if (window.parent) window.parent.postMessage({ type: "hillcrest-ready" }, "*");
+          }
+        }, 200);
+      })();
+    </script>
+  </body>
+</html>

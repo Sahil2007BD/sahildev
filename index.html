@@ -6,7 +6,7 @@
     <title>Sahil.dev — Software Developer &amp; CSE Student</title>
     <meta name="description" content="Explore the work of Mohammed Sahil Hoda, a software developer and CSE student in Bangladesh building thoughtful web apps, interactive tools, and Python projects.">
     <meta name="author" content="Mohammed Sahil Hoda">
-    <meta name="theme-color" content="#070b14">
+    <meta name="theme-color" content="#f3f0ea">
     <link rel="canonical" href="https://sahil2007bd.github.io/sahildev/">
 
     <!-- Open Graph -->
@@ -20,14 +20,13 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sahil.dev — Software Developer &amp; CSE Student">
-    <meta name="twitter:description" content="Shipping fast, accessible web apps and Python tools. Explore live projects and reach out today.">
+    <meta name="twitter:description" content="Building fast, accessible web apps and Python tools. Explore live projects and get in touch.">
     <meta name="twitter:image" content="https://sahil2007bd.github.io/sahildev/Images/og-preview.png">
 
     <link rel="icon" type="image/png" href="Images/LOGO.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script type="application/ld+json">
     {
@@ -46,15 +45,8 @@
     }
     </script>
 </head>
-<body class="dark">
+<body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <canvas id="site-3d-atmosphere" aria-hidden="true"></canvas>
-    <div id="scroll-progress" aria-hidden="true"></div>
-    <div class="cursor-glow" aria-hidden="true"></div>
-
-    <div id="intro-loader" aria-hidden="true">
-        <span class="intro-text">Sahil.dev</span>
-    </div>
 
     <header class="navbar" id="navbar">
         <div class="container navbar-inner">
@@ -65,20 +57,21 @@
 
             <div class="nav-right">
                 <nav aria-label="Main navigation">
-                <ul class="nav-links" id="nav-links">
-                    <li><a href="index.html" class="active" aria-current="page">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="blog.html">Blog</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
+                    <ul class="nav-links" id="nav-links">
+                        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
                 </nav>
 
-                <button id="palette-toggle" type="button" class="nav-tool" aria-label="Open command palette (Ctrl+K)" title="Search the site (Ctrl+K)">
-                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <button id="palette-toggle" type="button" class="nav-tool" aria-label="Search the site (Ctrl+K)" title="Search the site (Ctrl+K)">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                 </button>
-                <button id="accent-picker" type="button" class="nav-tool" aria-label="Choose accent color" aria-haspopup="true" aria-expanded="false" title="Accent color">
-                    <i class="fa-solid fa-palette" aria-hidden="true"></i>
+
+                <button id="theme-toggle" type="button" class="nav-tool" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle theme">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"/></svg>
                 </button>
 
                 <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -86,119 +79,147 @@
                     <span></span>
                     <span></span>
                 </button>
-
-                <button id="ambience-toggle" class="nav-tool" type="button" aria-label="Turn ambient sound on" aria-pressed="false" title="Ambient sound off"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></button>
-                <button id="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
             </div>
         </div>
     </header>
 
     <main id="main-content">
-        <!-- HERO (svh full screen) -->
         <section class="hero">
             <div class="container hero-grid">
                 <div>
-                    <div class="status-pill">
+                    <p class="status-line">
                         <span class="status-dot" aria-hidden="true"></span>
-                        <span id="cms-hero-status">Open for Internships &amp; Freelance Builds</span>
-                    </div>
+                        <span id="cms-hero-status">Open for internships &amp; freelance builds</span>
+                    </p>
 
-                    <h1 class="hero-title">
-                        I turn ideas into<br><span class="hero-gradient-text">useful software.</span>
-                    </h1>
-
-                    <p class="hero-typing"><span>WEB APPS <i>·</i> PYTHON <i>·</i> PRODUCT THINKING</span></p>
+                    <h1 class="hero-title">I turn ideas into useful software</h1>
 
                     <p class="hero-lead" id="cms-hero-lead">
                         I'm Mohammed Sahil Hoda, a software developer and CSE student in Bangladesh. I turn practical ideas into fast, thoughtful web apps and tools.
                     </p>
 
                     <div class="hero-actions">
-                        <a href="projects.html" class="btn">Explore Live Projects</a>
-                        <a href="contact.html" class="btn-outline">Start a Conversation</a>
+                        <a href="projects.html" class="btn">Explore projects</a>
+                        <a href="contact.html" class="btn-outline">Start a conversation</a>
                     </div>
                 </div>
 
-                <aside class="hero-card" aria-label="Developer profile summary">
-                    <div class="hero-3d-stage">
-                        <div class="hero-art-fallback" aria-hidden="true">
-                            <div class="hero-art-grid"></div>
-                            <div class="hero-art-orbit hero-art-orbit-a"></div>
-                            <div class="hero-art-orbit hero-art-orbit-b"></div>
-                            <div class="hero-art-core"><span>&lt;/&gt;</span></div>
-                            <i class="hero-art-satellite satellite-a"></i>
-                            <i class="hero-art-satellite satellite-b"></i>
+                <aside aria-label="Developer profile">
+                    <div class="editor">
+                        <div class="editor-bar">
+                            <span class="editor-file">developer.js</span>
+                            <span>JavaScript</span>
                         </div>
-                        <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
-                        <div class="hero-float-chip chip-code"><span>JS</span><b>01</b></div>
-                        <div class="hero-float-chip chip-build"><span class="chip-pulse"></span> BUILDING</div>
-                        <div class="hero-stage-caption">AN INTERACTIVE DIGITAL STUDY</div>
-                    </div>
-                    <div class="profile-header">
-                        <span class="profile-avatar-wrap"><img class="profile-pic" src="Images/profile.jpeg" alt="Portrait of Mohammed Sahil Hoda" width="84" height="84" decoding="async"><span class="avatar-fan" aria-hidden="true"><i>JS</i><i>PY</i><i>UI</i></span></span>
-                        <div>
-                            <div class="profile-name">Mohammed Sahil Hoda</div>
-                            <div class="profile-role">CSE Student · Prime University</div>
-                        </div>
-                    </div>
-
-                    <div class="stat-row">
-                        <div class="stat-box">
-                            <span class="stat-num" id="cms-stat-shipped">05+</span>
-                            <span class="stat-label">Shipped</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-num" id="cms-stat-active">2026</span>
-                            <span class="stat-label">Started</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-num" id="cms-stat-reply">&lt;24h</span>
-                            <span class="stat-label">Reply</span>
+                        <pre class="editor-code"><code><span class="tok-key">const</span> dev = {
+  name: <span class="tok-str">"Mohammed Sahil Hoda"</span>,
+  role: <span class="tok-str">"CSE student, Prime University"</span>,
+  stack: [<span class="tok-str">"JavaScript"</span>, <span class="tok-str">"Python"</span>, <span class="tok-str">"C++"</span>],
+  focus: <span class="tok-str">"web apps and tools that ship"</span>,
+  open: <span class="tok-key">true</span>
+}; <span class="tok-dim">// reply within 24h</span></code></pre>
+                        <div class="editor-foot">
+                            <img class="profile-pic" src="Images/profile.jpeg" alt="Portrait of Mohammed Sahil Hoda" width="44" height="44" decoding="async">
+                            <div>
+                                <div class="profile-name">Mohammed Sahil Hoda</div>
+                                <div class="profile-role">CSE Student, Prime University</div>
+                            </div>
+                            <div class="social-links">
+                                <a href="https://github.com/Sahil2007BD" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
+                                </a>
+                                <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+                                </a>
+                                <a href="https://www.instagram.com/sahil.zze/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32Zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/></svg>
+                                </a>
+                                <a href="https://wa.me/8801764233984" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.83 9.83 0 0 1-1.51-5.25c0-5.44 4.43-9.87 9.89-9.87a9.83 9.83 0 0 1 6.99 2.9 9.8 9.8 0 0 1 2.89 6.98c0 5.44-4.43 9.87-9.89 9.87Zm8.4-18.28A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.14 1.58 5.94L0 24l6.33-1.66a11.9 11.9 0 0 0 5.7 1.45h.01c6.55 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.16-3.49-8.41Z"/></svg>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="social-links">
-                        <a href="https://github.com/Sahil2007BD" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
-                            <i class="fa-brands fa-github"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
-                            <i class="fa-brands fa-linkedin"></i>
-                        </a>
-                        <a href="https://www.instagram.com/sahil.zze/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="https://wa.me/8801764233984" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp">
-                            <i class="fa-brands fa-whatsapp"></i>
-                        </a>
+                    <div class="hero-facts">
+                        <div class="fact">
+                            <span class="fact-num" id="cms-stat-shipped">05+</span>
+                            <span class="fact-label">Projects shipped</span>
+                        </div>
+                        <div class="fact">
+                            <span class="fact-num" id="cms-stat-active">2026</span>
+                            <span class="fact-label">Started building</span>
+                        </div>
+                        <div class="fact">
+                            <span class="fact-num" id="cms-stat-reply">&lt;24h</span>
+                            <span class="fact-label">Reply time</span>
+                        </div>
                     </div>
                 </aside>
             </div>
-            <a class="hero-scroll" href="#selected-work" aria-label="Scroll to selected work">
-                <span>Explore the work</span>
-                <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
-            </a>
         </section>
 
-        <section class="section mini-game-section" aria-labelledby="orbit-game-title">
+        <section class="section" aria-labelledby="orbit-game-title">
             <div class="container">
                 <div class="mini-game-card">
-                    <div class="mini-game-copy"><span class="section-eyebrow">Pilot challenge ? 30 seconds</span><h2 id="orbit-game-title">Catch the orbit</h2><p>Tap the glowing satellite as it sweeps around the planet. How many can you catch?</p><div class="mini-game-score">Score <strong id="orbit-score" aria-live="polite">0</strong><span id="orbit-time">30s</span></div><button type="button" class="btn" id="orbit-start">Start playing</button></div>
-                    <div class="orbit-playfield" id="orbit-playfield" aria-label="Mini game play area"><div class="game-orbit orbit-one" aria-hidden="true"></div><div class="game-orbit orbit-two" aria-hidden="true"></div><div class="game-planet" aria-hidden="true"><span>?</span></div><button class="game-satellite" id="game-satellite" aria-label="Satellite target" hidden></button><span class="game-hint" id="game-hint">Ready when you are</span></div>
+                    <div class="mini-game-copy">
+                        <span class="index">Play / 30 seconds</span>
+                        <h2 id="orbit-game-title">Catch the orbit</h2>
+                        <p>Tap the satellite as it jumps around the planet. How many can you catch in 30 seconds?</p>
+                        <div class="mini-game-score">
+                            <span>Score</span>
+                            <strong id="orbit-score" aria-live="polite">0</strong>
+                            <span id="orbit-time">30s</span>
+                        </div>
+                        <button type="button" class="btn" id="orbit-start">Start playing</button>
+                    </div>
+                    <div class="orbit-playfield" id="orbit-playfield" aria-label="Mini game play area">
+                        <div class="game-orbit orbit-one" aria-hidden="true"></div>
+                        <div class="game-orbit orbit-two" aria-hidden="true"></div>
+                        <div class="game-planet" aria-hidden="true"><span>&lt;/&gt;</span></div>
+                        <button class="game-satellite" id="game-satellite" aria-label="Satellite target" hidden></button>
+                        <span class="game-hint" id="game-hint">Ready when you are</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="section car-game-section" aria-labelledby="drive-game-title"><div class="container"><div class="mini-game-card car-game-card scenic-card"><div class="mini-game-copy"><span class="section-eyebrow">A little room to breathe</span><h2 id="drive-game-title">Sunday Drive</h2><p>Take a proper drive through the highlands. Follow the route, visit four scenic overlooks, and bring the car home in one piece.</p><div class="mini-game-score"><span>Speed</span><strong id="drive-speed">0 km/h</strong></div><div class="race-meta"><span id="drive-distance">Distance 0.0 km</span><span id="drive-status">PARKED</span></div><div class="drive-objective"><span id="drive-objective">Route: Highland Loop</span><span id="drive-stops">Overlooks 0 / 4</span></div><button class="btn" id="drive-start" type="button">Start the drive</button><button class="drive-reset" id="drive-reset" type="button">Restart route</button><div class="drive-controls"><button type="button" id="drive-forward" aria-label="Accelerate">Gas</button><button type="button" id="drive-left" aria-label="Steer left">Left</button><button type="button" id="drive-brake" aria-label="Brake and reverse">Brake</button><button type="button" id="drive-right" aria-label="Steer right">Right</button></div><p class="drive-hint" id="drive-hint">W / ↑ gas · S / ↓ brake or reverse · A D / ← → steer</p></div><div class="drive-field" id="drive-field" aria-label="Peaceful 3D hill road"><canvas id="drive-canvas" aria-label="Three-dimensional scenic driving game"></canvas><div class="drive-fallback" id="drive-fallback" hidden>3D mode could not start in this browser. Enable WebGL or try a current browser.</div><canvas class="drive-minimap" id="drive-minimap" width="180" height="132" aria-label="Scenic route map with overlook checkpoints"></canvas><div class="drive-hud"><span>HIGHLAND LOOP</span><span id="drive-scene-status">MORNING</span></div><div class="drive-toast" id="drive-toast" aria-live="polite"></div></div></div></div></section>
-
-        <!-- FEATURED PROJECTS -->
-        <section class="section reveal-group" id="selected-work">
+        <section class="section" aria-labelledby="drive-game-title">
             <div class="container">
                 <div class="section-header">
                     <div>
-                        <span class="section-eyebrow">01 · Selected Work</span>
-                        <h2>Small ideas. Real products.</h2>
+                        <span class="index">Play / Hillcrest Drive</span>
+                        <h2 id="drive-game-title">Hillcrest Drive</h2>
                     </div>
-                    <a href="projects.html" class="btn-sm outline">View All Projects</a>
+                    <a href="game/index.html" class="btn-sm outline">Play full screen</a>
+                </div>
+
+                <div class="game-panel" id="game-embed">
+                    <div class="game-frame">
+                        <iframe src="game/index.html" title="Hillcrest Drive, a 3D endless driving game" loading="lazy" allow="autoplay; fullscreen; gamepad"></iframe>
+                    </div>
+                    <p class="game-loading">Loading the road…</p>
+                    <div class="game-overlay" id="game-start">
+                        <div class="game-start-card">
+                            <p class="game-start-title">An endless road through hills, lakes, and forests at golden hour. No timer and no finish line.</p>
+                            <button class="btn" type="button" id="game-start-btn">Start driving</button>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="game-hints">
+                    Drive with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrow keys. <kbd>Space</kbd> handbrake, <kbd>C</kbd> camera, <kbd>N</kbd> new road, <kbd>R</kbd> back to the road, <kbd>H</kbd> horn.
+                </p>
+            </div>
+        </section>
+
+        <section class="section" id="selected-work">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="index">01 / Selected work</span>
+                        <h2>Small ideas, real products</h2>
+                    </div>
+                    <a href="projects.html" class="btn-sm outline">View all projects</a>
                 </div>
 
                 <div class="grid-3" id="cms-featured-projects">
@@ -212,10 +233,11 @@
                         </div>
                         <div class="project-body">
                             <h3>Online Test Platform</h3>
+                            <span class="status-badge">Live demo</span>
                             <p>Real-time question loading, auto-save, anti-cheating checks, and instant PDF export for students and teachers.</p>
                             <div class="tag-list">
                                 <span class="tech-tag">JavaScript</span>
-                                <span class="tech-tag">PDF Export</span>
+                                <span class="tech-tag">PDF</span>
                             </div>
                         </div>
                     </article>
@@ -230,7 +252,8 @@
                         </div>
                         <div class="project-body">
                             <h3>To-Do List App</h3>
-                            <p>Zero-friction task manager engineered for fast daily capture, instant state updates, and clean focus.</p>
+                            <span class="status-badge">Live demo</span>
+                            <p>Fast daily task manager with instant add, complete, and remove interactions designed to keep you moving.</p>
                             <div class="tag-list">
                                 <span class="tech-tag">HTML5</span>
                                 <span class="tech-tag">CSS3</span>
@@ -248,7 +271,8 @@
                         </div>
                         <div class="project-body">
                             <h3>Snake Game in Python</h3>
-                            <p>Classic arcade loop built from scratch in Python and Pygame with responsive collision and score tracking.</p>
+                            <span class="status-badge">Source code</span>
+                            <p>Classic arcade Snake built in Python with Pygame, featuring smooth grid movement and real-time collision detection.</p>
                             <div class="tag-list">
                                 <span class="tech-tag">Python</span>
                                 <span class="tech-tag">Pygame</span>
@@ -259,20 +283,19 @@
             </div>
         </section>
 
-        <!-- CORE STACK & CODE -->
-        <section class="section reveal-group">
+        <section class="section">
             <div class="container">
                 <div class="section-header">
                     <div>
-                        <span class="section-eyebrow">02 · Capabilities</span>
-                        <h2>Stack &amp; engineering focus</h2>
+                        <span class="index">02 / Capabilities</span>
+                        <h2>Stack and engineering focus</h2>
                     </div>
-                    <a href="about.html" class="btn-sm outline">Full Background</a>
+                    <a href="about.html" class="btn-sm outline">Full background</a>
                 </div>
 
                 <div class="grid-2">
-                    <div class="card highlight">
-                        <h3>Core Technologies</h3>
+                    <div class="card">
+                        <h3>Core technologies</h3>
                         <p>Focused on fundamentals that ship: clean semantic markup, modern CSS systems, interactive JavaScript, and systems programming.</p>
                         <div class="tag-list">
                             <span class="tech-tag">HTML5</span>
@@ -288,7 +311,7 @@
                     </div>
 
                     <div class="card">
-                        <h3>Current Build Loop</h3>
+                        <h3>Current build loop</h3>
                         <pre><code>const dev = {
   name: "Sahil",
   version: "v2.0.26",
@@ -304,15 +327,14 @@
             </div>
         </section>
 
-        <!-- BLOG TEASER & URGENT CTA -->
-        <section class="section reveal-group">
+        <section class="section">
             <div class="container">
                 <div class="section-header">
                     <div>
-                        <span class="section-eyebrow">03 · Technical Notes</span>
+                        <span class="index">03 / Technical notes</span>
                         <h2>Latest writing</h2>
                     </div>
-                    <a href="blog.html" class="btn-sm outline">Read All Posts</a>
+                    <a href="blog.html" class="btn-sm outline">Read all posts</a>
                 </div>
 
                 <div class="grid-3" id="cms-blog-teasers">
@@ -320,7 +342,7 @@
                         <h3>Why I Choose CSS</h3>
                         <p>Why mastering layout systems, custom properties, and motion beats reaching for heavy frameworks too early.</p>
                         <div class="project-links">
-                            <a href="blog.html#why-i-choose-css" class="btn-sm outline">Read Article</a>
+                            <a href="blog.html#why-i-choose-css" class="btn-sm outline">Read article</a>
                         </div>
                     </article>
 
@@ -328,7 +350,7 @@
                         <h3>Getting Started with React</h3>
                         <p>A practical path from vanilla DOM manipulation to composable components and predictable state.</p>
                         <div class="project-links">
-                            <a href="blog.html#getting-started-with-react" class="btn-sm outline">Read Article</a>
+                            <a href="blog.html#getting-started-with-react" class="btn-sm outline">Read article</a>
                         </div>
                     </article>
 
@@ -336,7 +358,7 @@
                         <h3>Need a fast build?</h3>
                         <p>Slots for new web projects and collaborations fill quickly. Send your idea now and get a response within 24 hours.</p>
                         <div class="project-links">
-                            <a href="contact.html" class="btn-sm">Message Me Now</a>
+                            <a href="contact.html" class="btn-sm">Message me now</a>
                         </div>
                     </article>
                 </div>
@@ -346,22 +368,24 @@
 
     <footer class="footer">
         <div class="container footer-inner">
-            <p>© 2026 Sahil.dev — Built with HTML, CSS &amp; JavaScript</p>
+            <p>© 2026 Sahil.dev. Built with HTML, CSS and JavaScript.</p>
             <div class="social-links">
-                <a href="https://github.com/Sahil2007BD" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://www.instagram.com/sahil.zze/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#main-content" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+                <a href="https://github.com/Sahil2007BD" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6a11.5 11.5 0 0 0 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/mohammad-sahil-6b8b7b240/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/sahil.zze/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32Zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/></svg>
+                </a>
+                <a href="#main-content" class="back-to-top" aria-label="Back to top">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                </a>
             </div>
         </div>
     </footer>
 
-    <a href="https://wa.me/8801764233984" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
-
     <script src="main.js" defer></script>
-    <script type="module" src="scene3d.js"></script>
-    <script type="module">import("./car-game.js").catch((error) => { const fallback=document.getElementById("drive-fallback"); if(fallback) { fallback.hidden=false; fallback.textContent=`3D scene error: ${error?.message || "unknown startup error"}`; } const status=document.getElementById("drive-status"); if(status) status.textContent="3D UNAVAILABLE"; });</script>
 </body>
 </html>

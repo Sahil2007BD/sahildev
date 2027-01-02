@@ -2,82 +2,6 @@
     "use strict";
 
     document.addEventListener("DOMContentLoaded", () => {
-        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        // Interruptible, pointer driven micro-interactions for cards and controls.
-        const interactiveSelector = ".btn,.btn-outline,.btn-sm,.chip";
-        document.querySelectorAll(interactiveSelector).forEach((button) => {
-            button.addEventListener("pointermove", (event) => {
-                if (!window.matchMedia("(pointer: fine)").matches) return;
-                const rect = button.getBoundingClientRect();
-                const dx = event.clientX - (rect.left + rect.width / 2);
-                const dy = event.clientY - (rect.top + rect.height / 2);
-                button.style.setProperty("--mag-x", `${Math.max(-5, Math.min(5, dx * .12))}px`);
-                button.style.setProperty("--mag-y", `${Math.max(-5, Math.min(5, dy * .12))}px`);
-            });
-            button.addEventListener("pointerleave", () => {
-                button.style.setProperty("--mag-x", "0px");
-                button.style.setProperty("--mag-y", "0px");
-            });
-        });
-        document.querySelectorAll(".project-card,.article-card,.card").forEach((card) => {
-            card.addEventListener("pointermove", (event) => {
-                if (!window.matchMedia("(pointer: fine)").matches) return;
-                const rect = card.getBoundingClientRect();
-                card.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
-                card.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
-            });
-        });
-        const heroTitle = document.querySelector(".hero-title");
-        if (heroTitle && !prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
-            let titleFrame = 0;
-            heroTitle.addEventListener("pointermove", (event) => {
-                if (titleFrame) cancelAnimationFrame(titleFrame);
-                titleFrame = requestAnimationFrame(() => {
-                    const r = heroTitle.getBoundingClientRect();
-                    const x = (event.clientX - r.left) / r.width - .5;
-                    const y = (event.clientY - r.top) / r.height - .5;
-                    heroTitle.style.setProperty("--letter-x", `${x * 5}px`);
-                    heroTitle.style.setProperty("--letter-y", `${y * 4}px`);
-                });
-            });
-            heroTitle.addEventListener("pointerleave", () => {
-                heroTitle.style.setProperty("--letter-x", "0px");
-                heroTitle.style.setProperty("--letter-y", "0px");
-            });
-        }
-
-        // Drag to reorder project cards. A single undo toast restores the previous order.
-        document.querySelectorAll("#projects-grid,.projects-grid,#cms-all-projects").forEach((grid) => {
-            let dragged = null, beforeOrder = [];
-            grid.querySelectorAll(":scope > .project-card").forEach((card) => {
-                card.draggable = true;
-                card.addEventListener("dragstart", (event) => {
-                    dragged = card;
-                    beforeOrder = [...grid.children];
-                    card.classList.add("is-dragging");
-                    document.body.classList.add("is-reordering");
-                    event.dataTransfer.effectAllowed = "move";
-                    event.dataTransfer.setData("text/plain", card.querySelector("h3")?.textContent || "project");
-                });
-                card.addEventListener("dragover", (event) => {
-                    if (!dragged || dragged === card) return;
-                    event.preventDefault();
-                    const after = event.clientY > card.getBoundingClientRect().top + card.offsetHeight / 2;
-                    grid.insertBefore(dragged, after ? card.nextSibling : card);
-                });
-                card.addEventListener("drop", (event) => event.preventDefault());
-                card.addEventListener("dragend", () => {
-                    if (!dragged) return;
-                    dragged.classList.remove("is-dragging");
-                    document.body.classList.remove("is-reordering");
-                    const restore = beforeOrder;
-                    showToast("Project order changed", "info", () => restore.forEach((item) => grid.appendChild(item)));
-                    dragged = null;
-                });
-            });
-        });
-
         // ---------------- SHARED HELPERS ----------------
         function createNode(tag, className, text) {
             const node = document.createElement(tag);
@@ -86,7 +10,6 @@
             return node;
         }
 
-        // Small shared motion helpers used by theme, form, and copy feedback.
         const toastStack = createNode("div", "toast-stack");
         toastStack.setAttribute("role", "region");
         toastStack.setAttribute("aria-label", "Notifications");
@@ -115,9 +38,6 @@
             toast.appendChild(close);
             toastStack.appendChild(toast);
             while (toastStack.children.length > 3) dismissToast(toastStack.firstElementChild);
-            let startX = 0;
-            toast.addEventListener("pointerdown", (event) => { startX = event.clientX; });
-            toast.addEventListener("pointerup", (event) => { if (Math.abs(event.clientX - startX) > 48) dismissToast(toast); });
             close.addEventListener("click", () => dismissToast(toast));
             window.setTimeout(() => dismissToast(toast), 3600);
         }
@@ -125,38 +45,7 @@
         function dismissToast(toast) {
             if (!toast || toast.classList.contains("is-leaving")) return;
             toast.classList.add("is-leaving");
-            window.setTimeout(() => toast.remove(), 260);
-        }
-
-        function withColorWipe(update, event) {
-            const root = document.documentElement;
-            const x = event?.clientX ?? window.innerWidth - 32;
-            const y = event?.clientY ?? 32;
-            root.style.setProperty("--wipe-x", `${x}px`);
-            root.style.setProperty("--wipe-y", `${y}px`);
-            if (document.startViewTransition && !prefersReducedMotion) {
-                document.startViewTransition(update);
-            } else update();
-        }
-
-        function animateOdometer(element) {
-            if (!element) return;
-            const raw = element.dataset.odoValue || element.textContent.trim();
-            const match = raw.match(/^(\D*)(\d+)(\D*)$/);
-            if (!match) return;
-            element.dataset.odoValue = raw;
-            const prefix = match[1], target = Number(match[2]), suffix = match[3];
-            const start = target > 100 ? Math.max(0, target - 18) : 0;
-            const duration = prefersReducedMotion ? 0 : 850;
-            const began = performance.now();
-            function tick(now) {
-                const p = duration ? Math.min(1, (now - began) / duration) : 1;
-                const eased = 1 - Math.pow(1 - p, 3);
-                const value = Math.round(start + (target - start) * eased);
-                element.textContent = `${prefix}${String(value).padStart(match[2].length, "0")}${suffix}`;
-                if (p < 1) requestAnimationFrame(tick);
-            }
-            requestAnimationFrame(tick);
+            window.setTimeout(() => toast.remove(), 200);
         }
 
         function isSafeAssetUrl(url) {
@@ -212,47 +101,6 @@
             }
         }
 
-        // ---------------- TYPING EFFECT ----------------
-        const typingElement = document.getElementById("typing");
-        if (typingElement) {
-            const texts = [
-                "Web Apps & Digital Products",
-                "CSE Student · Prime University",
-                "JavaScript · Python · UI"
-            ];
-            let textIndex = 0;
-            let charIndex = texts[0].length;
-            let isDeleting = true;
-
-            function typeEffect() {
-                const currentText = texts[textIndex];
-                typingElement.textContent = isDeleting
-                    ? currentText.substring(0, charIndex--)
-                    : currentText.substring(0, charIndex++);
-
-                let speed = isDeleting ? 36 : 72;
-
-                if (!isDeleting && charIndex > currentText.length) {
-                    speed = 1400;
-                    isDeleting = true;
-                    charIndex = currentText.length;
-                } else if (isDeleting && charIndex < 0) {
-                    isDeleting = false;
-                    textIndex = (textIndex + 1) % texts.length;
-                    charIndex = 0;
-                    speed = 350;
-                }
-
-                setTimeout(typeEffect, speed);
-            }
-
-            if (!prefersReducedMotion) {
-                setTimeout(typeEffect, 1200);
-            } else {
-                typingElement.textContent = texts[0];
-            }
-        }
-
         // ---------------- MOBILE MENU ----------------
         const menuToggle = document.getElementById("menu-toggle");
         const navLinks = document.getElementById("nav-links");
@@ -281,431 +129,115 @@
             });
         }
 
-        // ---------------- DARK MODE (saved choice wins, else system) ----------------
+        // ---------------- THEME (saved choice wins, else system) ----------------
         const themeToggle = document.getElementById("theme-toggle");
+        const savedTheme = localStorage.getItem("theme");
+        const startDark = savedTheme
+            ? savedTheme === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.body.classList.toggle("dark", startDark);
         if (themeToggle) {
-            const savedTheme = localStorage.getItem("theme");
-            const isDark = savedTheme ? savedTheme === "dark" : true;
-            document.body.classList.toggle("dark", isDark);
-            themeToggle.textContent = isDark ? "☀️" : "🌙";
-
-            themeToggle.addEventListener("click", (event) => {
+            const syncThemeButton = () => {
+                const dark = document.body.classList.contains("dark");
+                themeToggle.setAttribute("aria-pressed", String(dark));
+                themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+            };
+            syncThemeButton();
+            themeToggle.addEventListener("click", () => {
                 const nextIsDark = !document.body.classList.contains("dark");
-                withColorWipe(() => {
-                    document.body.classList.toggle("dark", nextIsDark);
-                    themeToggle.textContent = nextIsDark ? "☀️" : "🌙";
-                    localStorage.setItem("theme", nextIsDark ? "dark" : "light");
-                }, event);
+                document.body.classList.toggle("dark", nextIsDark);
+                localStorage.setItem("theme", nextIsDark ? "dark" : "light");
+                const meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute("content", nextIsDark ? "#14181f" : "#f3f0ea");
+                syncThemeButton();
                 showToast(`${nextIsDark ? "Dark" : "Light"} theme`, "success");
             });
         }
 
-        // ---------------- ACCENT COLOR PICKER ----------------
-        const ACCENTS = [
-            { name: "Cobalt", hue: 224 },
-            { name: "Violet", hue: 262 },
-            { name: "Cyan", hue: 198 },
-            { name: "Emerald", hue: 158 },
-            { name: "Sunset", hue: 16 }
-        ];
-        const accentPicker = document.getElementById("accent-picker");
-        if (accentPicker) {
-            const applyHue = (hue) => {
-                document.documentElement.style.setProperty("--hue", String(hue));
-            };
-            const savedHue = Number(localStorage.getItem("accentHue"));
-            if (Number.isFinite(savedHue) && ACCENTS.some((a) => a.hue === savedHue)) {
-                applyHue(savedHue);
-            }
-
-            const pop = createNode("div", "accent-pop");
-            pop.setAttribute("role", "dialog");
-            pop.setAttribute("aria-label", "Accent color choices");
-            pop.appendChild(createNode("p", "accent-pop-title", "Accent color"));
-            const row = createNode("div", "swatch-row");
-            ACCENTS.forEach((accent) => {
-                const swatch = document.createElement("button");
-                swatch.type = "button";
-                swatch.className = "swatch";
-                swatch.style.background = `hsl(${accent.hue}, 100%, 60%)`;
-                swatch.title = accent.name;
-                swatch.setAttribute("aria-label", `Use ${accent.name} accent`);
-                swatch.setAttribute("aria-pressed", String(Number(localStorage.getItem("accentHue")) === accent.hue));
-                swatch.addEventListener("click", () => {
-                    applyHue(accent.hue);
-                    localStorage.setItem("accentHue", String(accent.hue));
-                    row.querySelectorAll(".swatch").forEach((s) => s.setAttribute("aria-pressed", "false"));
-                    swatch.setAttribute("aria-pressed", "true");
-                    pop.classList.remove("open");
-                    accentPicker.setAttribute("aria-expanded", "false");
-                    accentPicker.focus();
-                });
-                row.appendChild(swatch);
-            });
-            pop.appendChild(row);
-            accentPicker.parentElement.appendChild(pop);
-
-            const togglePop = (open) => {
-                pop.classList.toggle("open", open);
-                accentPicker.setAttribute("aria-expanded", String(open));
-                if (open) {
-                    const first = pop.querySelector(".swatch");
-                    if (first) first.focus();
-                }
-            };
-
-            accentPicker.addEventListener("click", () => {
-                togglePop(!pop.classList.contains("open"));
-            });
-            document.addEventListener("click", (e) => {
-                if (pop.classList.contains("open") && !pop.contains(e.target) && e.target !== accentPicker) {
-                    togglePop(false);
-                }
-            });
-            document.addEventListener("keydown", (e) => {
-                if (e.key === "Escape" && pop.classList.contains("open")) {
-                    togglePop(false);
-                    accentPicker.focus();
-                }
-            });
-        }
-
-        // ---------------- NAVBAR & SCROLL PROGRESS (GPU scaleX) ----------------
-        const navbar = document.getElementById("navbar");
-        const scrollProgress = document.getElementById("scroll-progress");
-        let scrollTicking = false;
-
-        function updateScrollUI() {
-            const scrollY = window.scrollY;
-            if (navbar) {
-                navbar.classList.toggle("scrolled", scrollY > 24);
-            }
-            if (scrollProgress) {
-                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
-                scrollProgress.style.transform = `scaleX(${ratio})`;
-            }
-            scrollTicking = false;
-        }
-
-        window.addEventListener("scroll", () => {
-            if (!scrollTicking) {
-                requestAnimationFrame(updateScrollUI);
-                scrollTicking = true;
-            }
-        }, { passive: true });
-        updateScrollUI();
-
-        // ---------------- OPTIONAL AMBIENT SOUND ----------------
-        const ambienceButton = document.getElementById("ambience-toggle");
-        if (ambienceButton) {
-            let audioContext = null, ambienceNodes = [];
-            const stopAmbience = () => {
-                ambienceNodes.forEach(node => { try { node.stop(); } catch {} });
-                ambienceNodes = [];
-                if (audioContext) { audioContext.close().catch(() => {}); audioContext = null; }
-            };
-            const setAmbience = async (on) => {
-                ambienceButton.setAttribute("aria-pressed", String(on));
-                ambienceButton.setAttribute("aria-label", on ? "Turn ambient sound off" : "Turn ambient sound on");
-                ambienceButton.title = on ? "Ambient sound on" : "Ambient sound off";
-                ambienceButton.innerHTML = `<i class="fa-solid ${on ? "fa-volume-high" : "fa-volume-xmark"}" aria-hidden="true"></i>`;
-                if (!on) { stopAmbience(); return; }
-                const AudioAPI = window.AudioContext || window.webkitAudioContext;
-                if (!AudioAPI) { ambienceButton.title = "Ambient sound is not supported by this browser"; return; }
-                try {
-                    audioContext = new AudioAPI();
-                    await audioContext.resume();
-                    const master = audioContext.createGain();
-                    master.gain.value = 0.045;
-                    const filter = audioContext.createBiquadFilter();
-                    filter.type = "lowpass"; filter.frequency.value = 950; filter.Q.value = 0.45;
-                    filter.connect(master); master.connect(audioContext.destination);
-                    // A soft, slow-moving D major ninth pad, synthesized locally with Web Audio.
-                    [146.83, 220, 293.66, 369.99, 440].forEach((hz, index) => {
-                        const voice = audioContext.createOscillator();
-                        const level = audioContext.createGain();
-                        voice.type = index === 0 ? "sine" : "triangle";
-                        voice.frequency.value = hz;
-                        level.gain.value = index === 0 ? 0.22 : 0.1;
-                        voice.connect(level); level.connect(filter); voice.start(); ambienceNodes.push(voice);
-                    });
-                    const lfo = audioContext.createOscillator();
-                    const lfoGain = audioContext.createGain();
-                    lfo.frequency.value = 0.055; lfoGain.gain.value = 180;
-                    lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start(); ambienceNodes.push(lfo);
-                } catch { stopAmbience(); ambienceButton.setAttribute("aria-pressed", "false"); }
-            };
-            ambienceButton.addEventListener("click", () => setAmbience(ambienceButton.getAttribute("aria-pressed") !== "true"));
-        }
-
         // ---------------- ORBIT CATCH MINI GAME ----------------
-        const startGame=document.getElementById("orbit-start"), target=document.getElementById("game-satellite"), field=document.getElementById("orbit-playfield");
-        if(startGame && target && field){let score=0,remaining=30,timer,active=false;const scoreEl=document.getElementById("orbit-score"),timeEl=document.getElementById("orbit-time"),hint=document.getElementById("game-hint");startGame.addEventListener("click",()=>{clearInterval(timer);score=0;remaining=30;active=true;scoreEl.textContent="0";timeEl.textContent="30s";hint.textContent="Catch it!";target.hidden=false;startGame.textContent="Restart game";timer=setInterval(()=>{remaining--;timeEl.textContent=`${remaining}s`;if(remaining<=0){active=false;clearInterval(timer);target.hidden=true;hint.textContent=`Time! You caught ${score}.`;startGame.textContent="Play again";}},1000);});target.addEventListener("click",()=>{if(!active)return;score++;scoreEl.textContent=String(score);const r=field.getBoundingClientRect();target.style.left=`${12+Math.random()*76}%`;target.style.top=`${18+Math.random()*64}%`;});}
-
-        // ---------------- GROUP SCROLL REVEAL ----------------
-        const revealGroups = document.querySelectorAll(".reveal-group");
-        if (revealGroups.length > 0) {
-            if ("IntersectionObserver" in window && !prefersReducedMotion) {
-                const observer = new IntersectionObserver(
-                    (entries, obs) => {
-                        entries.forEach((entry) => {
-                            if (entry.isIntersecting) {
-                                entry.target.classList.add("show");
-                                obs.unobserve(entry.target);
-                            }
-                        });
-                    },
-                    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-                );
-                revealGroups.forEach((el) => observer.observe(el));
-            } else {
-                revealGroups.forEach((el) => el.classList.add("show"));
-            }
-        }
-
-        // ---------------- INTRO ANIMATION (20 MIN RULE) ----------------
-        const loader = document.getElementById("intro-loader");
-        if (loader) {
-            const lastVisit = Number(localStorage.getItem("introTime") || 0);
-            const now = Date.now();
-            const twentyMinutes = 20 * 60 * 1000;
-
-            if (!prefersReducedMotion && (!lastVisit || now - lastVisit > twentyMinutes)) {
-                localStorage.setItem("introTime", String(now));
-                setTimeout(() => loader.classList.add("hide"), 650);
-            } else {
-                loader.style.display = "none";
-            }
-        }
-
-        // ---------------- GPU CURSOR GLOW (translate3d) ----------------
-        const glow = document.querySelector(".cursor-glow");
-        if (glow && !prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
-            let mouseX = -999;
-            let mouseY = -999;
-            let glowX = -999;
-            let glowY = -999;
-            let glowActive = false;
-
-            document.addEventListener("mousemove", (e) => {
-                mouseX = e.clientX - 180;
-                mouseY = e.clientY - 180;
-                if (!glowActive) {
-                    glowActive = true;
-                    glowX = mouseX;
-                    glowY = mouseY;
-                    requestAnimationFrame(animateGlow);
-                }
-            }, { passive: true });
-
-            function animateGlow() {
-                glowX += (mouseX - glowX) * 0.14;
-                glowY += (mouseY - glowY) * 0.14;
-                glow.style.transform = `translate3d(${glowX.toFixed(1)}px, ${glowY.toFixed(1)}px, 0)`;
-
-                if (Math.abs(mouseX - glowX) > 0.4 || Math.abs(mouseY - glowY) > 0.4) {
-                    requestAnimationFrame(animateGlow);
-                } else {
-                    glowActive = false;
-                }
-            }
-        }
-
-        // ---------------- 3D STARFIELD BACKGROUND ----------------
-        // Depth-projected particle field: stars race toward the viewer and the
-        // whole field parallaxes with the pointer. Pauses while the tab is hidden.
-        const canvas = document.getElementById("particles");
-        if (canvas && !prefersReducedMotion && canvas.getContext("2d")) {
-            const ctx = canvas.getContext("2d");
-            let width = 0;
-            let height = 0;
-            let stars = [];
-            let pointerX = 0;
-            let pointerY = 0;
-            let running = true;
-            const getParticleHue = () => {
-                const hue = getComputedStyle(document.documentElement).getPropertyValue("--hue").trim();
-                return Number.parseFloat(hue) || 224;
-            };
-
-            function resizeCanvas() {
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                width = window.innerWidth;
-                height = window.innerHeight;
-                canvas.width = Math.floor(width * dpr);
-                canvas.height = Math.floor(height * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-                const count = width < 768 ? 90 : 170;
-                stars = Array.from({ length: count }, () => ({
-                    x: (Math.random() * 2 - 1) * width,
-                    y: (Math.random() * 2 - 1) * height,
-                    z: Math.random() * width,
-                    pz: 0
-                }));
-            }
-
-            resizeCanvas();
-            window.addEventListener("resize", resizeCanvas, { passive: true });
-
-            if (window.matchMedia("(pointer: fine)").matches) {
-                document.addEventListener("mousemove", (e) => {
-                    pointerX = (e.clientX / width - 0.5) * 26;
-                    pointerY = (e.clientY / height - 0.5) * 26;
-                }, { passive: true });
-            }
-
-            function animateStars() {
-                if (!running) return;
-                ctx.clearRect(0, 0, width, height);
-                const centerX = width / 2 + pointerX;
-                const centerY = height / 2 + pointerY;
-                const focal = width * 0.9;
-                const hue = getParticleHue();
-
-                for (const star of stars) {
-                    star.pz = star.z;
-                    star.z -= 2.1;
-                    if (star.z < 1) {
-                        star.z = width;
-                        star.pz = star.z;
-                        star.x = (Math.random() * 2 - 1) * width;
-                        star.y = (Math.random() * 2 - 1) * height;
+        const startGame = document.getElementById("orbit-start");
+        const target = document.getElementById("game-satellite");
+        const field = document.getElementById("orbit-playfield");
+        if (startGame && target && field) {
+            let score = 0, remaining = 30, timer, active = false;
+            const scoreEl = document.getElementById("orbit-score");
+            const timeEl = document.getElementById("orbit-time");
+            const hint = document.getElementById("game-hint");
+            startGame.addEventListener("click", () => {
+                clearInterval(timer);
+                score = 0; remaining = 30; active = true;
+                scoreEl.textContent = "0";
+                timeEl.textContent = "30s";
+                hint.textContent = "Catch it";
+                target.hidden = false;
+                startGame.textContent = "Restart game";
+                timer = setInterval(() => {
+                    remaining--;
+                    timeEl.textContent = `${remaining}s`;
+                    if (remaining <= 0) {
+                        active = false;
+                        clearInterval(timer);
+                        target.hidden = true;
+                        hint.textContent = `Time. You caught ${score}.`;
+                        startGame.textContent = "Play again";
                     }
-
-                    const scale = focal / star.z;
-                    const prevScale = focal / star.pz;
-                    const sx = centerX + star.x * scale;
-                    const sy = centerY + star.y * scale;
-                    const psx = centerX + star.x * prevScale;
-                    const psy = centerY + star.y * prevScale;
-
-                    if (sx < 0 || sx > width || sy < 0 || sy > height) continue;
-
-                    const depth = Math.min(1, Math.max(0, 1 - star.z / width));
-                    const size = Math.max(0.4, depth * 2.1);
-                    const alpha = 0.18 + depth * 0.55;
-
-                    ctx.strokeStyle = `hsla(${hue}, 100%, ${58 + depth * 14}%, ${alpha})`;
-                    ctx.lineWidth = size;
-                    ctx.beginPath();
-                    ctx.moveTo(psx, psy);
-                    ctx.lineTo(sx, sy);
-                    ctx.stroke();
-
-                    ctx.fillStyle = `hsla(${hue}, 100%, ${64 + depth * 14}%, ${alpha})`;
-                    ctx.beginPath();
-                    ctx.arc(sx, sy, size / 2, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                requestAnimationFrame(animateStars);
-            }
-
-            document.addEventListener("visibilitychange", () => {
-                const shouldRun = !document.hidden;
-                if (shouldRun && !running) {
-                    running = true;
-                    requestAnimationFrame(animateStars);
-                } else if (!shouldRun) {
-                    running = false;
-                }
+                }, 1000);
             });
-
-            requestAnimationFrame(animateStars);
+            target.addEventListener("click", () => {
+                if (!active) return;
+                score++;
+                scoreEl.textContent = String(score);
+                target.style.left = `${12 + Math.random() * 76}%`;
+                target.style.top = `${18 + Math.random() * 64}%`;
+            });
         }
 
-        // ---------------- 3D TILT SURFACES ----------------
-        // Includes CMS-rendered cards added after the initial page load.
-        if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
-            const attachTilt = (surface) => {
-                if (!(surface instanceof HTMLElement) || surface.classList.contains("tilt-3d")) return;
-                let frame = 0;
-                let pointerX = 0.5;
-                let pointerY = 0.5;
-                surface.classList.add("tilt-3d");
-
-                surface.addEventListener("pointermove", (e) => {
-                    const rect = surface.getBoundingClientRect();
-                    if (!rect.width || !rect.height) return;
-                    pointerX = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-                    pointerY = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
-                    if (frame) return;
-                    frame = requestAnimationFrame(() => {
-                        const rotateY = (pointerX - 0.5) * 9;
-                        const rotateX = (0.5 - pointerY) * 9;
-                        surface.style.setProperty("--tilt-x", `${(pointerX * 100).toFixed(1)}%`);
-                        surface.style.setProperty("--tilt-y", `${(pointerY * 100).toFixed(1)}%`);
-                        surface.style.transform =
-                            `perspective(1100px) translate3d(0, -3px, 0) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-                        frame = 0;
-                    });
-                }, { passive: true });
-
-                surface.addEventListener("pointerleave", () => {
-                    if (frame) cancelAnimationFrame(frame);
-                    frame = 0;
-                    surface.style.transform = "";
-                    surface.style.setProperty("--tilt-x", "50%");
-                    surface.style.setProperty("--tilt-y", "50%");
+        // ---------------- HILLCREST DRIVE EMBED ----------------
+        const gameEmbed = document.getElementById("game-embed");
+        if (gameEmbed) {
+            const frame = gameEmbed.querySelector("iframe");
+            window.addEventListener("message", (event) => {
+                if (!frame || event.source !== frame.contentWindow || !event.data) return;
+                if (event.data.type === "hillcrest-ready") gameEmbed.classList.add("is-ready");
+            });
+            const startBtn = document.getElementById("game-start-btn");
+            if (startBtn && frame) {
+                startBtn.addEventListener("click", () => {
+                    frame.contentWindow.postMessage({ type: "hillcrest-start" }, "*");
+                    gameEmbed.classList.add("is-playing");
+                    frame.focus();
                 });
-            };
-
-            const tiltSelector = ".hero-card, .card, .project-card, .article-card";
-            document.querySelectorAll(tiltSelector).forEach(attachTilt);
-            if ("MutationObserver" in window) {
-                const tiltObserver = new MutationObserver((mutations) => {
-                    mutations.forEach((mutation) => {
-                        mutation.addedNodes.forEach((node) => {
-                            if (!(node instanceof HTMLElement)) return;
-                            if (node.matches(tiltSelector)) attachTilt(node);
-                            node.querySelectorAll(tiltSelector).forEach(attachTilt);
-                        });
-                    });
-                });
-                tiltObserver.observe(document.body, { childList: true, subtree: true });
             }
+            window.addEventListener("blur", () => {
+                if (frame && document.activeElement === frame) gameEmbed.classList.add("is-playing");
+            });
         }
 
-        // ---------------- HERO 3D FALLBACK PARALLAX ----------------
-        const heroStage = document.querySelector(".hero-3d-stage");
-        if (heroStage && !prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
-            heroStage.addEventListener("pointermove", (event) => {
-                const rect = heroStage.getBoundingClientRect();
-                const x = (event.clientX - rect.left) / Math.max(rect.width, 1) - .5;
-                const y = (event.clientY - rect.top) / Math.max(rect.height, 1) - .5;
-                heroStage.style.setProperty("--stage-tilt-x", `${(-y * 9).toFixed(2)}deg`);
-                heroStage.style.setProperty("--stage-tilt-y", `${(x * 12).toFixed(2)}deg`);
-            }, { passive: true });
-            heroStage.addEventListener("pointerleave", () => {
-                heroStage.style.setProperty("--stage-tilt-x", "0deg");
-                heroStage.style.setProperty("--stage-tilt-y", "0deg");
-            }, { passive: true });
-        }
-
-        // ---------------- COPY BUTTONS ON CODE BLOCKS ----------------
+        // ---------------- COPY BUTTONS ----------------
         const copyEmailButton = document.getElementById("copy-email");
         if (copyEmailButton) {
+            const label = copyEmailButton.textContent;
             copyEmailButton.addEventListener("click", async () => {
                 const copied = await copyText("sahiledu2007@gmail.com");
                 copyEmailButton.textContent = copied ? "Email copied" : "Copy failed";
-                window.setTimeout(() => { copyEmailButton.textContent = "Copy email address"; }, 1800);
+                window.setTimeout(() => { copyEmailButton.textContent = label; }, 1800);
             });
         }
 
-        document.querySelectorAll("pre").forEach((pre) => {
+        function addCopyButton(pre) {
             if (pre.querySelector(".copy-btn")) return;
             const btn = createNode("button", "copy-btn", "Copy");
             btn.type = "button";
-            btn.setAttribute("aria-label", "Copy this code to the clipboard");
+            btn.setAttribute("aria-label", "Copy this code");
             btn.addEventListener("click", async () => {
                 const ok = await copyText(pre.textContent || "");
-                btn.textContent = ok ? "Copied ✓" : "Copy failed";
+                btn.textContent = ok ? "Copied" : "Copy failed";
                 setTimeout(() => { btn.textContent = "Copy"; }, 1600);
             });
             pre.appendChild(btn);
-        });
+        }
+
+        document.querySelectorAll("pre").forEach(addCopyButton);
 
         // ---------------- COMMAND PALETTE (Ctrl/Cmd + K) ----------------
         const paletteToggle = document.getElementById("palette-toggle");
@@ -726,11 +258,11 @@
         const input = document.createElement("input");
         input.type = "text";
         input.className = "cmdk-input";
-        input.placeholder = "Search pages, projects, articles, actions…";
+        input.placeholder = "Search pages, projects, articles, actions";
         input.setAttribute("aria-label", "Search the site");
         input.setAttribute("autocomplete", "off");
         const list = createNode("ul", "cmdk-list");
-        const help = createNode("p", "cmdk-help", "Enter opens · ↑ ↓ move · Esc closes");
+        const help = createNode("p", "cmdk-help", "Enter opens, arrows move, Esc closes");
         panel.appendChild(input);
         panel.appendChild(list);
         panel.appendChild(help);
@@ -744,9 +276,9 @@
         helpDialog.setAttribute("aria-label", "Keyboard shortcuts");
         const helpPanel = createNode("div", "cmdk-panel");
         helpPanel.appendChild(createNode("h2", "", "Keyboard shortcuts"));
-        helpPanel.appendChild(createNode("p", "cmdk-help", "Ctrl or Cmd + K — open the command palette"));
-        helpPanel.appendChild(createNode("p", "cmdk-help", "? — show this shortcut list"));
-        helpPanel.appendChild(createNode("p", "cmdk-help", "Esc — close a menu, palette, or dialog"));
+        helpPanel.appendChild(createNode("p", "cmdk-help", "Ctrl or Cmd + K opens the command palette"));
+        helpPanel.appendChild(createNode("p", "cmdk-help", "? shows this shortcut list"));
+        helpPanel.appendChild(createNode("p", "cmdk-help", "Esc closes a menu, palette, or dialog"));
         helpDialog.appendChild(helpPanel);
         document.body.appendChild(helpDialog);
 
@@ -770,10 +302,7 @@
                     keywords: "share url copy",
                     run: async () => {
                         const ok = await copyText(window.location.href);
-                        if (paletteToggle) {
-                            paletteToggle.title = ok ? "Link copied!" : "Copy failed";
-                            setTimeout(() => { paletteToggle.title = "Search the site (Ctrl+K)"; }, 1600);
-                        }
+                        showToast(ok ? "Link copied" : "Copy failed", ok ? "success" : "info");
                     }
                 },
                 {
@@ -901,11 +430,9 @@
                 }
                 return;
             }
-            if (!typing && (e.key === "?" || e.key === "/")) {
-                if (e.key === "?") {
-                    e.preventDefault();
-                    helpDialog.classList.toggle("open");
-                }
+            if (!typing && e.key === "?") {
+                e.preventDefault();
+                helpDialog.classList.toggle("open");
             }
         });
 
@@ -956,7 +483,7 @@
             } else if (inputEl.id === "contact-name" && value.length < 2) {
                 error = "Enter at least 2 characters.";
             } else if (inputEl.id === "contact-msg" && value.length < 20) {
-                error = "Add a little more detail — at least 20 characters.";
+                error = "Add a little more detail, at least 20 characters.";
             } else if (inputEl.id === "captcha-input" && Number.isNaN(parseInt(inputEl.value, 10))) {
                 error = "Enter the answer as a number.";
             }
@@ -990,7 +517,7 @@
                 const captchaInput = document.getElementById("captcha-input");
                 const userAnswer = captchaInput ? parseInt(captchaInput.value, 10) : NaN;
                 if (userAnswer !== correctAnswer) {
-                    message.textContent = "Incorrect math answer — please try again.";
+                    message.textContent = "Incorrect math answer. Please try again.";
                     message.classList.remove("hidden");
                     generateCaptcha();
                     captchaInput.value = "";
@@ -1007,7 +534,7 @@
                     });
 
                     if (res.ok) {
-                        message.textContent = "Message sent! I'll reply within 24 hours.";
+                        message.textContent = "Message sent. I will reply within 24 hours.";
                         form.reset();
                         generateCaptcha();
                     } else {
@@ -1087,7 +614,7 @@
                     demo.rel = "noopener noreferrer";
                     links.appendChild(demo);
                 }
-                body.appendChild(links);
+                if (links.children.length) body.appendChild(links);
             }
 
             article.appendChild(body);
@@ -1199,10 +726,10 @@
                 }
                 const btn = createNode("button", "copy-link-btn", "Copy link");
                 btn.type = "button";
-                btn.setAttribute("aria-label", `Copy a link to this article`);
+                btn.setAttribute("aria-label", "Copy a link to this article");
                 btn.addEventListener("click", async () => {
                     const ok = await copyText(`${window.location.origin}${window.location.pathname}#${card.id}`);
-                    btn.textContent = ok ? "Copied ✓" : "Copy failed";
+                    btn.textContent = ok ? "Copied" : "Copy failed";
                     setTimeout(() => { btn.textContent = "Copy link"; }, 1600);
                 });
                 head.appendChild(btn);
@@ -1247,7 +774,7 @@
                         }
                     }
                 } catch {
-                    // Built-in copy is complete; do not insert a notice into the hero grid.
+                    // Built-in copy is complete.
                 }
             }
 
@@ -1268,7 +795,7 @@
                         }
                     }
                 } catch {
-                    showLoadNotice(featuredEl || allProjectsEl, "Live project data could not load — showing the built-in projects.");
+                    showLoadNotice(featuredEl || allProjectsEl, "Live project data could not load. Showing the built-in projects.");
                 }
             }
 
@@ -1322,21 +849,11 @@
                                 }
                                 allBlogsEl.appendChild(art);
                             });
-                            allBlogsEl.querySelectorAll("pre").forEach((pre) => {
-                                if (pre.querySelector(".copy-btn")) return;
-                                const btn = createNode("button", "copy-btn", "Copy");
-                                btn.type = "button";
-                                btn.addEventListener("click", async () => {
-                                    const ok = await copyText(pre.textContent || "");
-                                    btn.textContent = ok ? "Copied ✓" : "Copy failed";
-                                    setTimeout(() => { btn.textContent = "Copy"; }, 1600);
-                                });
-                                pre.appendChild(btn);
-                            });
+                            allBlogsEl.querySelectorAll("pre").forEach(addCopyButton);
                         }
                     }
                 } catch {
-                    showLoadNotice(allBlogsEl || teasersEl, "Live article data could not load — showing the built-in articles.");
+                    showLoadNotice(allBlogsEl || teasersEl, "Live article data could not load. Showing the built-in articles.");
                 }
             }
 
@@ -1347,7 +864,6 @@
             }
 
             buildPaletteIndex(projects, blogs);
-            document.querySelectorAll(".stat-num").forEach(animateOdometer);
         }
 
         hydrateFromRepoJson();
