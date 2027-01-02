@@ -599,7 +599,7 @@
         const statusIn = el("input", { type: "text", maxlength: "24", placeholder: "Live demo / Live site / Source code", value: editing ? (editing.status || "") : "Live demo" });
         const hlIn = el("textarea", { rows: "3", maxlength: "800", placeholder: "One evidence bullet per line (max 5)" });
         hlIn.value = editing ? (editing.highlights || []).join("\n") : "";
-        const imgIn = el("input", { type: "text", maxlength: "300", placeholder: "Images/project.png or https://...", value: editing ? editing.image : "Images/sahildevwebpage.jpg" });
+        const imgIn = el("input", { type: "text", maxlength: "300", placeholder: "Images/project.png or https://...", value: editing ? editing.image : "Images/sahildevwebpage-640.jpg" });
         const ghIn = el("input", { type: "url", maxlength: "300", placeholder: "https://github.com/...", value: editing ? editing.github : "" });
         const demoIn = el("input", { type: "url", maxlength: "300", placeholder: "https://...", value: editing ? editing.demo : "" });
         const tagsIn = el("input", { type: "text", maxlength: "200", placeholder: "JavaScript, HTML5, CSS3", value: editing ? (editing.tags || []).join(", ") : "" });
@@ -627,7 +627,7 @@
                         role: roleIn.value.trim(),
                         status: statusIn.value.trim(),
                         highlights: hlIn.value.split("\n").map((line) => line.trim()).filter(Boolean).slice(0, 5),
-                        image: imgVal || "Images/sahildevwebpage.jpg",
+                        image: imgVal || "Images/sahildevwebpage-640.jpg",
                         github: ghVal,
                         demo: demoVal,
                         tags: tagsIn.value.split(",").map((t) => t.trim()).filter(Boolean),

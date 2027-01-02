@@ -64,7 +64,7 @@
             const controller = new AbortController();
             const timer = setTimeout(() => controller.abort(), 8000);
             try {
-                const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+                const res = await fetch(url, { cache: "force-cache", signal: controller.signal });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 return await res.json();
             } finally {
@@ -196,6 +196,22 @@
         const gameEmbed = document.getElementById("game-embed");
         if (gameEmbed) {
             const frame = gameEmbed.querySelector("iframe");
+            const loadFrame = () => {
+                if (!frame || frame.src) return;
+                const src = frame.dataset.src;
+                if (src) frame.src = src;
+            };
+            if ("IntersectionObserver" in window) {
+                const frameObserver = new IntersectionObserver((entries, observer) => {
+                    if (entries.some((entry) => entry.isIntersecting)) {
+                        loadFrame();
+                        observer.disconnect();
+                    }
+                }, { rootMargin: "600px 0px" });
+                frameObserver.observe(gameEmbed);
+            } else {
+                loadFrame();
+            }
             window.addEventListener("message", (event) => {
                 if (!frame || event.source !== frame.contentWindow || !event.data) return;
                 if (event.data.type === "hillcrest-ready") gameEmbed.classList.add("is-ready");
@@ -203,7 +219,10 @@
             const startBtn = document.getElementById("game-start-btn");
             if (startBtn && frame) {
                 startBtn.addEventListener("click", () => {
-                    frame.contentWindow.postMessage({ type: "hillcrest-start" }, "*");
+                    loadFrame();
+                    if (frame.contentWindow) {
+                        frame.contentWindow.postMessage({ type: "hillcrest-start" }, "*");
+                    }
                     gameEmbed.classList.add("is-playing");
                     frame.focus();
                 });
@@ -557,7 +576,7 @@
 
             const img = document.createElement("img");
             img.className = "project-img";
-            img.src = isSafeAssetUrl(proj.image) ? proj.image : "Images/sahildevwebpage.jpg";
+            img.src = isSafeAssetUrl(proj.image) ? proj.image : "Images/sahildevwebpage-640.jpg";
             img.alt = proj.title ? `${proj.title} preview` : "Project preview";
             img.loading = "lazy";
             img.decoding = "async";
@@ -686,7 +705,11 @@
                 }
             }
 
-            searchInput.addEventListener("input", applyFilters);
+            let filterFrame = 0;
+            searchInput.addEventListener("input", () => {
+                cancelAnimationFrame(filterFrame);
+                filterFrame = requestAnimationFrame(applyFilters);
+            });
         }
 
         // ---------------- BLOG SEARCH + COPY LINK ----------------
@@ -752,9 +775,8 @@
             let projects = [];
             let blogs = [];
 
-            if (hasSite) {
-                try {
-                    const site = await fetchJSON("data/site.json");
+            const sitePromise = hasSite
+                ? fetchJSON("data/site.json").then((site) => {
                     const statusEl = document.getElementById("cms-hero-status");
                     const leadEl = document.getElementById("cms-hero-lead");
                     const shippedEl = document.getElementById("cms-stat-shipped");
@@ -773,14 +795,13 @@
                             quoteEl.appendChild(createNode("cite", "", `— ${site.quote.author}`));
                         }
                     }
-                } catch {
+                }).catch(() => {
                     // Built-in copy is complete.
-                }
-            }
+                })
+                : Promise.resolve();
 
-            if (featuredEl || allProjectsEl) {
-                try {
-                    const loaded = await fetchJSON("data/projects.json");
+            const projectsPromise = (featuredEl || allProjectsEl)
+                ? fetchJSON("data/projects.json").then((loaded) => {
                     if (Array.isArray(loaded)) projects = loaded;
                     if (projects.length > 0) {
                         if (featuredEl) {
@@ -794,14 +815,13 @@
                             initProjectFilters(allProjectsEl, projects);
                         }
                     }
-                } catch {
+                }).catch(() => {
                     showLoadNotice(featuredEl || allProjectsEl, "Live project data could not load. Showing the built-in projects.");
-                }
-            }
+                })
+                : Promise.resolve();
 
-            if (teasersEl || allBlogsEl) {
-                try {
-                    const loaded = await fetchJSON("data/blogs.json");
+            const blogsPromise = (teasersEl || allBlogsEl)
+                ? fetchJSON("data/blogs.json").then((loaded) => {
                     if (Array.isArray(loaded)) blogs = loaded;
                     if (blogs.length > 0) {
                         if (teasersEl) {
@@ -852,10 +872,12 @@
                             allBlogsEl.querySelectorAll("pre").forEach(addCopyButton);
                         }
                     }
-                } catch {
+                }).catch(() => {
                     showLoadNotice(allBlogsEl || teasersEl, "Live article data could not load. Showing the built-in articles.");
-                }
-            }
+                })
+                : Promise.resolve();
+
+            await Promise.all([sitePromise, projectsPromise, blogsPromise]);
 
             const allBlogsElFinal = document.getElementById("cms-all-blogs");
             if (allBlogsElFinal && !allBlogsElFinal.dataset.searchWired) {

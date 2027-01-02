@@ -10,7 +10,7 @@
       "Anti-cheating checks run during the attempt",
       "One-click PDF export of finished answer sheets"
     ],
-    "image": "Images/online-test-platofrm.png",
+    "image": "Images/online-test-platofrm-640.jpg",
     "github": "https://github.com/Sahil2007BD/online-test-platform",
     "demo": "https://sahil2007bd.github.io/online-test-platform/",
     "tags": ["JavaScript", "PDF"],
@@ -27,7 +27,7 @@
       "Reduced-motion support and lightweight CSS fallbacks",
       "Project and blog content managed in JSON"
     ],
-    "image": "Images/sahildevwebpage.jpg",
+    "image": "Images/sahildevwebpage-640.jpg",
     "github": "https://github.com/Sahil2007BD/sahildev",
     "demo": "https://sahil2007bd.github.io/sahildev/index.html",
     "tags": ["HTML5", "CSS3", "JS"],
@@ -44,7 +44,7 @@
       "State updates instantly with vanilla JavaScript",
       "Runs entirely in the browser with no dependencies"
     ],
-    "image": "Images/ToDoLIst.jpg",
+    "image": "Images/ToDoLIst-640.jpg",
     "github": "https://github.com/Sahil2007BD/Todo-List-App",
     "demo": "https://sahil2007bd.github.io/Todo-List-App/",
     "tags": ["HTML5", "CSS3", "JS"],
