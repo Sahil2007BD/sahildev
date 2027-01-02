@@ -13,9 +13,9 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f2a22'/%3E%3Cpath d='M18 62h64M25 62l8-20h34l8 20M35 62a7 7 0 1 0 14 0 7 7 0 0 0-14 0zm22 0a7 7 0 1 0 14 0 7 7 0 0 0-14 0z' fill='none' stroke='%23ffc65c' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/index-Bkl20itN.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BYup6GCD.css">
-    <style>
+    <script type="module" crossorigin src="./assets/index-BBRFnweQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CX75GJoS.css">
+        <style>
       .site-back {
         color: rgba(255, 246, 231, 0.66);
         font-size: 0.84rem;
@@ -59,6 +59,11 @@
             <div class="gear-row"><span class="gear" id="gear">D</span><span class="gear-label">Automatic</span></div>
             <div class="trip-row"><span>Trip</span><strong id="trip-dist">0.0 km</strong></div>
             <div class="trip-row"><span>Top speed</span><strong id="top-speed">0 km/h</strong></div>
+            <div class="trip-row"><span>Best</span><strong id="best-dist">—</strong></div>
+            <div class="boost-meter" id="boost-meter" aria-label="Boost">
+              <span>Boost</span>
+              <div class="boost-track"><div id="boost-fill" class="boost-fill"></div></div>
+            </div>
           </div>
         </section>
 
@@ -77,12 +82,14 @@
         <section class="hud-bottom-right" aria-label="Controls and options">
           <div class="hint-grid">
             <div class="hint"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Drive</span></div>
+            <div class="hint"><span class="keys"><kbd>Shift</kbd></span><span>Boost</span></div>
             <div class="hint"><span class="keys"><kbd>Space</kbd></span><span>Handbrake</span></div>
             <div class="hint"><span class="keys"><kbd>Drag</kbd></span><span>Look around</span></div>
             <div class="hint"><span class="keys"><kbd>C</kbd></span><span>Camera</span></div>
             <div class="hint"><span class="keys"><kbd>R</kbd></span><span>Back to road</span></div>
             <div class="hint"><span class="keys"><kbd>N</kbd></span><span>New road</span></div>
             <div class="hint"><span class="keys"><kbd>H</kbd></span><span>Horn</span></div>
+            <div class="hint"><span class="keys"><kbd>P</kbd></span><span>Hide HUD</span></div>
           </div>
           <div class="hud-buttons">
             <button class="chip-btn" id="btn-new" type="button">New road</button>
@@ -100,6 +107,7 @@
             <button type="button" class="touch-btn" data-action="right" aria-label="Steer right">▶</button>
           </div>
           <div class="touch-pedals">
+            <button type="button" class="touch-btn small boost" data-action="boost" aria-label="Boost">Boost</button>
             <button type="button" class="touch-btn small" data-action="handbrake" aria-label="Handbrake">✋</button>
             <button type="button" class="touch-btn brake" data-action="brake" aria-label="Brake and reverse">Brake</button>
             <button type="button" class="touch-btn gas" data-action="gas" aria-label="Accelerate">Go</button>
@@ -121,13 +129,14 @@
           <div class="chips" aria-label="Game features">
             <span class="chip">Endless procedural road</span>
             <span class="chip">Hills, lakes, forests &amp; traffic</span>
+            <span class="chip">Shift boost</span>
             <span class="chip">Inspired by slowroads.io</span>
             <span class="chip">No timer, no pressure</span>
           </div>
           <div class="title-actions">
             <button id="btn-start" class="btn-primary" type="button">Start driving <span aria-hidden="true">→</span></button>
             <a class="site-back" href="../index.html" target="_top">Back to Sahil.dev</a>
-            <span class="title-note">WASD or arrow keys · Works with touch too</span>
+            <span class="title-note">WASD or arrow keys · Shift boosts · T toggles rain · Works with touch too</span>
           </div>
           <p class="title-credits">
             Inspired by slowroads.io · Built with Three.js · Every road is generated, not real
@@ -135,8 +144,9 @@
         </div>
         <div class="title-coords" aria-hidden="true">
           <div class="coords-card">
-            <span class="coords-kicker">Today’s drive</span>
+            <span class="coords-kicker">Your best drive</span>
             <strong>Endless open road</strong>
+            <span class="coords-best" id="title-best">No record yet — set the first one</span>
             <span>Hills · Lakes · Forests · Golden hour</span>
           </div>
         </div>
@@ -163,7 +173,7 @@
         </div>
       </section>
     </div>
-    <script>
+        <script>
       (function () {
         if (window.self === window.top) return;
         document.body.classList.add("is-embedded");
